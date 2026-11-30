@@ -2,6 +2,59 @@ import type { SitemapUrlInput } from '@nuxtjs/sitemap';
 import { HERO_LIST } from './app/assets/data/heroes';
 import config from './app/composables/config'
 import { ACHIEVEMENT_CATEGORIES } from './app/assets/data/achievements/achievements';
+import type { Plugin } from 'vite';
+
+/**
+ * Path the site is served from. Defaults to the domain root ("/"); set
+ * NUXT_APP_BASE_URL (e.g. "/marvel-rivals-calculator/") to serve it from a
+ * sub-folder, like a GitHub Pages project site.
+ */
+const BASE_URL = `/${(process.env.NUXT_APP_BASE_URL ?? '').replace(/^\/+|\/+$/g, '')}/`.replace(/\/+/g, '/');
+
+/**
+ * The app references public files with root-relative paths ('/img/...') all over
+ * components and data files. When the site lives in a sub-folder, this rewrites
+ * those string literals at build time so they point inside the base path.
+ *
+ * Static template attributes (`src="/img/..."`) become bindings, otherwise Vue
+ * would compile them into imports. CSS `url(/img/...)` is left alone: Vite
+ * already resolves those as public files and makes them relative.
+ */
+function publicPathsWithBase(): Plugin {
+    const pattern = /(['"`(]\s*)\/img\//g;
+    const staticAttribute = /(^|[\s<])(src|href|poster)="\/img\/([^"']*)"/g;
+
+    function rewrite(code: string, isVue = false) {
+        if (isVue)
+            code = code.replace(staticAttribute, (_, before: string, attr: string, path: string) =>
+                `${before}:${attr}="'${BASE_URL}img/${path}'"`);
+
+        return code.replace(pattern, `$1${BASE_URL}img/`);
+    }
+
+    return {
+        name: 'public-paths-with-base',
+        enforce: 'pre',
+        transform(code, id) {
+            if (BASE_URL === '/' || id.includes('node_modules') || !/[\\/]app[\\/]/.test(id))
+                return null;
+            // only original source files: modules with a query (e.g. "x.vue?vue&type=script")
+            // are generated from the already transformed .vue file
+            if (id.includes('?') || !/\.(vue|ts|js)$/.test(id) || !code.includes('/img/'))
+                return null;
+
+            if (!id.endsWith('.vue'))
+                return { code: rewrite(code), map: null };
+
+            // skip <style> blocks of single file components
+            const parts = code.split(/(<style[\s\S]*?<\/style>)/);
+            return {
+                code: parts.map(part => part.startsWith('<style') ? part : rewrite(part, true)).join(''),
+                map: null,
+            };
+        },
+    };
+}
 
 const HERO_PAGE_SUBPAGES = [
     'customize', 'estimates', 'planner', 'achievements', 'costumes'
@@ -67,7 +120,7 @@ export default defineNuxtConfig({
     },
 
     app: {
-        baseURL: '/',
+        baseURL: BASE_URL,
 
         head: {
             htmlAttrs: { lang: 'en' },
@@ -75,10 +128,10 @@ export default defineNuxtConfig({
             link: [
                 {
                     rel: 'icon', type: 'image/png',
-                    href: '/img/icons/favicon.ico',
+                    href: `${BASE_URL}img/icons/favicon.ico`,
                 },
 
-                { rel: 'manifest', href: '/manifest.webmanifest' }
+                { rel: 'manifest', href: `${BASE_URL}manifest.webmanifest` }
             ],
             meta: [
                 { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
@@ -109,6 +162,7 @@ export default defineNuxtConfig({
         '@/assets/style/fonts.css'
     ],
     vite: {
+        plugins: [publicPathsWithBase()],
         css: {
             preprocessorOptions: {
                 sass: {
@@ -162,7 +216,7 @@ export default defineNuxtConfig({
             // file handler for .mrprof extension
             file_handlers: [
                 {
-                    action: '/import',
+                    action: `${BASE_URL}import`,
                     accept: {
                         'application/octet-stream': ['.mrprof']
                     }

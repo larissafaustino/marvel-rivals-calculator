@@ -30,6 +30,17 @@ jobs:
             - name: Install dependencies
               run: pnpm install
 
+            # "<user>.github.io" repos are served from the domain root,
+            # every other repo from "/<repo-name>/"
+            - name: Set base path
+              run: |
+                  REPO="${{ github.event.repository.name }}"
+                  if [[ "$REPO" == *.github.io ]]; then
+                      echo "NUXT_APP_BASE_URL=/" >> "$GITHUB_ENV"
+                  else
+                      echo "NUXT_APP_BASE_URL=/$REPO/" >> "$GITHUB_ENV"
+                  fi
+
             - name: Generate static site
               run: pnpm generate
 
