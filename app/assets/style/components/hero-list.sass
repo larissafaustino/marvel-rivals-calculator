@@ -1,0 +1,858 @@
+.hero-list
+    position: relative
+    width: 100%
+
+    display: flex
+    flex-direction: column
+    justify-content: center
+    align-items: center
+    gap: 20px
+
+    .view-bar
+        width: 100%
+        height: 60px
+        position: relative
+
+        display: flex
+        justify-content: end
+
+        +media-mobile
+            justify-content: center
+
+        ul
+            display: flex
+            z-index: 2
+
+            li
+                padding: 0 0 0 30px
+
+                font-size: 24px
+                font-family: $font-bold
+                color: $light
+
+                display: flex
+                justify-content: center
+                align-items: center
+                gap: 7px
+
+                user-select: none
+                cursor: pointer
+
+                +media($size: 325px, $minmax: 'max')
+                    .view-label
+                        display: none
+
+                &:not(:last-of-type)
+                    position: relative
+
+                    padding: 0 30px 0 0
+
+                    &::after
+                        content: ""
+                        position: absolute
+                        top: 0
+                        right: 0
+                        width: 9px
+                        height: 100%
+                        transform: translateX(50%)
+
+                        background: var(--tex-panelTabSeparator) no-repeat
+                        background-size: contain
+                        background-position: center
+
+                +hover
+                    color: #fff
+
+                &.selected
+                    color: $color
+
+    .tools
+        position: sticky
+        top: 10px + 65px
+        width: 100%
+        display: flex
+        justify-content: space-between
+
+        z-index: 10
+
+        +media-mobile
+            gap: 10px
+            flex-direction: column
+
+        &.embedded
+            top: 10px
+
+        &.sticky
+            &.mobile
+                transform: translateY(calc(-100% - 20px - 65px))
+                transition: transform .2s ease
+
+                &.sticky-mobile-show
+                    transform: translateY(0%)
+
+            &::before
+                content: ""
+                position: absolute
+                top: -10px
+                left: -20px
+                right: -20px
+                bottom: -10px
+
+                background: $blue
+
+                z-index: -1
+
+                +media-desktop
+                    left: -50px
+                    right: -50px
+
+            .back-button
+                +media-desktop
+                    display: flex
+                    justify-content: center
+                    align-items: center
+                    margin-right: 20px
+
+        .back-button
+            display: none
+
+        .search-box
+            position: relative
+            max-width: 100%
+
+            ::v-deep(input)
+                max-width: 100%
+
+                +media-desktop
+                    width: 320px
+
+                +media-large-desktop
+                    width: 450px
+
+
+        .filters
+            width: 100%
+            display: flex
+            align-items: center
+            justify-content: end
+            flex-wrap: wrap
+            gap: 10px
+
+            +media-mobile
+                justify-content: center
+                flex-wrap: wrap-reverse
+
+            .checkbox
+                height: fit-content
+
+    .featured-hero
+        $prestige-size: 283px
+        $spacing-top: 320px - 180px
+
+        --width: 300px
+        --prestige-left: -100px
+        --spacing-left: calc(#{$prestige-size} - 140px)
+
+        position: relative
+        width: var(--width)
+        height: 320px
+
+        padding-top: $spacing-top
+        padding-left: var(--spacing-left)
+        margin-bottom: 30px
+
+        display: flex
+        align-items: center
+
+        will-change: transform
+        transition: transform .1s ease-out
+        cursor: pointer
+
+        +media-tablet
+            --width: 400px
+            --prestige-left: -40px
+            --spacing-left: calc(#{$prestige-size} + var(--prestige-left))
+
+        +media-desktop
+            --width: 600px
+
+        @mixin bg-mask($position: bottom)
+            mask: var(--tex-heroCardFeatured) no-repeat
+            mask-size: var(--width) 180px
+            mask-position: $position
+
+        +hover
+            transform: scale(1.05) translate3d(0, -20px, 0)
+
+            &::after
+                content: ""
+                position: absolute
+                top: $spacing-top - 15px
+                left: -8px
+                right: -8px
+                bottom: -15px
+
+                background: var(--tex-heroCardFeatured-hover) no-repeat
+                background-size: 100% 100%
+
+                z-index: -1
+
+            .color-mask::before
+                background: var(--hero-color)
+                mask: var(--tex-heroFeaturedMask) no-repeat
+                mask-position: bottom
+                mask-size: 100% 90%
+
+            .prestige
+                .stroke
+                    left: -12px
+                    
+                    &::after
+                        left: 6px
+                        background: $color
+
+            .new
+                filter: brightness(1.5)
+                color: $blue
+
+            .info
+                // mix-blend-mode: exclusion
+
+                .name
+                    color: color-mix(in srgb, var(--hero-color), #{$color} 70%)
+
+            .bar
+                background: #fff
+
+                .role
+                    color: $light-blue
+            
+                    .texture
+                        --tex-color: #{$light-blue} !important
+
+        &::before
+            content: ""
+            position: absolute
+            bottom: 0
+            left: 0
+            width: var(--width)
+            height: 180px
+
+            background: var(--tex-heroCardFeatured) no-repeat
+            background-size: 100% 100%
+            background-position: center
+        
+        .color-mask
+            position: absolute
+            bottom: 0
+            left: 0
+            width: var(--width)
+            height: 180px
+
+            +bg-mask(top)
+
+            z-index: 1
+
+            &::before
+                content: ""
+                position: absolute
+                top: 0
+                left: 0
+                bottom: 0
+                right: 0
+
+        > *:not(.color-mask)
+            z-index: 2
+
+        .prestige
+            position: absolute
+            top: 0
+            left: var(--prestige-left)
+            width: 283px
+            height: 320px
+
+            .stroke
+                position: absolute
+                left: -6px
+                width: 100%
+                height: 100%
+
+                mask-image: var(--tex-heroPrestigeMask)
+                mask-repeat: no-repeat
+                mask-size: 105%
+                mask-position: 50% 10%
+
+                transition: left .05s ease-out
+
+                &::before
+                    content: ""
+                    position: absolute
+                    top: 0
+                    left: 0
+                    width: 100%
+                    height: 100%
+                    mask-image: var(--prestige-image)
+                    mask-size: 100% 100%
+
+                    background: #fff
+
+                &::after
+                    content: ""
+                    position: absolute
+                    left: 3px
+                    width: 100%
+                    height: 100%
+                    mask-image: var(--prestige-image)
+                    mask-size: 100% 100%
+
+                    background: var(--hero-color)
+
+                    transition: background .1s ease-out, left .05s ease-out
+
+            img
+                display: block
+                height: 100%
+
+                mask-image: var(--tex-heroPrestigeMask)
+                mask-repeat: no-repeat
+                mask-size: 105%
+                mask-position: 50% 10%
+
+                -webkit-user-drag: none
+                user-select: none
+
+        .new
+            position: absolute
+            top: calc($spacing-top / 2)
+            right: -18px
+            transform: translateY(-25%)
+
+            padding: 10px 30px
+
+            background: var(--tex-tab-active)
+            background-size: 100% 100%
+
+            display: flex
+            justify-content: center
+            align-items: center
+
+            font-family: $font-heavy
+            font-size: 30px
+            color: $text-color
+
+            z-index: 2
+
+            +media-max-tablet
+                top: calc($spacing-top / 1.5)
+                right: -10px
+
+                font-size: 24px
+                padding: 5px 10px
+
+        .info
+            position: relative
+            width: 100%
+            height: 100%
+
+            padding-bottom: 50px
+            padding-right: 40px
+
+            display: flex
+            flex-direction: column
+            justify-content: center
+            align-items: center
+            gap: 10px
+
+            +media-max-tablet
+                gap: 3px
+
+            .name
+                font-size: 28px
+                line-height: 24px
+                font-style: italic
+                text-transform: uppercase
+                text-align: center
+                color: $blue
+
+                +media-desktop
+                    font-size: 38px
+                    line-height: 32px
+
+                +media-large-desktop
+                    font-size: 58px
+                    line-height: 52px
+
+        .check
+            position: absolute
+            top: $spacing-top
+            right: 5.5px
+
+            .check-tex
+                transform: skew(-8deg)
+
+        .bar
+            position: absolute
+            bottom: 0
+            left: 0
+            width: 100%
+            height: 50px
+
+            padding: 0 40px 0 20px
+            background: $dark
+
+            +bg-mask
+            mask-size: calc(var(--width) + 2px) 180px
+
+            display: flex
+            justify-content: space-between
+            align-items: center
+
+            +media-mobile
+                padding: 0 30px 0 20px
+
+            .role
+                display: flex
+                align-items: center
+                gap: 10px
+                font-family: $font-heavy
+                font-size: 28px
+                text-transform: uppercase
+
+                color: #fff
+
+                +media-max-tablet
+                    font-size: 17px
+
+            .rank-icon-wrapper
+                width: 30px
+                height: 30px
+
+                display: flex
+                justify-content: center
+                align-items: center
+
+                img
+                    width: 50px
+
+    .list
+        width: 100%
+
+        display: flex
+        flex-direction: column
+        flex-wrap: nowrap
+        align-items: center
+        gap: 20px
+
+        +media-tablet
+            flex-direction: row
+            justify-content: center
+            flex-wrap: wrap
+            align-items: start
+
+    .table-wrapper
+        width: 100%
+        overflow-x: auto
+        +scrollbar($background: transparent, $thumb: $light-blue, $active: $color)
+
+        table
+            border-collapse: collapse
+            width: 100%
+
+            thead
+                border-collapse: collapse
+                position: sticky
+                top: 0
+                z-index: 2
+
+                th
+                    padding: 14px 20px
+                    background: $blue
+                    border-bottom: 2px solid $color
+                    
+                    font-family: $font-bold
+                    font-weight: normal
+                    font-size: 20px
+
+                    text-align: left
+                    text-transform: uppercase
+                    color: $light
+                    white-space: nowrap
+
+                    &.num
+                        text-align: right
+
+                    &.center
+                        text-align: center
+
+                    &.sortable
+                        cursor: pointer
+                        user-select: none
+
+                        +hover
+                            color: #fff
+
+                    &.no-left-pad
+                        padding-left: 0
+
+                    .caret
+                        font-size: 12px
+                        margin-left: 6px
+
+            .hero-row
+                background-color: rgb(0 0 0 / 25%)
+
+                border-left: 4px solid var(--rank-color)
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06)
+                
+                cursor: pointer
+                transition: background 0.1s
+
+                &.favourite
+                    background-color: rgb(255 255 0 / 5%)
+
+                +hover
+                    background: rgba(255, 255, 255, 0.06)
+
+                    .name-cell
+                        +hover
+                            a
+                                color: $color
+                                // text-decoration: underline
+
+                td
+                    padding: 0 20px 0 0
+                    vertical-align: middle
+
+                td.role-cell,
+                td.rank-cell,
+                td.num-cell
+                    padding: 0 20px
+
+            .name-cell
+                position: relative
+                min-width: 220px
+
+                display: flex
+                align-items: center
+                gap: 16px
+
+                .favourite-check
+                    position: absolute
+                    left: 0
+                    top: 0
+
+                    z-index: 2
+
+                .portrait
+                    flex-shrink: 0
+                    height: 80px
+                    width: auto
+                    transform: scaleX(-1)
+
+                    object-fit: contain
+                    mask-image: linear-gradient(to bottom left, black 20%, transparent 95%)
+
+                    +media($minmax: 'max', $size: 1320px)
+                        width: 80px
+                        object-fit: cover
+                        object-position: 70%
+
+                a
+                    font-family: $font-bold
+                    font-size: 24px
+                    color: $light
+                    text-decoration: none
+                    text-transform: uppercase
+
+                    +hover
+                        color: $color
+                        // text-decoration: underline
+
+                    +media($minmax: 'max', $size: 1320px)
+                        font-size: 20px
+
+            .role-cell
+                div
+                    height: 100%
+
+                    display: flex
+                    justify-content: center
+                    align-items: center
+
+                .role-icon
+                    width: 44px
+                    height: 44px
+
+                    object-fit: contain
+                    filter: brightness(0) invert(1)
+
+                    +media($minmax: 'max', $size: 1320px)
+                        width: 36px
+                        height: 36px
+
+            .rank-cell
+                div
+                    height: 100%
+
+                    display: flex
+                    justify-content: center
+                    align-items: center
+                    gap: 0
+
+                    white-space: nowrap
+
+                .rank-icon
+                    width: 56px
+                    height: 56px
+
+                    object-fit: contain
+                    filter: brightness(1.4)
+
+                span
+                    font-family: $font-bold
+                    font-size: 20px
+                    text-transform: uppercase
+                    color: color-mix(in srgb, var(--rank-color), white 60%)
+
+            .num-cell
+                font-family: $font-bold
+                font-size: 26px
+                color: color-mix(in srgb, var(--rank-color), white 60%)
+                text-align: center
+                white-space: nowrap
+
+                &.xp
+                    font-family: $font-body
+                    font-size: 20px
+                    color: color-mix(in srgb, var(--rank-color), white 20%)
+                    text-align: right
+
+            .progress-cell
+                width: 25%
+
+                .progress-bar
+                    position: relative
+                    width: 100%
+                    height: 30px
+                    background: rgba(255, 255, 255, 0.1)
+
+                    .fill
+                        position: absolute
+                        top: 0
+                        left: 0
+                        height: 100%
+
+                        background: var(--rank-color)
+                        filter: saturate(1.2) brightness(1)
+
+                    .xp-label
+                        position: absolute
+                        top: 50%
+                        left: 50%
+                        transform: translate(-50%, -50%)
+
+                        font-family: $font-body
+                        font-size: 12px
+                        color: #fff
+                        white-space: nowrap
+
+                        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8)
+                        opacity: 1
+                        transition: opacity 0.15s
+
+            .hero-row
+                +hover
+                    .progress-cell .xp-label
+                        opacity: 1
+
+            +media($size: 1150px, $minmax: 'max')
+                display: none
+
+    .hero-cards
+        display: none
+        width: 100%
+
+        +media($size: 1150px, $minmax: 'max')
+            display: flex
+            flex-direction: column
+            gap: 4px
+
+        .cards-controls
+            display: flex
+            flex-direction: column
+            gap: 6px
+
+            .sort-label
+                font-family: $font-bold
+                font-size: 24px
+                color: $light
+
+            .sort-row
+                display: flex
+                align-items: center
+                gap: 10px
+
+                :deep(.dropdown)
+                    flex: 1
+
+            .dir-toggle
+                align-self: stretch
+                flex-shrink: 0
+
+                padding: 0 16px
+                background: transparent
+
+                border: 3px solid $light-blue-highlight
+                outline: none
+
+                font-size: 18px
+                font-family: $font-body
+                color: $light
+                white-space: nowrap
+
+                cursor: pointer
+
+                +hover
+                    background: rgba(255, 255, 255, 0.06)
+                    color: #fff
+
+        .hero-card
+            padding: 10px 12px
+            background-color: rgb(0 0 0 / 25%)
+
+            border-left: 4px solid var(--rank-color)
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06)
+            
+            cursor: pointer
+            transition: background 0.1s
+
+            &.favourite
+                background-color: rgb(255 255 0 / 5%)
+
+            +hover
+                background: rgba(255, 255, 255, 0.06)
+
+            .card-top
+                display: flex
+                align-items: center
+                gap: 10px
+
+                margin-bottom: 8px
+
+                .portrait
+                    height: 52px
+                    width: 56px
+                    object-fit: cover
+                    object-position: 75%
+                    flex-shrink: 0
+
+                .card-identity
+                    flex: 1
+                    display: flex
+                    flex-direction: column
+                    gap: 2px
+
+                    a
+                        font-family: $font-bold
+                        font-size: 18px
+                        color: $light
+                        text-decoration: none
+                        text-transform: uppercase
+
+                        +hover
+                            color: $color
+                            // text-decoration: underline
+
+                    .card-role
+                        display: flex
+                        align-items: center
+
+                        .role-icon
+                            width: 28px
+                            height: 28px
+                            object-fit: contain
+                            filter: brightness(0) invert(1)
+
+                .card-rank
+                    display: flex
+                    align-items: center
+
+                    .rank-icon
+                        width: 52px
+                        height: 52px
+                        object-fit: contain
+                        filter: brightness(1.4)
+
+                        +media-phone
+                            width: 32px
+                            height: 32px
+
+                    span
+                        font-family: $font-bold
+                        font-size: 16px
+                        text-transform: uppercase
+                        color: color-mix(in srgb, var(--rank-color), white 60%)
+
+                        +media-phone
+                            font-size: 13px
+
+            .progress-bar
+                position: relative
+                width: 100%
+                height: 22px
+
+                background: rgba(255, 255, 255, 0.1)
+                margin-bottom: 6px
+
+                .fill
+                    position: absolute
+                    top: 0
+                    left: 0
+                    height: 100%
+
+                    background: var(--rank-color)
+                    filter: saturate(1.2) brightness(1)
+
+                .xp-label
+                    position: absolute
+                    top: 50%
+                    left: 50%
+                    transform: translate(-50%, -50%)
+                    
+                    font-family: $font-body
+                    font-size: 11px
+                    color: #fff
+                    white-space: nowrap
+                    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8)
+
+            .card-stats
+                display: flex
+                justify-content: space-between
+
+                .level
+                    font-family: $font-bold
+                    font-size: 15px
+                    color: color-mix(in srgb, var(--rank-color), white 60%)
+
+                .xp
+                    font-family: $font-body
+                    font-size: 13px
+                    color: color-mix(in srgb, var(--rank-color), white 20%)
+
+    .no-results
+        display: flex
+        flex-direction: column
+        justify-content: center
+        align-items: center
+        gap: 20px
+
+        padding-top: 80px
+
+        +mediaIOS
+            padding-bottom: env(safe-area-inset-bottom)
+
+        p
+            font-family: $font-heavy
+            font-size: 20px
+            text-transform: uppercase
+            color: $light

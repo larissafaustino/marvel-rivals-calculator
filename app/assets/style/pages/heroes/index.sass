@@ -1,0 +1,45 @@
+main
+    width: 100%
+    min-height: 100vh
+
+    display: flex
+    justify-content: center
+    align-items: start
+
+    background: var(--tex-darkBackground)
+    background-size: 100% 100vh
+    background-attachment: fixed
+
+    padding: 40px 20px 20px 20px
+
+    +media-desktop
+        padding: 20px 50px 50px 50px
+
+    +media-mobile
+        background-size: cover
+
+    +mediaIOS
+        background: transparent
+
+        &::before
+            content: "'"
+            position: fixed
+            top: 0
+            left: 0
+            width: 100%
+            height: 100vh
+            
+            background: var(--tex-darkBackground)
+            background-position: top
+            background-size: cover
+
+            z-index: -1
+            pointer-events: none
+
+    .container
+        width: 100%
+        display: flex
+        flex-direction: column
+        justify-content: center
+        align-items: center
+        gap: 20px

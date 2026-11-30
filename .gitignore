@@ -1,0 +1,41 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Other
+scripts/*
+!scripts/fetch-commits.js
+!scripts/appropriate.ts
+!scripts/add-hero
+!scripts/add-hero/*
+!scripts/add-achievement.ts
+!scripts/parse-achievements-table
+!scripts/parse-achievements-table/*
+!scripts/parse-costumes
+!scripts/parse-costumes/*
+!scripts/parse-nameplates
+!scripts/parse-nameplates/*
+!scripts/generate-hero-seo-image
+!scripts/generate-hero-seo-image/*
+!scripts/tsconfig.json

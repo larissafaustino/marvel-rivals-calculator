@@ -1,0 +1,17 @@
+@font-face {
+    font-family: MarvelRivals;
+    src: url(https://www.marvelrivals.com/pc/gw/20241128194803/font/NunitoSans10ptCondensedMedium_a1bedac6.ttf) format("truetype");
+}
+@font-face {
+    font-family: MarvelRivalsBold;
+    src: url(https://www.marvelrivals.com/pc/gw/20241128194803/font/RefrigeratorDeluxeBold_30fce753.ttf) format("truetype");
+}
+@font-face {
+    font-family: MarvelRivalsHeavy;
+    src: url(https://www.marvelrivals.com/pc/gw/20240301101352//css/RefrigeratorDeluxeHeavy_8349567.ttf) format("truetype");
+}
+
+@font-face {
+    font-family: MRBody;
+    src: url(https://www.marvelrivals.com/pc/gw/20241128194803/font/NunitoSans10ptCondensedMedium_a1bedac6.ttf) format("truetype");
+}
