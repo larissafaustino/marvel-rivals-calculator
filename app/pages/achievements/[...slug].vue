@@ -4,7 +4,7 @@
         
         <div class="mobile-title dark">
             <h1>
-                Achievements
+                {{ $t('Achievements') }}
             </h1>
         </div>
         <UiSeparator class="mobile-separator with-spacing" dark />
@@ -33,7 +33,7 @@
                         </div>
                         <div class="name">
                             <h4>
-                                {{ category.name }}
+                                {{ $t(category.name) }}
                             </h4>
                         </div>
                     </div>
@@ -97,6 +97,7 @@
 <style src="@/assets/style/pages/achievements.sass" scoped></style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { ACHIEVEMENT_CATEGORIES, ACHIEVEMENT_ICONS, ACHIEVEMENT_RARITY_NAMES, getAchievements, type AchievementCategory, type AchievementType, type AchievementTypeCategory, type AchievementTypeRarity } from '~/assets/data/achievements/achievements';
 import { PreferencesStoreSchema, type PreferencesStore, DEFAULT_PREFERENCES_STORE } from '~/assets/data/common';
 import type { Option } from '~/components/form/Dropdown.vue';
@@ -126,22 +127,22 @@ const category = computed(() => {
     return catId as AchievementTypeCategory;
 });
 
-const title = `Achievements | MR Proficiency Calculator`
+const title = () => `${t('Achievements')} | MR Proficiency Calculator`
 const description = `See all achievements in the game and track your progress.`
 const image = useAbsoluteUrl('/img/seo/og-image-achievements.webp');
-const imageAlt = `${title} - ${description}`;
+const imageAlt = `Achievements | MR Proficiency Calculator - ${description}`;
 useSeoMeta({
     title,
     description,
 
-    ogTitle: title,
+    ogTitle: 'Achievements | MR Proficiency Calculator',
     ogUrl: useCanonicalUrl('achievements'),
     ogImage: image,
     ogImageWidth: '1200',
     ogImageHeight: '630',
     ogImageAlt: imageAlt,
 
-    twitterTitle: title,
+    twitterTitle: 'Achievements | MR Proficiency Calculator',
     twitterDescription: description,
     twitterImage: image,
     twitterImageAlt: imageAlt,
@@ -191,7 +192,7 @@ const rarityFilterOptions = computed<Option[]>(() => [
     ...objectEntries(ACHIEVEMENT_ICONS[selectedCategory.value])
         .filter(([key]) => key !== 'normal')
         .map(([key, icon]) => {
-            const name = ACHIEVEMENT_RARITY_NAMES[key as AchievementTypeRarity].toUpperCase();
+            const name = t(ACHIEVEMENT_RARITY_NAMES[key as AchievementTypeRarity]).toUpperCase();
 
             return {
                 leftIcon: {

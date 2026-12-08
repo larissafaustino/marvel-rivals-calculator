@@ -6,20 +6,20 @@
 
         <div class="configure-costume">
             <div class="setting">
-                <label>Name</label>
+                <label>{{ $t('Name') }}</label>
                 <FormAdvancedInput
-                    input-placeholder="e.g.: Breezy Helmet"
+                    :input-placeholder="$t('e.g.: {value}', { value: 'Breezy Helmet' })"
                     v-model="costumeModel.name"
                 />
             </div>
 
             <div class="setting">
-                <label>Rarity</label>
+                <label>{{ $t('Rarity') }}</label>
                 <FormDropdown
                     :options="RARITIES"
                     v-model="costumeModel.rarity"
 
-                    placeholder="SELECT RARITY"
+                    :placeholder="$t('SELECT RARITY')"
                 />
             </div>
 
@@ -29,27 +29,27 @@
                     color-scheme="dark"
                     v-model="costumeModel.customizable"
                 >
-                    Customizable
+                    {{ $t('Customizable') }}
                 </FormCheckbox>
             </div>
 
             <div class="setting">
-                <label>Category</label>
+                <label>{{ $t('Category') }}</label>
                 <FormDropdown
                     :options="CATEGORIES"
                     v-model="costumeModel.category"
                     search
                     mobile-overlay
 
-                    placeholder="SELECT CATEGORY"
+                    :placeholder="$t('SELECT CATEGORY')"
                 />
             </div>
 
             <div class="setting">
-                <label>Source</label>
+                <label>{{ $t('Source') }}</label>
                 <div class="bi-input">
                     <FormAdvancedInput
-                        input-placeholder="e.g.: Summer Special"
+                        :input-placeholder="$t('e.g.: {value}', { value: 'Summer Special' })"
                         v-model="costumeModel.source"
                     />
                     <FormDropdown
@@ -58,16 +58,16 @@
                         search
                         mobile-overlay
 
-                        placeholder="SELECT SOURCE"
+                        :placeholder="$t('SELECT SOURCE')"
                     />
                 </div>
             </div>
 
             <div class="setting">
-                <label>Theme</label>
+                <label>{{ $t('Theme') }}</label>
                 <div class="bi-input">
                     <FormAdvancedInput
-                        input-placeholder="e.g.: Swimsuit Special"
+                        :input-placeholder="$t('e.g.: {value}', { value: 'Swimsuit Special' })"
                         v-model="costumeModel.theme"
                     />
                     <FormDropdown
@@ -76,15 +76,15 @@
                         search
                         mobile-overlay
 
-                        placeholder="SELECT THEME"
+                        :placeholder="$t('SELECT THEME')"
                     />
                 </div>
             </div>
 
             <br/>
             <div class="setting">
-                <label>Costume Image</label>
-                <p>A 684x684 (1:1) image.</p>
+                <label>{{ $t('Costume Image') }}</label>
+                <p>{{ $t('A 684x684 (1:1) image.') }}</p>
 
                 <div
                     :class="{
@@ -109,14 +109,14 @@
                         width="40px"
                         height="40px"
                     />
-                    <p>Drag and drop your costume image here</p>
-                    <p class="or">or</p>
+                    <p>{{ $t('Drag and drop your costume image here') }}</p>
+                    <p class="or">{{ $t('or') }}</p>
                     <ul>
                         <li @click="fileUploadInput?.click()">
-                            Select image
+                            {{ $t('Select image') }}
                         </li>
                         <li @click="removeImage">
-                            Remove image
+                            {{ $t('Remove image') }}
                         </li>
                     </ul>
                 </div>
@@ -124,15 +124,15 @@
 
             <br/>
             <FormButton size="small" color-scheme="dark" @click="deleteCostume">
-                Delete Costume
+                {{ $t('Delete Costume') }}
             </FormButton>
         </div>
 
         <div class="buttons">
             <FormButton size="small" @click="confirm">
-                Confirm
+                {{ $t('Confirm') }}
             </FormButton>
-            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">Cancel</FormButton>
+            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">{{ $t('Cancel') }}</FormButton>
         </div>
 
         <input
@@ -358,6 +358,7 @@
 </style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { getAllCategories, getAllSources, getAllThemes, getCategoryIcon, type Costume } from '~/assets/data/cosmetics/costumes/costumes';
 import type { Option } from '../form/Dropdown.vue';
 import { deleteCostumeImage, loadCostumeImage } from '~/services/costume-image-operations';
@@ -454,7 +455,7 @@ const fileUploadInput: Ref<HTMLInputElement|null> = ref(null);
 async function addImage(files?: FileList|null) {
     if (!files || !files[0] || !files[0].type.startsWith('image/')) {
         notify(
-            `File could not be imported!`,
+            t('File could not be imported!'),
             3000,
             { image: 'warning', color: '#c94f36' }
         );
@@ -516,8 +517,8 @@ function confirm() {
 
 async function deleteCostume() {
     openModal(ConfirmModal, {
-        title: 'Delete Costume',
-        message: 'Are you sure you want to delete this costume? This action is irreversible.',
+        title: t('Delete Costume'),
+        message: t('Are you sure you want to delete this costume? This action is irreversible.'),
     })
     .promise
     .then(async () => {

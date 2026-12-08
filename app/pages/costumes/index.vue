@@ -4,7 +4,7 @@
         
         <div :class="{'mobile-title': 1, dark: 1, small: mode == 'collection'}">
             <h1>
-                Costumes
+                {{ $t('Costumes') }}
             </h1>
         </div>
         <UiSeparator v-if="mode != 'collection'" class="mobile-separator with-spacing" dark />
@@ -13,22 +13,22 @@
             <ClientOnly>
                 <div v-if="mode == 'collection' && collection" class="collection-title dark">
                     <p>
-                        <span>{{ collectionOwnerPossesive }}</span> Collection
+                        <span v-html="$t('<span>{possessive}</span> Collection', { possessive: collectionOwnerPossesive, name: collection.owner })" />
                     </p>
                     <div class="title-section">
                         <div
                             v-if="!mobile"
                             class="owned-count"
                         >
-                            <span class="owned">{{ ownedCostumesCount }}</span>/<span class="total">{{ sortedCostumes.length }} OWNED</span>
+                            <span class="owned">{{ ownedCostumesCount }}</span>/<span class="total">{{ sortedCostumes.length }} {{ $t('OWNED') }}</span>
                         </div>
 
                         <h2>
-                            {{ collection.title }}
+                            {{ $t(collection.title ?? '') }}
                         </h2>
 
                         <div v-if="mobile" class="owned-count">
-                            <span class="owned">{{ ownedCostumesCount }}</span>/<span class="total">{{ sortedCostumes.length }} OWNED</span>
+                            <span class="owned">{{ ownedCostumesCount }}</span>/<span class="total">{{ sortedCostumes.length }} {{ $t('OWNED') }}</span>
                         </div>
 
                         <div class="options">
@@ -92,7 +92,7 @@
                         class="owned-count"
                     >
                         <ClientOnly>
-                            <span class="owned">{{ ownedCostumesCount }}</span>/<span class="total">{{ sortedCostumes.length }} OWNED</span>
+                            <span class="owned">{{ ownedCostumesCount }}</span>/<span class="total">{{ sortedCostumes.length }} {{ $t('OWNED') }}</span>
                         </ClientOnly>
                     </p>
 
@@ -105,7 +105,7 @@
 
                         <div class="dropdown-like" @click="toggleFiltersVisible">
                             <div class="content">
-                                {{ filtersVisible ? 'HIDE FILTERS' : 'SHOW FILTERS' }}
+                                {{ filtersVisible ? $t('HIDE FILTERS') : $t('SHOW FILTERS') }}
                             </div>
                             <div :class="{icon: 1, up: filtersVisible}" />
                         </div>
@@ -124,7 +124,7 @@
                                 :class="{breakHidden: !filtersVisible}"
                                 ref="owned-dropdown"
 
-                                placeholder="OWNERSHIP"
+                                :placeholder="$t('OWNERSHIP')"
                                 :options="[
                                     { label: 'ALL', value: undefined },
                                     { label: 'OWNED', value: 'owned' },
@@ -158,7 +158,7 @@
                             @click="mode = 'make-collection'"
                         >
                             <div class="content">
-                                SELECT ITEMS
+                                {{ $t('SELECT ITEMS') }}
                             </div>
                             <Tex
                                 image="checklist"
@@ -177,7 +177,7 @@
                             size="medium"
                             color-scheme="dark"
                         >
-                            PREVIEW
+                            {{ $t('PREVIEW') }}
                         </FormCheckbox>
                         <div class="buttons">
                             <div
@@ -185,7 +185,7 @@
                                 @click="cancelCollection"
                             >
                                 <div class="content">
-                                    {{ collectionItems.size ? 'DESELECT' : 'CANCEL' }}
+                                    {{ collectionItems.size ? $t('DESELECT') : $t('CANCEL') }}
                                 </div>
                                 <Tex
                                     image="close"
@@ -202,8 +202,8 @@
                                 <div class="content">
                                     {{ 
                                         sortedCostumes.every(c => collectionItems.has(c.id))
-                                     ? 'DESELECT ALL'
-                                     : 'SELECT ALL'
+                                     ? $t('DESELECT ALL')
+                                     : $t('SELECT ALL')
                                     }}
                                 </div>
                                 <Tex
@@ -223,7 +223,7 @@
                                     { label: 'OWNED', value: 'owned' },
                                     { label: 'UNOWNED', value: 'unowned' },
                                 ]"
-                                placeholder="MARK AS"
+                                :placeholder="$t('MARK AS')"
 
                                 :model-value="''"
                                 @update:model-value="markAs($event as 'owned'|'unowned')"
@@ -238,7 +238,7 @@
                                 @click="makeCollection"
                             >
                                 <div class="content">
-                                    {{ editingCollection ? 'SAVE COLLECTION' : 'MAKE COLLECTION' }}
+                                    {{ editingCollection ? $t('SAVE COLLECTION') : $t('MAKE COLLECTION') }}
                                 </div>
                                 <Tex
                                     image="plus"
@@ -252,7 +252,7 @@
                     </div>
                 </div>
 
-                <p v-if="mode == 'make-collection' && !touch"><i>You can select multiple by holding <b>SHIFT</b></i></p>
+                <p v-if="mode == 'make-collection' && !touch"><i v-html="$t('You can select multiple by holding <b>SHIFT</b>')" /></p>
             </ClientOnly>
             <div v-if="sortedCostumes.length" class="list">
                 <UiVirtualizedScroll
@@ -280,19 +280,19 @@
                 <template
                     v-if="mode == 'default' || collectionItems.size || collection?.items.length"
                 >
-                    <p>No costumes match your filters</p>
+                    <p>{{ $t('No costumes match your filters') }}</p>
                     <FormButton
                         size="tiny"
                         @click="resetFilters"
                     >
-                        Reset filters
+                        {{ $t('Reset filters') }}
                     </FormButton>
                 </template>
                 <template v-else>
                     <p v-if="isOwnCollection || mode == 'make-collection'">
-                        You have no items in your collection.
+                        {{ $t('You have no items in your collection.') }}
                     </p>
-                    <p v-else>There are no items in this collection. Odd...</p>
+                    <p v-else>{{ $t('There are no items in this collection. Odd...') }}</p>
                 </template>
             </div>
         </div>
@@ -302,6 +302,7 @@
 <style src="@/assets/style/pages/costumes.sass" scoped></style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { DEFAULT_PREFERENCES_STORE, DEFAULT_PROFILE_STORE, PreferencesStoreSchema, ProfileStoreSchema, type HeroData, type PreferencesStore } from '~/assets/data/common';
 import { CostumeCollectionSchema, CostumeCollectionStoreSchema, getAllCategories, getAllPropertyValuesFromList, getAllSources, getAllThemes, getCategoryIcon, getCostumesAsList, OFFICIAL_COLLECTIONS, RARITY_ORDER, type Costume, type CostumeCollection } from '~/assets/data/cosmetics/costumes/costumes';
 import { HERO_LIST } from '~/assets/data/heroes';
@@ -311,10 +312,10 @@ import CollectionSetupModal from '~/components/modals/CollectionSetupModal.vue';
 import ConfirmModal from '~/components/modals/ConfirmModal.vue';
 import CostumeDetailModal from '~/components/modals/CostumeDetailModal.vue';
 
-const title = `Costumes | MR Proficiency Calculator`
+const title = () => `${t('Costumes')} | MR Proficiency Calculator`
 const description = `View and search all costumes, see details, and track your owned costumes.`
 const image = useAbsoluteUrl('/img/seo/og-image-costumes.webp');
-const imageAlt = `${title} — ${description}`;
+const imageAlt = `Costumes | MR Proficiency Calculator — ${description}`;
 useSeoMeta({
     title,
     description,
@@ -460,7 +461,7 @@ function selectOption(option: 'add'|'edit'|'delete') {
         });
 
         notify(
-            `Collection ${newCollection.title!} was imported successfully.`,
+            t('Collection {title} was imported successfully.', { title: newCollection.title! }),
             3000,
             { image: 'check', color: '#458a14' }
         );
@@ -472,8 +473,8 @@ function selectOption(option: 'add'|'edit'|'delete') {
 
         // ask to confirm
         openModal(ConfirmModal, {
-            title: `Are you sure you want to delete this collection?`,
-            message: `This action is irreversible!`
+            title: t('Are you sure you want to delete this collection?'),
+            message: t('This action is irreversible!')
         })
         .promise
         .then(() => {
@@ -514,7 +515,7 @@ function decodeCollection(collectionB64: string|undefined) {
 
     function fail() {
         notify(
-            `Uh-oh... The collection link was broken.`,
+            t('Uh-oh... The collection link was broken.'),
             10000,
             { image: 'chainBroken', color: '#c94f36' }
         );
@@ -611,7 +612,7 @@ onMounted(checkCreateCollection);
 async function makeCollection() {
     if (!collectionItems.value.size) {
         notify(
-            `Your collection doesn't contain any costumes!`,
+            t('Your collection doesn\'t contain any costumes!'),
             3000,
             { image: 'warning', color: '#c94f36' }
         );
@@ -621,7 +622,7 @@ async function makeCollection() {
 
     if (collectionItems.value.size >= 150) {
         notify(
-            `Your collection size exceedes the maximum 150 costumes!`,
+            t('Your collection size exceedes the maximum 150 costumes!'),
             3000,
             { image: 'warning', color: '#c94f36' }
         );
@@ -638,8 +639,8 @@ async function makeCollection() {
             existingCollection = collectionsStore.value.find(c => c.id == editCollectionId);
 
         const { title, showOwner } = await openModal(CollectionSetupModal, {
-            title: editingCollection.value ? `Update collection details` : `Give your collection a title`,
-            inputPlaceholder: `Collection title...`,
+            title: editingCollection.value ? t('Update collection details') : t('Give your collection a title'),
+            inputPlaceholder: t('Collection title...'),
 
             inputValue: existingCollection?.title ?? undefined,
             showOwner: typeof existingCollection?.owner === 'undefined'
@@ -650,7 +651,7 @@ async function makeCollection() {
 
         if ((title.length ?? 0) < 3 || (title.length ?? 0) > 50) {
             notify(
-                `Your collection's name must be between 3 and 50 characters!`,
+                t('Your collection\'s name must be between 3 and 50 characters!'),
                 3000,
                 { image: 'warning', color: '#c94f36' }
             );
@@ -674,8 +675,8 @@ async function makeCollection() {
         collectionsStore.value.push(cloneObjectRefAsRaw<CostumeCollection>(collection)!);
         notify(
             existingCollection
-            ? `Collection ${collection.title!} was modified successfully.`
-            : `Collection ${collection.title!} was created successfully.`,
+            ? t('Collection {title} was modified successfully.', { title: collection.title! })
+            : t('Collection {title} was created successfully.', { title: collection.title! }),
             5000,
             { image: 'check', color: '#458a14' }
         );
@@ -690,7 +691,7 @@ async function makeCollection() {
         setClipboard(`${config.domainHttp}/costumes?collection=${collectionBase64}`);
 
         notify(
-            `${collection.title!}'s shareable link was copied to your clipboard.`,
+            t('The shareable link of {title} was copied to your clipboard.', { title: collection.title! }),
             5000,
             { image: 'check', color: '#458a14' }
         );
@@ -736,8 +737,8 @@ async function cancelCollection() {
     if (collectionItems.value.size > 0) {
         try {
             await openModal(ConfirmModal, {
-                title: `Are you sure?`,
-                message: `You are about to discard ${collectionItems.value.size} selected costumes.`
+                title: t('Are you sure?'),
+                message: t('You are about to discard {count} selected costumes.', { count: collectionItems.value.size })
             }).promise
         }
         catch {
@@ -784,7 +785,7 @@ function shareCollection() {
     setClipboard(`${config.domainHttp}/costumes?collection=${collectionBase64OrId}`);
 
     notify(
-        `${collection.value.title!}'s shareable link was copied to your clipboard.`,
+        t('The shareable link of {title} was copied to your clipboard.', { title: t(collection.value.title!) }),
         5000,
         { image: 'check', color: '#458a14' }
     );

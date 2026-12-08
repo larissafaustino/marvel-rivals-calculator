@@ -7,7 +7,7 @@
     >
         <div class="stats-container">
             <template v-if="stats.avgStats">
-                <h3>Generic Average Stats per 10 minutes</h3>
+                <h3>{{ $t('Generic Average Stats per 10 minutes') }}</h3>
                 <ul class="stats with-border-decorations">
                     <li v-for="[statType, statValue] in Object.entries(stats.avgStats)">
                         <img
@@ -15,17 +15,17 @@
                             :alt="`${CHALLENGE_ICONS[statType as Challenge['type']]!} Icon`"
                             draggable="false"
                         >
-                        <p>{{ CHALLENGE_NAMES[statType as Challenge['type']]! }}</p>
-                        <p class="stat-value">{{ statValue.toLocaleString(undefined, { maximumFractionDigits: 1 }) }}</p>
+                        <p>{{ $t(CHALLENGE_NAMES[statType as Challenge['type']]!) }}</p>
+                        <p class="stat-value">{{ statValue.toLocaleString(intlLocale(), { maximumFractionDigits: 1 }) }}</p>
                     </li>
                 </ul>
-                <h4>DATA FROM <span>{{ stats.matchCount.toLocaleString() }}</span> MATCHES</h4>
+                <h4 v-html="$t('DATA FROM <span>{count}</span> MATCHES', { count: stats.matchCount.toLocaleString(intlLocale()) })" />
             </template>
-            <p v-else>We don't have generic average stats for this hero yet.</p>
+            <p v-else>{{ $t('We don\'t have generic average stats for this hero yet.') }}</p>
 
             <ClientOnly>
                 <template v-if="hasAvgStatsNonGeneric">
-                    <h3>Your Average Stats per 10 minutes</h3>
+                    <h3>{{ $t('Your Average Stats per 10 minutes') }}</h3>
                     <ul class="stats with-border-decorations">
                         <li v-for="[statType, statValue] in Object.entries(usedAverageStats).filter(([t]) => t != 'play')">
                             <img
@@ -33,8 +33,8 @@
                                 :alt="`${CHALLENGE_ICONS[statType as Challenge['type']]!} Icon`"
                                 draggable="false"
                             >
-                            <p>{{ CHALLENGE_NAMES[statType as Challenge['type']]! }}</p>
-                            <p class="stat-value">{{ statValue.toLocaleString(undefined, { maximumFractionDigits: 1 }) }}</p>
+                            <p>{{ $t(CHALLENGE_NAMES[statType as Challenge['type']]!) }}</p>
+                            <p class="stat-value">{{ statValue.toLocaleString(intlLocale(), { maximumFractionDigits: 1 }) }}</p>
                         </li>
                     </ul>
                     <FormButton size="small" @click="$emit('edit-avg-stats')">
@@ -45,7 +45,7 @@
                             width="40px"
                             height="40px"
                         />
-                        CHANGE YOUR STATS
+                        {{ $t('CHANGE YOUR STATS') }}
                     </FormButton>
                 </template>
                 <FormButton v-else size="small" @click="$emit('edit-avg-stats')">
@@ -56,7 +56,7 @@
                         width="40px"
                         height="40px"
                     />
-                    ADD YOUR OWN STATS
+                    {{ $t('ADD YOUR OWN STATS') }}
                 </FormButton>
             </ClientOnly>
         </div>
@@ -73,15 +73,15 @@
                 v-model="timeArcade"
             >
                 <template #off>
-                    QUICK/COMP
+                    {{ $t('QUICK/COMP') }}
                 </template>
                 <template #on>
-                    ARCADE
+                    {{ $t('ARCADE') }}
                 </template>
             </FormToggle>
 
             <div class="item">
-                <h3>Time played</h3>
+                <h3>{{ $t('Time played') }}</h3>
                 <h2 class="editable" @click="editGameHours">
                     <span>{{ gameHours }}h</span>
                     <Tex
@@ -93,19 +93,19 @@
                     />
                 </h2>
                 <p v-if="!storedLevel.gameHours">
-                    This is an estimate.
+                    {{ $t('This is an estimate.') }}
                     <br/>
-                    Input your actual play time above.
+                    {{ $t('Input your actual play time above.') }}
                 </p>
             </div>
 
             <div class="item">
-                <h3>Time to LV{{ storedLevel.goal }} <span>(Goal)</span></h3>
+                <h3>{{ $t('Time to LV{level}', { level: storedLevel.goal }) }} <span>({{ $t('Goal') }})</span></h3>
                 <h2>{{ secondsToHoursString(totalEstimatedTimeAvg) }}h</h2>
             </div>
 
             <div class="item">
-                <h3>Time at LV{{ storedLevel.goal }} <span>(Sum)</span></h3>
+                <h3>{{ $t('Time at LV{level}', { level: storedLevel.goal }) }} <span>({{ $t('Sum') }})</span></h3>
                 <h2>{{ secondsToHoursString(timeSum) }}h</h2>
             </div>
         </div>
@@ -282,6 +282,7 @@
 </style>
 
 <script setup lang="ts">
+import { t, intlLocale } from '~/i18n';
 import { CHALLENGE_ICONS, CHALLENGE_NAMES, DEFAULT_HERO_STORE, getAverageStatsForHero, getHeroMatchCount, PlayerHeroStoreSchema, type Challenge, type HeroData, type PlayerHeroStore } from '~/assets/data/common';
 import { Calculator, type PersonalRankTimeEstimate } from '~/services/calculator';
 import InputModal from '../modals/InputModal.vue';
@@ -371,9 +372,9 @@ const timeSum = computed(() => totalEstimatedTimeAvg.value + gameSeconds.value);
 
 function editGameHours() {
     openModal(InputModal, {
-        title: `Set hero hours played`,
-        message: `Set your in-game hours played for ${hero.value.name}`,
-        inputPlaceholder: `e.g.: ${gameHoursNumber.value}`,
+        title: t('Set hero hours played'),
+        message: t('Set your in-game hours played for {hero}', { hero: hero.value.name }),
+        inputPlaceholder: t('e.g.: {value}', { value: gameHoursNumber.value }),
         inputValue: gameHoursNumber.value,
         numberInput: {
             step: 10,
@@ -385,7 +386,7 @@ function editGameHours() {
         const parsed = parseFloat(hours);
         if (isNaN(parsed)) {
             notify(
-                `The hours inputted are not a number!`,
+                t('The hours inputted are not a number!'),
                 3000,
                 { image: 'warning', color: '#c94f36' }
             );

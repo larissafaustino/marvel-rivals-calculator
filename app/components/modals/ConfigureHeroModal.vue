@@ -6,7 +6,7 @@
     
         <div class="settings">
             <div class="setting">
-                <label>Name</label>
+                <label>{{ $t('Name') }}</label>
                 <FormAdvancedInput
                     input-placeholder="e.g.: Colossus"
                     v-model="heroName"
@@ -16,21 +16,21 @@
                     v-if="invalidName"
                     class="popup"
                 >
-                    This name already exists, choose another.
+                    {{ $t('This name already exists, choose another.') }}
                 </div>
             </div>
             <div class="setting">
-                <label>Role(s)</label>
+                <label>{{ $t('Role(s)') }}</label>
                 <FormDropdown
                     :options="ROLES_DROPDOWN"
                     v-model="heroRoles"
                     
-                    placeholder="SELECT ROLE(S)"
+                    :placeholder="$t('SELECT ROLE(S)')"
                     concatenate-selected-options
                 />
             </div>
 
-            <h3>MISSIONS</h3>
+            <h3>{{ $t('MISSIONS') }}</h3>
 
             <div
                 class="mission"
@@ -38,16 +38,16 @@
             >
                 <div class="title">
                     <h3>
-                        MISSION {{ index + 1 }}
-                        <span v-if="mission.inserted && !mission.guessed" class="inserted">VALID</span>
-                        <span v-else-if="mission.guessed" class="guessed">AUTO</span>
+                        {{ $t('MISSION {number}', { number: index + 1 }) }}
+                        <span v-if="mission.inserted && !mission.guessed" class="inserted">{{ $t('VALID') }}</span>
+                        <span v-else-if="mission.guessed" class="guessed">{{ $t('AUTO') }}</span>
                         <span
                             v-else
                             class="invalid"
 
-                            title="Since no value was provided, this mission was not added"
+                            :title="$t('Since no value was provided, this mission was not added')"
                         >
-                            INVALID
+                            {{ $t('INVALID') }}
                         </span>
                     </h3>
                     <Tex
@@ -64,7 +64,7 @@
                     />
                 </div>
                 <div class="setting">
-                    <label>Type</label>
+                    <label>{{ $t('Type') }}</label>
                     <FormDropdown
                         :options="MISSION_TYPES"
                         v-model="mission.type"
@@ -72,7 +72,7 @@
                 </div>
 
                 <div v-if="!mission.editingRank" class="setting">
-                    <label>Any requirement</label>
+                    <label>{{ $t('Any requirement') }}</label>
                     <p>
                         <Tex
                             image="infoButton"
@@ -82,11 +82,11 @@
                             inline
                         />
                         <span>
-                            Type the mission's required stat number at any rank and we'll determine the rest.
+                            {{ $t('Type the mission\'s required stat number at any rank and we\'ll determine the rest.') }}
                         </span>
                     </p>
                     <FormAdvancedInput
-                        :input-placeholder="`e.g.: ${CHALLENGE_STATS[mission.type]?.example}`"
+                        :input-placeholder="$t('e.g.: {value}', { value: CHALLENGE_STATS[mission.type]?.example })"
                         :number-input="{
                             allowMath: mission.type == 'damage_heal' || mission.type == 'kos_assists',
                             step: CHALLENGE_STATS[mission.type]?.step ?? 100
@@ -97,8 +97,8 @@
                     />
 
                     <p class="info clickable">
-                        You can also manually type in every rank's requirements and points reward by clicking on the mission in the preview table or by
-                        <u @click="startEditMission(selectedRank, index + 1)">clicking here</u>.
+                        {{ $t('You can also manually type in every rank\'s requirements and points reward by clicking on the mission in the preview table or by') }}
+                        <u @click="startEditMission(selectedRank, index + 1)">{{ $t('clicking here') }}</u>.
                     </p>
 
                     <p v-if="mission.guessed" class="info">
@@ -110,7 +110,7 @@
                             height="12px"
                             inline
                         />
-                        We were able to determine all requirements.
+                        {{ $t('We were able to determine all requirements.') }}
                     </p>
                     <p v-else-if="mission.guessed === false" class="info">
                         <Tex
@@ -121,15 +121,15 @@
                             height="12px"
                             inline
                         />
-                        We were unable to find a match.
+                        {{ $t('We were unable to find a match.') }}
                     </p>
                 </div>
 
                 <div v-else class="setting">
                     <label class="with-image">
-                        EDITING 
+                        {{ $t('EDITING') }}
                         <img :src="mission.editingRank.icon" draggable="false" />
-                        {{ mission.editingRank.name }} RANK
+                        {{ $t('{rank} RANK', { rank: $t(mission.editingRank.name).toUpperCase() }) }}
                     </label>
                     <p>
                         <Tex
@@ -140,16 +140,16 @@
                             inline
                         />
                         <span>
-                            Type the mission's required stat number at the <b>{{ mission.editingRank.name }}</b> rank.
+                            <span v-html="$t('Type the mission\'s required stat number at the <b>{rank}</b> rank.', { rank: $t(mission.editingRank.name) })" />
                         </span>
                     </p>
 
                     <label class="with-image">
                         <img :src="CHALLENGE_ICONS[mission.type] ?? ''" draggable="false" />
-                        REQUIREMENT
+                        {{ $t('REQUIREMENT') }}
                     </label>
                     <FormAdvancedInput
-                        :input-placeholder="`e.g.: ${CHALLENGE_STATS[mission.type]?.example}`"
+                        :input-placeholder="$t('e.g.: {value}', { value: CHALLENGE_STATS[mission.type]?.example })"
                         :number-input="{
                             allowMath: mission.type == 'damage_heal' || mission.type == 'kos_assists',
                             step: CHALLENGE_STATS[mission.type]?.step ?? 100
@@ -165,10 +165,10 @@
                     />
                     <label class="with-image small">
                         <img :src="tex('proficiency', 'hover')" draggable="false" />
-                        REWARD
+                        {{ $t('REWARD') }}
                     </label>
                     <FormAdvancedInput
-                        :input-placeholder="`e.g.: 20`"
+                        :input-placeholder="$t('e.g.: {value}', { value: 20 })"
                         :number-input="{
                             step: 5
                         }"
@@ -183,15 +183,15 @@
                     />
 
                     <p class="info clickable">
-                        <u @click="stopEditMission(index + 1)">Go back to automatic</u>
-                        (Warning: this will reset the numbers you inserted!)
+                        <u @click="stopEditMission(index + 1)">{{ $t('Go back to automatic') }}</u>
+                        ({{ $t('Warning: this will reset the numbers you inserted!') }})
                     </p>
                 </div>
             </div>
 
             <div class="mission add" @click="addMission">
                 <div class="title">
-                    <h3>ADD MISSION</h3>
+                    <h3>{{ $t('ADD MISSION') }}</h3>
                     <Tex
                         image="plus"
                         color="var(--blue)"
@@ -205,14 +205,14 @@
                 </div>
             </div>
 
-            <h3>PREVIEW</h3>
+            <h3>{{ $t('PREVIEW') }}</h3>
             <div class="setting preview">
                 <PanelMissionTable
                     :hero="newHero"
                     small
                     clickable
                     :mission-hover-tooltip="rankId => ({
-                        text: `Edit mission at rank <b>${PROFICIENCY_RANKS[rankId]?.name}</b>`,
+                        text: $t('Edit mission at rank <b>{rank}</b>', { rank: $t(PROFICIENCY_RANKS[rankId]?.name ?? '') }),
                         icon: 'mouseLeft'
                     })"
 
@@ -224,9 +224,9 @@
 
         <div class="buttons">
             <FormButton size="small" @click="confirm">
-                Confirm
+                {{ $t('Confirm') }}
             </FormButton>
-            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">Cancel</FormButton>
+            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">{{ $t('Cancel') }}</FormButton>
         </div>
     </div>
 </template>
@@ -375,6 +375,7 @@
 </style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { CHALLENGE_ICONS, CHALLENGE_NAMES, CHALLENGE_PAIRS, CHALLENGE_REWARDS_PER_RANK, CHALLENGE_ROLE_PAIRS, CHALLENGE_STATS, PROFICIENCY_RANKS, type Challenge, type HeroData, type HeroRole, type ProficiencyRank } from '~/assets/data/common';
 import { guessChallenge } from '~/assets/data/converge';
 import { HERO_LIST, UNKNOWN_HERO } from '~/assets/data/heroes';
@@ -661,7 +662,7 @@ function editMission(missionIndex: number, rankId: string, needed?: number, rewa
 function confirm() {
     if (invalidName.value) {
         notify(
-            `The hero's name is invalid`,
+            t('The hero\'s name is invalid'),
             3000,
             { image: 'warning', color: '#c94f36' }
         );
@@ -671,7 +672,7 @@ function confirm() {
 
     if (!newHero.value.name.trim() || newHero.value.id === '__unknown') {
         notify(
-            `The hero's name is empty`,
+            t('The hero\'s name is empty'),
             3000,
             { image: 'warning', color: '#c94f36' }
         );

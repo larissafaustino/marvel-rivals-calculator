@@ -4,7 +4,7 @@
 
         <div class="mobile-title dark">
             <h1>
-                Customize <b>Frame</b>
+                <span v-html="$t('Customize <b>Frame</b>')" />
             </h1>
         </div>
         <UiSeparator class="mobile-separator with-spacing" dark />
@@ -28,12 +28,12 @@
                 @item-rick-click="toggleFrameOwned($event.id)"
             >
                 <template #empty-state="{ resetFilters }">
-                    <p>No frames match your filters</p>
+                    <p>{{ $t('No frames match your filters') }}</p>
                     <FormButton
                         size="tiny"
                         @click="resetFilters"
                     >
-                        Reset filters
+                        {{ $t('Reset filters') }}
                     </FormButton>
                 </template>
             </PanelCosmeticsListView>
@@ -49,7 +49,7 @@
                         width="20px"
                         height="20px"
                     />
-                    BACK TO NAMEPLATES
+                    {{ $t('BACK TO FRAMES') }}
                 </div>
 
                 <div class="showcase-wrapper">
@@ -248,12 +248,13 @@
 </style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { DEFAULT_PREFERENCES_STORE, DEFAULT_PROFILE_STORE, FILTER_RARITY_OPTS, PreferencesStoreSchema, ProfileStoreSchema, RARITY_DATA, type PreferencesStore } from '~/assets/data/common';
 import type { CosmeticItem, FilterSection, GroupingConfig, SortingConfig } from '~/components/panel/cosmetics/ListView.vue';
 import { FRAMES, getAllPropertyValues, type Frame } from '~/assets/data/cosmetics/frames/frames';
 import { NAMEPLATES } from '~/assets/data/cosmetics/nameplates/nameplates';
 
-const title = `Frames | MR Proficiency Calculator`
+const title = () => `${t('Frames')} | MR Proficiency Calculator`
 const description = `View all nameplate and icon frames in the game. Equip your preferred frame.`
 useSeoMeta({
     title,
@@ -313,7 +314,7 @@ function frameToCosmeticItem(f: Frame, large = false) {
         ...f,
         image: `/img/cosmetics/items/frames/${large ? 'nameplate' : 'icon'}/${name}${f.id}.png`,
         tooltip: {
-            text: `${owned ? 'Unmark' : 'Mark'} as <b>owned</b>`,
+            text: owned ? t('Unmark as <b>owned</b>') : t('Mark as <b>owned</b>'),
             icon: 'mouseRight'
         }
     }

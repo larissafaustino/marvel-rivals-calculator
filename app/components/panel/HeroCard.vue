@@ -48,7 +48,7 @@
                     <img
                         v-if="rankDetails"
                         :src="rankDetails.icon"
-                        :alt="`Rank ${rankDetails.name} Icon`"
+                        :alt="$t('Rank {name} Icon', { name: $t(rankDetails.name) })"
                         draggable="false"
                     />
                 </div>

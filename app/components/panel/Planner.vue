@@ -2,7 +2,7 @@
     <!-- <div v-if="!settings.commitTime || editMode" class="planner"> -->
     <div class="planner">
         <h2 class="rich-title">
-            Let's plan your road to
+            {{ $t('Let\'s plan your road to') }}
             <span v-if="goal.rank" class="icon">
                 <img :src="goal.rank.icon" :alt="`${goal.rank.name} Icon`" draggable="false" />
             </span>
@@ -10,7 +10,7 @@
         </h2>
         <div class="option">
             <div class="label">
-                I want to...
+                {{ $t('I want to...') }}
             </div>
             <FormToggle
                 class="input toggle"
@@ -21,22 +21,22 @@
                 @update:model-value="level.planner.mode = $event ? 'weekly' : 'number-of-days'"
             >
                 <template #off>
-                    reach my goal in X days
+                    {{ $t('reach my goal in X days') }}
                 </template>
                 <template #on>
-                    set my weekly schedule
+                    {{ $t('set my weekly schedule') }}
                 </template>
             </FormToggle>
         </div>
         <template v-if="mode == 'number-of-days'">
             <div class="option">
                 <div class="label">
-                    In how many days?
+                    {{ $t('In how many days?') }}
                 </div>
                 <FormAdvancedInput
                     class="input"
 
-                    input-placeholder="e.g.: 6"
+                    :input-placeholder="$t('e.g.: {value}', { value: 6 })"
                     :numberInput="{
                         min: 0,
                         step: 5
@@ -50,7 +50,7 @@
         <template v-if="timeEstimatesArcade">
             <div class="option">
                 <div class="label">
-                    What game modes?
+                    {{ $t('What game modes?') }}
                 </div>
                 <FormToggle
                     class="input toggle"
@@ -61,16 +61,16 @@
                     @update:model-value="level.planner.gameMode = $event ? 'arcade' : 'normal'"
                 >
                     <template #off>
-                        Quick/Comp
+                        {{ $t('Quick/Comp') }}
                     </template>
                     <template #on>
-                        Arcade (18v18)
+                        {{ $t('Arcade (18v18)') }}
                     </template>
                 </FormToggle>
             </div>
             <div v-if="level.planner.gameMode == 'arcade'" class="option">
                 <div class="label">
-                    Max daily missions
+                    {{ $t('Max daily missions') }}
                 </div>
                 <FormArcadeFeasableMissionsSelect
                     :hero="hero"
@@ -79,7 +79,7 @@
         </template>
         <div v-else class="option">
             <div class="label">
-                If you want to see arcade options
+                {{ $t('If you want to see arcade options') }}
             </div>
             <FormButton size="tiny" @click="$emit('openArcadeStatsMenu')">
                 <Tex
@@ -89,17 +89,17 @@
                     width="30px"
                     height="30px"
                 />
-                Set your arcade stats
+                {{ $t('Set your arcade stats') }}
             </FormButton>
         </div>
 
         <div v-if="mode == 'weekly'" class="calendar">
             <div class="toolbar">
-                <h2>Your schedule</h2>
+                <h2>{{ $t('Your schedule') }}</h2>
                 <div class="tools">
                     <div class="measure-unit">
                         <div class="label">
-                            Measured in: 
+                            {{ $t('Measured in:') }}
                         </div>
                         <FormDropdown
                             small
@@ -124,7 +124,7 @@
                             class="link small-button"
                             @click="valueLinking = !valueLinking"
 
-                            title="Link daily time/match count across all days"
+                            :title="$t('Link daily time/match count across all days')"
                         >
                             <Tex
                                 :image="valueLinking ? 'chain' : 'chainBroken'"
@@ -149,7 +149,7 @@
                             size="small"
                             v-model="day.enabled"
                         />
-                        <h3>{{ key.toUpperCase() }}</h3>
+                        <h3>{{ $t(key.toUpperCase()) }}</h3>
                     </div>
                     <div class="set">
                         <div
@@ -157,13 +157,13 @@
                             class="small-button auto"
                             @click="setTime(key, 1)"
                         >
-                            AUTO
+                            {{ $t('AUTO') }}
                         </div>
                         <FormAdvancedInput
                             v-else
                             class="input"
 
-                            input-placeholder="e.g.: 6"
+                            :input-placeholder="$t('e.g.: {value}', { value: 6 })"
                             :numberInput="{
                                 min: 0,
                                 max: calendarMaxDayValue,
@@ -189,7 +189,7 @@
         >
             <ul :class="{data: 1, single: settings.numberOfDays.days < 7}">
                 <li>
-                    <p>DAILY</p>
+                    <p>{{ $t('DAILY') }}</p>
                     <h3 v-if="settings.gameMode != 'arcade'">
                         <Tex
                             image="time"
@@ -243,7 +243,7 @@
                     </h3>
                 </li>
                 <li v-if="settings.numberOfDays.days >= 7">
-                    <p>WEEKLY</p>
+                    <p>{{ $t('WEEKLY') }}</p>
                     <h3 v-if="settings.gameMode != 'arcade'">
                         <Tex
                             image="time"
@@ -299,23 +299,23 @@
                 </li>
             </ul>
             <p v-if="totalTimesArcade && settings.gameMode == 'arcade'" class="small">
-                (Arcade games can only give points for 15 missions of each type every day. Match limits may vary depending on proficiency rank.)
+                ({{ $t('Arcade games can only give points for 15 missions of each type every day. Match limits may vary depending on proficiency rank.') }})
             </p>
 
             <p v-if="settings.gameMode == 'normal'">
-                At this rate you will reach your goal on
+                {{ $t('At this rate you will reach your goal on') }}
                 <span>{{ toDateAndTime(liveEstimatesNumberOfDays.finishDate) }}</span>
             </p>
             <p v-else-if="liveEstimatesNumberOfDays.arcadeFinishDate">
                 <template v-if="liveEstimatesNumberOfDays.arcadeFinishTimeOutOfBounds">
-                    Due to mission limits imposed on arcade games, you can't finish in {{ settings.numberOfDays.days }} days.
+                    {{ $t('Due to mission limits imposed on arcade games, you can\'t finish in {days} days.', { days: settings.numberOfDays.days }) }}
                     <br/>
-                    You will finish on
+                    {{ $t('You will finish on') }}
                     <span>{{ toDateAndTime(liveEstimatesNumberOfDays.arcadeFinishDate) }}</span>
-                    (<span class="gray">in {{ liveEstimatesNumberOfDays.arcadeDayCount }} days</span>)
+                    (<span class="gray">{{ $t('in {days} days', { days: liveEstimatesNumberOfDays.arcadeDayCount }) }}</span>)
                 </template>
                 <template v-else>
-                    At this rate you will reach your goal on
+                    {{ $t('At this rate you will reach your goal on') }}
                     <span>{{ toDateAndTime(liveEstimatesNumberOfDays.finishDate) }}</span>
                 </template>
             </p>
@@ -326,25 +326,25 @@
         >
             <ul class="data">
                 <li>
-                    <p>TOTAL</p>
+                    <p>{{ $t('TOTAL') }}</p>
                     <h3 v-if="settings.gameMode != 'arcade'"><span>
-                        {{ secondsToHoursString(liveEstimatesWeekly.weeklyPlayTime) }}h<span>/week</span>
+                        {{ secondsToHoursString(liveEstimatesWeekly.weeklyPlayTime) }}h<span>/{{ $t('week') }}</span>
                     </span></h3>
                     <h3 v-if="settings.gameMode != 'arcade'"><span>
-                        {{ weeksToWeeksAndDays(liveEstimatesWeekly.totalWeeks) }} <span>total</span>
+                        {{ weeksToWeeksAndDays(liveEstimatesWeekly.totalWeeks) }} <span>{{ $t('total') }}</span>
                     </span></h3>
                     <h3 v-if="totalTimesArcade && settings.gameMode == 'arcade'"><span>
-                        {{ weeksToWeeksAndDays(liveEstimatesWeekly.totalWeeksArcade!) }} <span>arcade</span>
+                        {{ weeksToWeeksAndDays(liveEstimatesWeekly.totalWeeksArcade!) }} <span>{{ $t('arcade') }}</span>
                     </span></h3>
                     <span
                         v-if="totalTimesArcade
                            && settings.gameMode == 'arcade'
                            && liveEstimatesWeekly.limitApplied
                         "
-                    >(limit applied)</span>
+                    >({{ $t('limit applied') }})</span>
                 </li>
                 <li>
-                    <p>WEEKLY</p>
+                    <p>{{ $t('WEEKLY') }}</p>
                     <h3 v-if="settings.gameMode != 'arcade'">
                         <Tex
                             image="time"
@@ -390,24 +390,24 @@
             </ul>
 
             <p v-if="totalTimesArcade && settings.gameMode == 'arcade'" class="small">
-                (Arcade games can only give points for 15 missions of each type every day. Match limits may vary depending on proficiency rank.)
+                ({{ $t('Arcade games can only give points for 15 missions of each type every day. Match limits may vary depending on proficiency rank.') }})
             </p>
 
             <p v-if="
                 settings.gameMode == 'normal'
              || (settings.gameMode == 'arcade' && !liveEstimatesWeekly.limitApplied)
             ">
-                At this rate you will reach your goal on
+                {{ $t('At this rate you will reach your goal on') }}
                 <span>
                     {{ toDateAndTime(liveEstimatesWeekly.finishDate) }}
-                    (<span class="gray">in {{ liveEstimatesWeekly.dayCount }} days</span>)
+                    (<span class="gray">{{ $t('in {days} days', { days: liveEstimatesWeekly.dayCount }) }}</span>)
                 </span>
             </p>
             <p v-else-if="liveEstimatesWeekly.limitApplied">
-                At this rate you will reach your goal on
+                {{ $t('At this rate you will reach your goal on') }}
                 <span>
                     {{ toDateAndTime(liveEstimatesNumberOfDays.arcadeFinishDate!) }}
-                    (<span class="gray">in {{ liveEstimatesWeekly.arcadeDayCount }} days</span>)
+                    (<span class="gray">{{ $t('in {days} days', { days: liveEstimatesWeekly.arcadeDayCount }) }}</span>)
                 </span>
             </p>
         </div>
@@ -511,6 +511,7 @@
 <style src="@/assets/style/components/planner.sass" scoped></style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { AVG_COMP_MATCH_DURATION_MIN, AVG_QUICK_MATCH_DURATION_MIN, DEFAULT_PREFERENCES_STORE, WEEK_KEYS, type HeroData, type PlayerHeroStore, type PreferencesStore, type WeekDay, type PlannerWeekDay, AVG_ARCADE_MATCH_DURATION_MIN, PreferencesStoreSchema } from '~/assets/data/common';
 import type { PersonalRankTimeEstimate } from '~/services/calculator';
 
@@ -749,7 +750,7 @@ function weeksToWeeksAndDays(weeksRaw: number) {
     const weeks = Math.trunc(weeksRaw);
     const days = Math.floor((weeksRaw - weeks) * 7);
 
-    return `${weeks}w` + (days !== 0 ? ` ${days}d` : '');
+    return t('{weeks}w', { weeks }) + (days !== 0 ? ' ' + t('{days}d', { days }) : '');
 }
 
 // const editMode = ref(false);

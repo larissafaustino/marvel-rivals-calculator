@@ -6,15 +6,15 @@
                     :class="{ selected: view === 'gallery' }"
                     @click="viewStore = 'gallery'"
                 >
-                    GALLERY
-                    <span class="view-label">VIEW</span>
+                    {{ $t('GALLERY') }}
+                    <span class="view-label">{{ $t('VIEW') }}</span>
                 </li>
                 <li
                     :class="{ selected: view === 'list' }"
                     @click="viewStore = 'list'"
                 >
-                    LIST
-                    <span class="view-label">VIEW</span>
+                    {{ $t('LIST') }}
+                    <span class="view-label">{{ $t('VIEW') }}</span>
                 </li>
             </ul>
         </div>
@@ -29,7 +29,7 @@
             />
             <div class="filters">
                 <FormCheckbox v-model="filterFavourites" :size="mobile ? 'medium' : 'large'">
-                    FAVOURITES
+                    {{ $t('FAVOURITES') }}
                 </FormCheckbox>
                 <FormDropdown
                     ref="rolesDropdown"
@@ -52,7 +52,7 @@
                     <thead>
                         <tr>
                             <th class="sortable" @click="setSort('name')">
-                                HERO
+                                {{ $t('HERO') }}
                                 <span
                                     v-if="sortKey === 'name'"
                                     class="caret"
@@ -61,7 +61,7 @@
                                 </span>
                             </th>
                             <th class="sortable center role-col" @click="setSort('role')">
-                                ROLE
+                                {{ $t('ROLE') }}
                                 <span
                                     v-if="sortKey === 'role'"
                                     class="caret"
@@ -70,7 +70,7 @@
                                 </span>
                             </th>
                             <th class="sortable center" @click="setSort('rank')">
-                                RANK
+                                {{ $t('RANK') }}
                                 <span
                                     v-if="sortKey === 'rank'"
                                     class="caret"
@@ -79,7 +79,7 @@
                                 </span>
                             </th>
                             <th class="sortable center" @click="setSort('level')">
-                                LEVEL
+                                {{ $t('LEVEL') }}
                                 <span
                                     v-if="sortKey === 'level'"
                                     class="caret"
@@ -88,7 +88,7 @@
                                 </span>
                             </th>
                             <th class="no-left-pad sortable center" @click="setSort('current-xp')">
-                                CURRENT POINTS
+                                {{ $t('CURRENT POINTS') }}
                                 <span
                                     v-if="sortKey === 'current-xp'"
                                     class="caret"
@@ -97,7 +97,7 @@
                                 </span>
                             </th>
                             <th class="sortable num" @click="setSort('xp')">
-                                <span class="label-full">TOTAL </span>POINTS
+                                <span class="label-full">{{ $t('TOTAL ') }}</span>{{ $t('POINTS') }}
                                 <span
                                     v-if="sortKey === 'xp'"
                                     class="caret"
@@ -106,7 +106,7 @@
                                 </span>
                             </th>
                             <th class="sortable num" @click="setSort('ttg')">
-                                <span class="label-full">TIME TO GOAL</span>
+                                <span class="label-full">{{ $t('TIME TO GOAL') }}</span>
                                 <span
                                     v-if="sortKey === 'ttg'"
                                     class="caret"
@@ -131,9 +131,9 @@
 
                             v-tooltip="({
                                 text: favourites.includes(entry.hero.id) ?
-                                    '<b>Remove</b> from favorites'
+                                    $t('<b>Remove</b> from favorites')
                                     :
-                                    '<b>Add</b> to favorites',
+                                    $t('<b>Add</b> to favorites'),
                                 icon: 'mouseRight'
                             } satisfies TooltipBinding)"
                         >
@@ -180,7 +180,7 @@
                                         :alt="`${entry.rankData.name} Icon`"
                                         draggable="false"
                                     />
-                                    <span>{{ entry.rankData.name }}</span>
+                                    <span>{{ $t(entry.rankData.name) }}</span>
                                 </div>
                             </td>
                             <td class="num-cell">{{ entry.storedLevel.level }}</td>
@@ -205,7 +205,7 @@
             </div>
             <div class="hero-cards">
                 <div class="cards-controls">
-                    <span class="sort-label">Sort by:</span>
+                    <span class="sort-label">{{ $t('Sort by:') }}</span>
                     <div class="sort-row">
                         <FormDropdown
                             :options="cardSortOptions"
@@ -215,7 +215,7 @@
                             class="dir-toggle"
                             @click="sortDir = sortDir === 'asc' ? 'desc' : 'asc'"
                         >
-                            {{ sortDir === 'asc' ? 'ASC ▲' : 'DESC ▼' }}
+                            {{ sortDir === 'asc' ? $t('ASC') + ' ▲' : $t('DESC') + ' ▼' }}
                         </button>
                     </div>
                 </div>
@@ -233,8 +233,8 @@
 
                     v-tooltip="({
                         text: favourites.includes(entry.hero.id)
-                            ? '<b>Remove</b> from favorites'
-                            : '<b>Add</b> to favorites',
+                            ? $t('<b>Remove</b> from favorites')
+                            : $t('<b>Add</b> to favorites'),
                         icon: 'mouseRight'
                     } satisfies TooltipBinding)"
                 >
@@ -271,7 +271,7 @@
                                 :alt="`${entry.rankData.name} Icon`"
                                 draggable="false"
                             />
-                            <span>{{ entry.rankData.name }}</span>
+                            <span>{{ $t(entry.rankData.name) }}</span>
                         </div>
                     </div>
                     <div class="progress-bar">
@@ -282,18 +282,18 @@
                             }"
                         />
                         <span class="xp-label">
-                            Current Points: {{ entry.storedLevel.points.toLocaleString() }} / {{ entry.rankData.xpPerLevel.toLocaleString() }}
+                            {{ $t('Current Points:') }} {{ entry.storedLevel.points.toLocaleString() }} / {{ entry.rankData.xpPerLevel.toLocaleString() }}
                         </span>
                     </div>
                     <div class="card-stats">
                         <span class="level">
-                            Level: {{ entry.storedLevel.level }}
+                            {{ $t('Level:') }} {{ entry.storedLevel.level }}
                         </span>
                         <span class="xp">
-                            Total Points: {{ entry.totalXp.toLocaleString() }}
+                            {{ $t('Total Points:') }} {{ entry.totalXp.toLocaleString() }}
                         </span>
                         <span class="xp">
-                            Time to Goal: {{ secondsToHoursString(entry.timeToGoal) }}h
+                            {{ $t('Time to Goal:') }} {{ secondsToHoursString(entry.timeToGoal) }}h
                         </span>
                     </div>
                 </div>
@@ -313,9 +313,9 @@
 
             v-tooltip="{
                 text: favourites.includes(featuredHero.hero.id) ?
-                    '<b>Remove</b> from favorites'
+                    $t('<b>Remove</b> from favorites')
                     :
-                    '<b>Add</b> to favorites',
+                    $t('<b>Add</b> to favorites'),
                 icon: 'mouseRight'
             }"
 
@@ -390,7 +390,7 @@
                 >
                     <PanelHeroCard
                         id="new"
-                        name="Add missing"
+                        :name="$t('Add missing')"
                         :roles="[]"
                         color="#ccc"
                         :portrait="tex('allHeroes')"
@@ -406,9 +406,9 @@
 
                 v-tooltip="({
                     text: favourites.includes(hero.id) ?
-                        '<b>Remove</b> from favorites'
+                        $t('<b>Remove</b> from favorites')
                         :
-                        '<b>Add</b> to favorites',
+                        $t('<b>Add</b> to favorites'),
                     icon: 'mouseRight'
                 } satisfies TooltipBinding)"
 
@@ -445,9 +445,9 @@
             "
             class="no-results"
         >
-            <p>No results</p>
+            <p>{{ $t('No results') }}</p>
             <FormButton size="tiny" color-scheme="white" @click="resetSearch">
-                Reset search
+                {{ $t('Reset search') }}
             </FormButton>
         </div>
     </div>

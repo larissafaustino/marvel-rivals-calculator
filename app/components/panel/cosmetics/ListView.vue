@@ -19,7 +19,7 @@
                     @click="filterWindowOpen = !filterWindowOpen"
 
                     v-tooltip="({
-                        text: `GROUP/SORT${filterSections?.length ? '/FILTER' : ''}`
+                        text: filterSections?.length ? $t('GROUP/SORT/FILTER') : $t('GROUP/SORT')
                     } satisfies TooltipBinding)"
                 >
                     <div
@@ -97,7 +97,7 @@
                         size="medium"
                         color-scheme="dark"
                     >
-                        OWNED
+                        {{ $t('OWNED') }}
                     </FormCheckbox>
                 </div>
             </div>
@@ -183,7 +183,7 @@
                         v-for="opt in GROUP_SORT_OPTS"
                     >
                         <h3>
-                            {{ opt.title }}
+                            {{ $t(opt.title) }}
                         </h3>
                         <ul>
                             <li
@@ -201,7 +201,7 @@
                                         width="40px"
                                         height="40px"
                                     />
-                                    <h4>{{ item.name }}</h4>
+                                    <h4>{{ $t(item.name) }}</h4>
                                 </div>
 
                                 <Tex

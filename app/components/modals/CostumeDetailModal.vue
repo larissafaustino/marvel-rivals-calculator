@@ -60,7 +60,7 @@
                             @update:model-value="toggleCostumeOwned"
 
                             v-tooltip="({
-                                text: `${ownedCostumes.includes(costume.id) ? 'Unmark' : 'Mark'} costume as <b>owned</b>`,
+                                text: ownedCostumes.includes(costume.id) ? $t('Unmark costume as <b>owned</b>') : $t('Mark costume as <b>owned</b>'),
                                 icon: 'mouseLeft'
                             } satisfies TooltipBinding)"
                         />
@@ -75,7 +75,7 @@
                                 rel="noopener noreferrer"
 
                                 v-tooltip="({
-                                    text: 'Open the <b>wiki page</b>',
+                                    text: $t('Open the <b>wiki page</b>'),
                                     icon: 'mouseLeft'
                                 } satisfies TooltipBinding)"
                             >
@@ -127,7 +127,7 @@
                     </div>
 
                     <div class="detail">
-                        <span class="label">Rarity</span>
+                        <span class="label">{{ $t('Rarity') }}</span>
                         <div class="with-icon">
                             <Tex
                                 :image="RARITY_MAP[costume.rarity]"
@@ -135,7 +135,7 @@
                                 width="20px"
                                 height="20px"
                             />
-                            {{ costume.rarity.charAt(0).toUpperCase() + costume.rarity.slice(1) }}
+                            {{ $t(costume.rarity.charAt(0).toUpperCase() + costume.rarity.slice(1)) }}
                         </div>
                     </div>
                     
@@ -152,9 +152,9 @@
                             icon: 'mouseLeft'
                         } satisfies TooltipBinding)"
                     >
-                        <span class="label">Category</span>
+                        <span class="label">{{ $t('Category') }}</span>
                         <div class="name">
-                            {{ costume.category }}
+                            {{ $t(costume.category) }}
                         </div>
                     </NuxtLink>
                     <NuxtLink
@@ -169,10 +169,10 @@
                             icon: 'mouseLeft'
                         } satisfies TooltipBinding)"
                     >
-                        <span class="label">Source</span>
+                        <span class="label">{{ $t('Source') }}</span>
                         <div class="with-wiki-link">
                             <div class="name">
-                                {{ costume.source }}
+                                {{ $t(costume.source) }}
                             </div>
                             <a
                                 v-if="costume.sourceLink && !costume.custom"
@@ -187,7 +187,7 @@
                                 }"
 
                                 v-tooltip="({
-                                    text: 'Open the <b>wiki page</b>',
+                                    text: $t('Open the <b>wiki page</b>'),
                                     icon: 'mouseLeft'
                                 } satisfies TooltipBinding)"
                             >
@@ -213,7 +213,7 @@
                             icon: 'mouseLeft'
                         } satisfies TooltipBinding)"
                     >
-                        <span class="label">Theme</span>
+                        <span class="label">{{ $t('Theme') }}</span>
                         <div :class="{'with-icon': themeIconExists(costume.theme)}">
                             <Tex
                                 v-if="themeIconExists(costume.theme)"
@@ -241,7 +241,7 @@
                                 }"
 
                                 v-tooltip="({
-                                    text: 'Open the <b>wiki page</b>',
+                                    text: $t('Open the <b>wiki page</b>'),
                                     icon: 'mouseLeft'
                                 } satisfies TooltipBinding)"
                             >
@@ -260,7 +260,7 @@
                     <div class="spacer" />
 
                     <p v-if="formattedDate" class="detail">
-                        <span class="label">Release Date</span>
+                        <span class="label">{{ $t('Release Date') }}</span>
                         {{ formattedDate }}
                     </p>
 
@@ -690,6 +690,7 @@
 </style>
 
 <script setup lang="ts">
+import { intlLocale } from '~/i18n';
 import type { HeroData } from '~/assets/data/common';
 import { getAllThemes, getCategoryIcon, type Costume, type CostumeRarity } from '~/assets/data/cosmetics/costumes/costumes';
 import { tex, type TextureKey } from '~/assets/data/textures';
@@ -757,7 +758,7 @@ const formattedDate = computed(() => {
     if (!props.costume.releaseDate)
         return null;
 
-    let formatted = new Date(props.costume.releaseDate + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    let formatted = new Date(props.costume.releaseDate + 'T00:00:00').toLocaleDateString(intlLocale(), { year: 'numeric', month: 'long', day: 'numeric' });
 
     if (formatted === 'Invalid Date')
         formatted = props.costume.releaseDate;

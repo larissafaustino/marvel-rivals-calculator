@@ -12,7 +12,7 @@
                     class="commit"
                 >
                     <div class="meta">
-                        <div v-if="index == 0" class="tag">LATEST</div>
+                        <div v-if="index == 0" class="tag">{{ $t('LATEST') }}</div>
                         <a
                             class="sha commit-sha"
                             :href="commit.html_url"
@@ -36,7 +36,7 @@
             >
                 <div class="version">
                     <div v-if="index == 0 && groupedCommits.remaining.length == 0" class="tag">
-                        LATEST
+                        {{ $t('LATEST') }}
                     </div>
                     <h3>v{{ log.version.number }}</h3>
                     <a
@@ -52,8 +52,8 @@
                     <p>{{ formatCommitDate(log.version.date +' '+ log.version.time, true) }}</p>
                 </div>
                 <div class="body">
-                    <h2>{{ log.title }}</h2>
-                    <p v-if="log.description" v-html="log.description" />
+                    <h2>{{ $t(log.title) }}</h2>
+                    <p v-if="log.description" v-html="$t(log.description)" />
                     
                     <template v-if="hasMore(log)">
                         <FormButton
@@ -61,7 +61,7 @@
                             @click="changelogExpanded[log.version.number] = !changelogExpanded[log.version.number]"
                         >
                             <span v-if="!changelogExpanded[log.version.number]">
-                                SEE MORE
+                                {{ $t('SEE MORE') }}
 
                                 <Tex
                                     image="chevronDown"
@@ -72,7 +72,7 @@
                                 />
                             </span>
                             <span v-else>
-                                SEE LESS
+                                {{ $t('SEE LESS') }}
 
                                 <Tex
                                     image="chevronUp"
@@ -95,11 +95,11 @@
                     </div>
                     <div v-else-if="changelogExpanded[log.version.number]" class="more">
                         <template v-if="log.list?.length">
-                            <h3>{{ log.listTitle ?? `Changes` }}</h3>
+                            <h3>{{ $t(log.listTitle ?? 'Changes') }}</h3>
                             <ul class="changes">
                                 <li
                                     v-for="change in log.list"
-                                    v-html="change"
+                                    v-html="$t(change)"
                                 />
                             </ul>
                         </template>
@@ -116,7 +116,7 @@
                         <div v-if="groupedCommits.versionCommits[log.version.number]" class="commit">
                             <br v-if="log.images" />
                             <h3>
-                                Commit
+                                {{ $t('Commit') }}
                                 <a
                                     :href="groupedCommits.versionCommits[log.version.number]!.html_url"
                                     target="_blank"
@@ -134,7 +134,7 @@
                                         height="20px"
                                         inline
 
-                                        title="Open Commit on GitHub"
+                                        :title="$t('Open Commit on GitHub')"
                                     />
                                 </a>
                             </h3>
@@ -155,7 +155,7 @@
                             @click="changelogExpanded[log.version.number] = !changelogExpanded[log.version.number]"
                         >
                             <span>
-                                SEE LESS
+                                {{ $t('SEE LESS') }}
 
                                 <Tex
                                     image="chevronUp"
@@ -208,6 +208,7 @@
 <style src="@/assets/style/components/changelog.sass" scoped></style>
 
 <script setup lang="ts">
+import { intlLocale } from '~/i18n';
 import { CHANGELOG, groupCommitsByVersion, type ChangeLogEntry } from '~/assets/data/changelog';
 import COMMITS_CACHE from '~/assets/data/commits-cache.json';
 
@@ -257,11 +258,7 @@ function commitMessageToHTML(message: string) {
 
 function formatCommitDate(dateString: string, appendUTC?: boolean) {
     const date = new Date(dateString + (appendUTC ? ' UTC' : ''));
-    const year = date.getFullYear();
-    const month = date.getMonth();
-    const day = date.getDate();
-
-    return `${MONTHS[month]![0]} ${day}, ${year}`;
+    return date.toLocaleDateString(intlLocale(), { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 const entriesFiltered = computed(() => {

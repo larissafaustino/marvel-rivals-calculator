@@ -4,7 +4,7 @@
         
         <div class="mobile-title dark">
             <h1>
-                Customize <b>Nameplate</b>
+                <span v-html="$t('Customize <b>Nameplate</b>')" />
             </h1>
         </div>
         <UiSeparator class="mobile-separator with-spacing" dark />
@@ -28,12 +28,12 @@
                 @item-rick-click="toggleNameplateOwned($event.id)"
             >
                 <template #empty-state="{ resetFilters }">
-                    <p>No nameplates match your filters</p>
+                    <p>{{ $t('No nameplates match your filters') }}</p>
                     <FormButton
                         size="tiny"
                         @click="resetFilters"
                     >
-                        Reset filters
+                        {{ $t('Reset filters') }}
                     </FormButton>
                 </template>
             </PanelCosmeticsListView>
@@ -49,7 +49,7 @@
                         width="20px"
                         height="20px"
                     />
-                    BACK TO NAMEPLATES
+                    {{ $t('BACK TO NAMEPLATES') }}
                 </div>
 
                 <div class="showcase-wrapper">
@@ -73,7 +73,7 @@
                                 <img
                                     :src="`/img/cosmetics/items/nameplates/${DEFAULT_NAMEPLATE_ID}.webp`"
                                     width="500px"
-                                    alt="Nameplate Preview"
+                                    :alt="$t('Nameplate Preview')"
                                     draggable="false"
                                 />
                             </template>
@@ -129,12 +129,13 @@
 </style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { DEFAULT_PREFERENCES_STORE, DEFAULT_PROFILE_STORE, FILTER_RARITY_OPTS, PreferencesStoreSchema, ProfileStoreSchema, RARITY_DATA, type PreferencesStore } from '~/assets/data/common';
 import { HERO_LIST } from '~/assets/data/heroes';
 import { DEFAULT_NAMEPLATE_ID, getAllPropertyValues, getCategoryIcon, NAMEPLATES, type Nameplate} from '~/assets/data/cosmetics/nameplates/nameplates';
 import type { CosmeticItem, FilterSection, GroupingConfig, SortingConfig } from '~/components/panel/cosmetics/ListView.vue';
 
-const title = `Nameplates | MR Proficiency Calculator`
+const title = () => `${t('Nameplates')} | MR Proficiency Calculator`
 const description = `View all nameplates and icons in the game. Equip your preferred icon.`
 useSeoMeta({
     title,
@@ -187,7 +188,7 @@ function nameplateToCosmeticItem(np: Nameplate) {
         ...np,
         image: `/img/cosmetics/items/icons/${np.id}.webp`,
         tooltip: {
-            text: `${owned ? 'Unmark' : 'Mark'} as <b>owned</b>`,
+            text: owned ? t('Unmark as <b>owned</b>') : t('Mark as <b>owned</b>'),
             icon: 'mouseRight'
         }
     }

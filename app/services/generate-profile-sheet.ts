@@ -1,3 +1,4 @@
+import { t, intlLocale } from '~/i18n';
 import satori from 'satori';
 import z from 'zod';
 import { LATEST_SEASON_NO } from '~/assets/data/common';
@@ -496,7 +497,7 @@ export async function generateProfileSheet(data: ProfileSheetData): Promise<Blob
                                             textTransform: 'uppercase',
                                             color: '#ffffff'
                                         },
-                                        children: `${data.profile.highestRank.name} LV. ${data.profile.highestRank.level}`
+                                        children: `${t(data.profile.highestRank.name)} LV. ${data.profile.highestRank.level}`
                                     }
                                 },
                                 {
@@ -633,18 +634,18 @@ export async function generateProfileSheet(data: ProfileSheetData): Promise<Blob
                 },
                 children: [
                     data.heroes.slice(0, 3).map((h, i) =>
-                        Item(heroIcons[i]!, h.name, `${h.levels}`, 'LVLS', h.rankName)
+                        Item(heroIcons[i]!, h.name, `${h.levels}`, t('LVLS'), t(h.rankName))
                     ),
 
                     Item(
-                        proficiencyIcon, 'Proficiency Points',
-                        data.proficiency.points.toLocaleString(undefined, { maximumFractionDigits: 0 })
+                        proficiencyIcon, t('Proficiency Points'),
+                        data.proficiency.points.toLocaleString(intlLocale(), { maximumFractionDigits: 0 })
                     ),
-                    Item(lordIcon, 'Lord+ Heroes', `${data.proficiency.lords}`),
-                    Item(champIcon, 'Champion Heroes', `${data.proficiency.champions}`),
+                    Item(lordIcon, t('Lord+ Heroes'), `${data.proficiency.lords}`),
+                    Item(champIcon, t('Champion Heroes'), `${data.proficiency.champions}`),
 
-                    Item(achievementIcon, 'Achievements Unlocked', `${data.other.achievements}`),
-                    Item(skinIcon, 'Costumes Owned', `${data.other.costumes}`)
+                    Item(achievementIcon, t('Achievements Unlocked'), `${data.other.achievements}`),
+                    Item(skinIcon, t('Costumes Owned'), `${data.other.costumes}`)
                 ]
             }
         }
@@ -673,7 +674,7 @@ export async function generateProfileSheet(data: ProfileSheetData): Promise<Blob
                                 fontSize: '18px',
                                 color: '#1f1e46'
                             },
-                            children: 'Calculate exactly how long it takes to unlock every proficiency reward for any hero.'
+                            children: t('Calculate exactly how long it takes to unlock every proficiency reward for any hero.')
                         }
                     },
                     {

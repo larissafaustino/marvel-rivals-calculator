@@ -5,7 +5,7 @@
         
         <div class="input-level">
             <FormAdvancedInput
-                input-placeholder="Level..."
+                :input-placeholder="$t('Level...')"
                 :number-input="{
                     step: 5,
                     min: 1,
@@ -37,9 +37,9 @@
 
         <div class="buttons">
             <FormButton size="small" @click="$emit('confirm', selectedLevel)">
-                Confirm
+                {{ $t('Confirm') }}
             </FormButton>
-            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">Cancel</FormButton>
+            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">{{ $t('Cancel') }}</FormButton>
         </div>
     </div>
 </template>

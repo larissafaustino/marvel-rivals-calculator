@@ -3,7 +3,7 @@
         <div class="container">
             <div class="mobile-title">
                 <h1>
-                    Heroes
+                    {{ $t('Heroes') }}
                 </h1>
             </div>
             <UiSeparator class="mobile-separator" />
@@ -19,10 +19,11 @@
 <style src="@/assets/style/pages/heroes/index.sass" scoped></style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { useAbsoluteUrl } from '~/composables/config';
 
 useSeoMeta({
-    title: 'Heroes | MR Proficiency Calculator',
+    title: () => `${t('Heroes')} | MR Proficiency Calculator`,
     description: 'Browse all Marvel Rivals heroes and calculate proficiency rewards.',
 
     ogTitle: 'Heroes | MR Proficiency Calculator',

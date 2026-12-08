@@ -20,7 +20,7 @@
                 @touchstart="pointsDragStart"
 
                 v-tooltip="({
-                    text: 'Drag to set <b>proficiency points<b>',
+                    text: $t('Drag to set <b>proficiency points</b>'),
                     icon: 'mouseDrag'
                 } satisfies TooltipBinding)"
             />

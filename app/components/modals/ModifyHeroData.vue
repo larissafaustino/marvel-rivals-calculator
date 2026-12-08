@@ -15,7 +15,7 @@
                         object-fit="contain"
                     />
                 </div>
-                <h3>Current Level</h3>
+                <h3>{{ $t('Current Level') }}</h3>
             </li>
             <li @click="$emit('confirm', 'proficiency-points')">
                 <div class="icon-wrapper">
@@ -28,7 +28,7 @@
                         object-fit="contain"
                     />
                 </div>
-                <h3>Current Proficiency Points</h3>
+                <h3>{{ $t('Current Proficiency Points') }}</h3>
             </li>
             <li class="warning-wrapper" @click="$emit('confirm', 'stats')">
                 <Tex
@@ -51,7 +51,7 @@
                         object-fit="contain"
                     />
                 </div>
-                <h3>Average Stats</h3>
+                <h3>{{ $t('Average Stats') }}</h3>
             </li>
             <li class="warning-wrapper" @click="$emit('confirm', 'goal')">
                 <Tex
@@ -75,7 +75,7 @@
                         object-fit="contain"
                     />
                 </div>
-                <h3>Your Goal</h3>
+                <h3>{{ $t('Your Goal') }}</h3>
             </li>
             <li v-if="!headless" @click="exportHero">
                 <div class="icon-wrapper">
@@ -89,7 +89,7 @@
                         object-fit="contain"
                     />
                 </div>
-                <h3>Export hero</h3>
+                <h3>{{ $t('Export hero') }}</h3>
             </li>
 
             <template v-if="isUnknownHero">
@@ -105,7 +105,7 @@
                             object-fit="contain"
                         />
                     </div>
-                    <h3>Edit Hero</h3>
+                    <h3>{{ $t('Edit Hero') }}</h3>
                 </li>
                 <li @click="$emit('confirm', 'edit-unknown-hero-images')">
                     <div class="icon-wrapper">
@@ -118,7 +118,7 @@
                             object-fit="contain"
                         />
                     </div>
-                    <h3>Edit Hero Images</h3>
+                    <h3>{{ $t('Edit Hero Images') }}</h3>
                 </li>
                 <li
                     class="warning-wrapper"
@@ -145,7 +145,7 @@
                             object-fit="contain"
                         />
                     </div>
-                    <h3>Convert to Official Hero</h3>
+                    <h3>{{ $t('Convert to Official Hero') }}</h3>
                 </li>
                 <li @click="$emit('confirm', 'delete-unknown-hero')">
                     <div class="icon-wrapper">
@@ -159,13 +159,13 @@
                             object-fit="contain"
                         />
                     </div>
-                    <h3>Delete Hero</h3>
+                    <h3>{{ $t('Delete Hero') }}</h3>
                 </li>
             </template>
         </ul>
 
         <div v-if="!headless" class="buttons">
-            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">Back</FormButton>
+            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">{{ $t('Back') }}</FormButton>
         </div>
     </div>
 </template>

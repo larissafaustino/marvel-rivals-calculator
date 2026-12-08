@@ -17,7 +17,7 @@
         </div>
         <div ref="bar" class="bar">
             <div class="new">
-                NEW
+                {{ $t('NEW') }}
             </div>
             <div class="hero-info">
                 <h3 class="name">
@@ -33,7 +33,7 @@
                         height="30px"
                     />
                     <span v-if="heroRolesAsArray(hero.roles).length == 1">
-                        {{ heroRolesAsArray(hero.roles)[0] }}
+                        {{ $t(heroRolesAsArray(hero.roles)[0]!) }}
                     </span>
                 </div>
             </div>

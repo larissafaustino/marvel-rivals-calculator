@@ -1,7 +1,7 @@
 <template>
     <div class="modal achievement-rewards">
         <div class="container">
-            <h3>REWARDS PREVIEW</h3>
+            <h3>{{ $t('REWARDS PREVIEW') }}</h3>
             <h2>
                 <Tex
                     :image="category.icon()"
@@ -10,7 +10,7 @@
                     width="60px"
                     height="60px"
                 />
-                {{ category.name}}
+                {{ $t(category.name) }}
             </h2>
             <UiSeparator class="separator" />
             <br/>
@@ -67,7 +67,7 @@
                             <img :src="reward.icon" :alt="reward.title" draggable="false" />
                         </div>
                         <div class="title">
-                            {{ reward.title }}
+                            {{ $t(reward.title) }}
                         </div>
                     </div>
                 </div>
@@ -75,7 +75,7 @@
         </div>
 
         <div class="buttons">
-            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">Back</FormButton>
+            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">{{ $t('Back') }}</FormButton>
         </div>
     </div>
 </template>

@@ -8,7 +8,7 @@
                 width="52px"
                 height="44px"
             />
-            Uh-oh, looks like this link is broken... We're sorry.
+            {{ $t('Uh-oh, looks like this link is broken... We\'re sorry.') }}
         </div>
         <img
             v-else-if="profileSheetUrl"
@@ -20,7 +20,7 @@
 
         <div class="cta">
             <FormButton size="small" to="/">
-                Check out the Calculator!
+                {{ $t('Check out the Calculator!') }}
             </FormButton>
         </div>
     </div>
@@ -77,6 +77,7 @@
 </style>
 
 <script setup lang="ts">
+import { t, locale } from '~/i18n';
 import { parseProfileSheetData } from '~/assets/data/common';
 import { tex } from '~/assets/data/textures';
 import { generateProfileSheet } from '~/services/generate-profile-sheet';
@@ -105,7 +106,9 @@ async function createProfileSheet() {
     const who = safeFilename(parsed.profile.name);
     const possesive = who.endsWith('s') ? '\'' : '\'s';
     useSeoMeta({
-        title: `${who}${possesive} Profile | MR Proficiency Calculator`
+        title: () => locale.value === 'en'
+            ? `${who}${possesive} Profile | MR Proficiency Calculator`
+            : t('Profile of {name}', { name: who }) + ' | MR Proficiency Calculator'
     })
 
     profileSheetUrl.value = 'loading';

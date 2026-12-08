@@ -55,7 +55,7 @@
                     @click.stop
 
                     v-tooltip="({
-                        text: `${typeof owned !== 'undefined' ? owned : checked ? 'Unmark' : 'Mark'} costume as <b>owned</b>`,
+                        text: (typeof owned !== 'undefined' ? owned : checked) ? $t('Unmark costume as <b>owned</b>') : $t('Mark costume as <b>owned</b>'),
                         icon: 'mouseLeft'
                     } satisfies TooltipBinding)"
                 />
