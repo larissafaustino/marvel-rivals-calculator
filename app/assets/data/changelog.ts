@@ -1,3 +1,4 @@
+import { t } from '~/i18n';
 export interface ChangeLogEntry {
     version: {
         number: string,
@@ -748,23 +749,23 @@ export function groupCommitsByVersion(commits: GitHubCommit[]):
 
 export const DEVELOPER_LETTER = () => ({
     validUntil: new Date('2026-07-07'),
-    title: 'A fresh look',
+    title: t('A fresh look'),
     message: `
         <p>
-            <i>"Mr. Stark, it smells like a new car in here!"</i>
+            <i>${t('"Mr. Stark, it smells like a new car in here!"')}</i>
         </p>
         <p>
-            Welcome back! As you can see, things look a little different around here. With this update, we are introducing a cleaner, more rounded UI that matches the game's energy and feels like home.
+            ${t('Welcome back! As you can see, things look a little different around here. With this update, we are introducing a cleaner, more rounded UI that matches the game\'s energy and feels like home.')}
         </p>
         <p>
-            We've also expanded features massively. You can now view and track ownership of <b>all</b> in-game costumes, nameplates, and frames. On top of that, we've cataloged every single achievement so you can easily track your journey to completion. Want to show off? Check out the new Profile page to view your overall proficiency progress, customize your showcase card, and download a beautiful stats image to share with your friends!
+            ${t('We\'ve also expanded features massively. You can now view and track ownership of <b>all</b> in-game costumes, nameplates, and frames. On top of that, we\'ve cataloged every single achievement so you can easily track your journey to completion. Want to show off? Check out the new Profile page to view your overall proficiency progress, customize your showcase card, and download a beautiful stats image to share with your friends!')}
         </p>
         <p>
-            While we know these features go a bit beyond the scope of a simple proficiency calculator, we wanted to work towards building an all-in-one companion app that you'd love using every day. We hope you enjoy the upgrade!
+            ${t('While we know these features go a bit beyond the scope of a simple proficiency calculator, we wanted to work towards building an all-in-one companion app that you\'d love using every day. We hope you enjoy the upgrade!')}
         </p>
         <p>
-            We'd love to hear what you think — come share your feedback with us on our new
-            <a href="${config.discordServer}" target="_blank" rel="noopener noreferrer">Discord server</a>!
+            ${t('We\'d love to hear what you think — come share your feedback with us on our new')}
+            <a href="${config.discordServer}" target="_blank" rel="noopener noreferrer">${t('Discord server')}</a>!
         </p>
     `,
     version: '2.0.0'

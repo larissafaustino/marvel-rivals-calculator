@@ -9,7 +9,7 @@
                     class="category-title"
                     @click="tryCollapseCategory(id, category)"
                 >
-                    <h3>{{ category.name }}</h3>
+                    <h3>{{ $t(category.name) }}</h3>
                     <div class="opts">
                         <p v-if="category.showCount" class="count">
                             <template v-if="category.showCount === 'no-owned'">

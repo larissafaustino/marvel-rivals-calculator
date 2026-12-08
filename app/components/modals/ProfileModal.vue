@@ -4,7 +4,7 @@
         <p v-if="message" class="modal-subtitle" v-html="message" />
         <UiSeparator class="separator" />
     
-        <label>Name</label>
+        <label>{{ $t('Name') }}</label>
         <FormAdvancedInput
             :input-placeholder="inputPlaceholder"
             :input-props="inputProps"
@@ -13,9 +13,9 @@
             v-model="nameModel"
         />
 
-        <label>Level</label>
+        <label>{{ $t('Level') }}</label>
         <FormAdvancedInput
-            input-placeholder="LVL"
+            :input-placeholder="$t('LVL')"
             :number-input="{
                 step: 10,
                 min: 1,
@@ -27,9 +27,9 @@
 
         <div class="buttons">
             <FormButton size="small" @click="$emit('confirm', { name: nameModel, level: levelModel })">
-                Confirm
+                {{ $t('Confirm') }}
             </FormButton>
-            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">Cancel</FormButton>
+            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">{{ $t('Cancel') }}</FormButton>
         </div>
     </div>
 </template>

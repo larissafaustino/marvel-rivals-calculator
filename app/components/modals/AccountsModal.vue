@@ -1,9 +1,9 @@
 <template>
     <div class="modal">
-        <h2>Accounts</h2>
+        <h2>{{ $t('Accounts') }}</h2>
         <p class="modal-subtitle">
-            Each account keeps its own heroes, cosmetics, achievements and profile.<br/>
-            <i>Every browser tab can stay on a different account.</i>
+            {{ $t('Each account keeps its own heroes, cosmetics, achievements and profile.') }}<br/>
+            <i>{{ $t('Every browser tab can stay on a different account.') }}</i>
         </p>
         <UiSeparator class="separator" />
 
@@ -15,7 +15,7 @@
             >
                 <div class="account-name">
                     <span class="name">{{ account.name }}</span>
-                    <span v-if="account.isActive" class="tag">Current</span>
+                    <span v-if="account.isActive" class="tag">{{ $t('Current') }}</span>
                 </div>
 
                 <div class="account-actions">
@@ -24,13 +24,13 @@
                         size="tiny"
                         @click="switchAccount(account.id)"
                     >
-                        Switch
+                        {{ $t('Switch') }}
                     </FormButton>
                     <div
                         v-if="accounts.length > 1"
                         class="delete"
                         @click="confirmDelete(account)"
-                        v-tooltip="({ text: 'Delete account', icon: 'mouseLeft' } satisfies TooltipBinding)"
+                        v-tooltip="({ text: $t('Delete account'), icon: 'mouseLeft' } satisfies TooltipBinding)"
                     >
                         <Tex image="delete" width="24px" height="24px" color="#454658" />
                     </div>
@@ -40,9 +40,9 @@
 
         <div class="buttons">
             <FormButton size="small" @click="createAccount">
-                New Account
+                {{ $t('New Account') }}
             </FormButton>
-            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">Close</FormButton>
+            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">{{ $t('Close') }}</FormButton>
         </div>
     </div>
 </template>
@@ -115,6 +115,7 @@
 </style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import type { TooltipBinding } from '~/directives/tooltip';
 import ConfirmModal from './ConfirmModal.vue';
 
@@ -126,13 +127,13 @@ const { notify } = useNotificationManager();
 
 function confirmDelete(account: { id: string, name: string, isActive: boolean }) {
     openModal(ConfirmModal, {
-        title: 'Delete Account',
-        message: `Are you sure you want to delete the account "${account.name}" and all of its data? This action is irreversible.`,
+        title: t('Delete Account'),
+        message: t('Are you sure you want to delete the account "{name}" and all of its data? This action is irreversible.', { name: account.name }),
     })
     .promise
     .then(() => {
         if (deleteAccount(account.id) && !account.isActive)
-            notify(`The account "${account.name}" was deleted.`, 3000, { image: 'check', color: '#458a14' });
+            notify(t('The account "{name}" was deleted.', { name: account.name }), 3000, { image: 'check', color: '#458a14' });
     })
     .catch(() => null);
 }

@@ -1,7 +1,7 @@
 <template>
     <div :class="{calculator: 1, advanced}">
         <div class="rich-title">
-            To get to <br/>
+            {{ $t('To get to') }} <br/>
             <span class="icon">
                 <img :src="goal.rank?.icon" draggable="false" />
             </span>
@@ -21,11 +21,11 @@
                     />
                 </div>
             </span>&nbsp;<span :class="['reward', `rarity-${goal.reward.rarity}`]">
-                {{ goal.reward.name }}
+                {{ $t(goal.reward.name) }}
             </span>)
             <br/>
-            (<span class="level">{{ levelCount }} levels</span>)
-            it will take you:
+            (<span class="level">{{ $tn(levelCount, '{count} level', '{count} levels') }}</span>)
+            {{ $t('it will take you:') }}
         </div>
 
         <div
@@ -47,11 +47,11 @@
                 @click="displayTimeRank = null"
             />&nbsp;
 
-            You are viewing
+            {{ $t('You are viewing') }}
             <span class="icon">
                 <img :src="totalTitleRanks.currentRank.rank.icon" draggable="false" />
             </span>
-            <span class="level">LV{{ totalTitleRanks.currentRank.level }}</span> to
+            <span class="level">LV{{ totalTitleRanks.currentRank.level }}</span> {{ $t('to') }}
             <span class="icon">
                 <img :src="totalTitleRanks.nextRank?.rank.icon" draggable="false" />
             </span>
@@ -70,16 +70,16 @@
                         height="35px"
                         object-fit="contain"
                     />
-                    <h3 v-if="selectedGameType != 'arcade'">Time</h3>
-                    <h3 v-else>Play Time</h3>
+                    <h3 v-if="selectedGameType != 'arcade'">{{ $t('Time') }}</h3>
+                    <h3 v-else>{{ $t('Play Time') }}</h3>
                     <h4
                         v-if="selectedGameType == 'arcade' && !displayTimeNumbers.points"
                     >
-                        (Total)
+                        ({{ $t('Total') }})
                     </h4>
                 </div>
                 <div class="time conservative">
-                    <p class="desc">Conservative</p>
+                    <p class="desc">{{ $t('Conservative') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{ 
                             selectedGameType != 'arcade' ?
@@ -107,7 +107,7 @@
                     </div>
                 </div>
                 <div class="time avg">
-                    <p class="desc">Average</p>
+                    <p class="desc">{{ $t('Average') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{
                             selectedGameType != 'arcade' ?
@@ -135,7 +135,7 @@
                     </div>
                 </div>
                 <div class="time optimistic">
-                    <p class="desc">Optimistic</p>
+                    <p class="desc">{{ $t('Optimistic') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{
                             selectedGameType != 'arcade' ?
@@ -177,10 +177,10 @@
                         height="35px"
                         object-fit="contain"
                     />
-                    <h3>QUICKMATCH</h3>
+                    <h3>{{ $t('QUICKMATCH') }}</h3>
                 </div>
                 <div class="time conservative">
-                    <p class="desc">Conservative</p>
+                    <p class="desc">{{ $t('Conservative') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{ displayTimeNumbers.games.quickMatch.conservative }}
 
@@ -193,12 +193,12 @@
                                 width="20px"
                                 height="20px"
                             />
-                            / match
+                            / {{ $t('match') }}
                         </div>
                     </div>
                 </div>
                 <div class="time avg">
-                    <p class="desc">Average</p>
+                    <p class="desc">{{ $t('Average') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{ displayTimeNumbers.games.quickMatch.avg }}
 
@@ -211,12 +211,12 @@
                                 width="20px"
                                 height="20px"
                             />
-                            / match
+                            / {{ $t('match') }}
                         </div>
                     </div>
                 </div>
                 <div class="time optimistic">
-                    <p class="desc">Optimistic</p>
+                    <p class="desc">{{ $t('Optimistic') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{ displayTimeNumbers.games.quickMatch.optimistic }}
 
@@ -229,7 +229,7 @@
                                 width="20px"
                                 height="20px"
                             />
-                            / match
+                            / {{ $t('match') }}
                         </div>
                     </div>
                 </div>
@@ -248,10 +248,10 @@
                         height="35px"
                         object-fit="contain"
                     />
-                    <h3>COMPETITIVE</h3>
+                    <h3>{{ $t('COMPETITIVE') }}</h3>
                 </div>
                 <div class="time conservative">
-                    <p class="desc">Conservative</p>
+                    <p class="desc">{{ $t('Conservative') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{ displayTimeNumbers.games.competitive.conservative }}
 
@@ -264,12 +264,12 @@
                                 width="20px"
                                 height="20px"
                             />
-                            / match
+                            / {{ $t('match') }}
                         </div>
                     </div>
                 </div>
                 <div class="time avg">
-                    <p class="desc">Average</p>
+                    <p class="desc">{{ $t('Average') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{ displayTimeNumbers.games.competitive.avg }}
 
@@ -282,12 +282,12 @@
                                 width="20px"
                                 height="20px"
                             />
-                            / match
+                            / {{ $t('match') }}
                         </div>
                     </div>
                 </div>
                 <div class="time optimistic">
-                    <p class="desc">Optimistic</p>
+                    <p class="desc">{{ $t('Optimistic') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{ displayTimeNumbers.games.competitive.optimistic }}
 
@@ -300,7 +300,7 @@
                                 width="20px"
                                 height="20px"
                             />
-                            / match
+                            / {{ $t('match') }}
                         </div>
                     </div>
                 </div>
@@ -315,7 +315,7 @@
                         object-fit="contain"
                     />
                     <h3>
-                        DURATION
+                        {{ $t('DURATION') }}
                         <Tex
                             class="info"
                             image="infoButton"
@@ -328,14 +328,14 @@
                             object-fit="contain"
 
                             v-tooltip="({
-                                text: `How long it will take you to get to your goal (considering daily mission limits).`,
+                                text: $t('How long it will take you to get to your goal (considering daily mission limits).'),
                                 touchEnabled: true
                             } satisfies TooltipBinding)"
                         />
                     </h3>
                 </div>
                 <div class="time avg">
-                    <p class="desc">Average</p>
+                    <p class="desc">{{ $t('Average') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{ displayTimeNumbers.arcadeDaily }}d
 
@@ -366,10 +366,10 @@
                         height="35px"
                         object-fit="contain"
                     />
-                    <h3>ARCADE</h3>
+                    <h3>{{ $t('ARCADE') }}</h3>
                 </div>
                 <div class="time conservative">
-                    <p class="desc">Conservative</p>
+                    <p class="desc">{{ $t('Conservative') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{ displayTimeNumbers.games.arcade.conservative }}
 
@@ -382,12 +382,12 @@
                                 width="20px"
                                 height="20px"
                             />
-                            / match
+                            / {{ $t('match') }}
                         </div>
                     </div>
                 </div>
                 <div class="time avg">
-                    <p class="desc">Average</p>
+                    <p class="desc">{{ $t('Average') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{ displayTimeNumbers.games.arcade.avg }}
 
@@ -400,12 +400,12 @@
                                 width="20px"
                                 height="20px"
                             />
-                            / match
+                            / {{ $t('match') }}
                         </div>
                     </div>
                 </div>
                 <div class="time optimistic">
-                    <p class="desc">Optimistic</p>
+                    <p class="desc">{{ $t('Optimistic') }}</p>
                     <div :class="{'with-points': !!displayTimeNumbers.points}">
                         {{ displayTimeNumbers.games.arcade.optimistic }}
 
@@ -418,7 +418,7 @@
                                 width="20px"
                                 height="20px"
                             />
-                            / match
+                            / {{ $t('match') }}
                         </div>
                     </div>
                 </div>
@@ -451,7 +451,7 @@
                         @click="setDisplayTimeToRank(rank.rank.id)"
 
                         v-tooltip="!rank.completed ? ({
-                            text: displayTimeRank != rank.rank.id ? 'View details' : 'Hide details',
+                            text: displayTimeRank != rank.rank.id ? $t('View details') : $t('Hide details'),
                             icon: 'mouseLeft'
                         } satisfies TooltipBinding) : undefined"
                     >
@@ -527,7 +527,7 @@
                     height="35px"
                     object-fit="contain"
                 />
-                <p>Scroll for more</p>
+                <p>{{ $t('Scroll for more') }}</p>
             </div>
             <div v-else class="scroll-missing" />
 
@@ -539,7 +539,7 @@
                     height="35px"
                     object-fit="contain"
                 />
-                <p>Tap segments for details</p>
+                <p>{{ $t('Tap segments for details') }}</p>
             </div>
 
             <div
@@ -554,7 +554,7 @@
                     width="30px"
                     height="30px"
                 />
-                {{ advanced ? 'Less Data' : 'More Data' }}
+                {{ advanced ? $t('Less Data') : $t('More Data') }}
             </div>
         </div>
     </div>

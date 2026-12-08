@@ -6,7 +6,7 @@
         >
             <p class="owned-count">
                 <ClientOnly>
-                    <span class="owned">{{ ownedCostumes.length }}</span>/<span class="total">{{ heroCostumes.length }} OWNED</span>
+                    <span class="owned">{{ ownedCostumes.length }}</span>/<span class="total">{{ heroCostumes.length }} {{ $t('OWNED') }}</span>
                 </ClientOnly>
             </p>
             <FormDropdown
@@ -38,7 +38,7 @@
         <div v-if="sortedCostumes.length" class="list">
             <PanelCostumeCard
                 v-if="showAddCostume && hero.id.startsWith('__unknown_')"
-                name="Add Custom"
+                :name="$t('Add Custom')"
                 :src="tex('allHeroesCostume')"
                 rarity="common"
                 :checked="false"
@@ -65,17 +65,17 @@
             />
         </div>
         <div v-else-if="heroCostumes.length" class="no-results">
-            <p>No costumes match your filters</p>
+            <p>{{ $t('No costumes match your filters') }}</p>
             <FormButton
                 size="tiny"
                 @click="activeFilters = []"
             >
-                Reset filters
+                {{ $t('Reset filters') }}
             </FormButton>
         </div>
         <div v-else-if="showAddCostume && hero.id.startsWith('__unknown_')" class="list">
             <PanelCostumeCard
-                name="Add Custom"
+                :name="$t('Add Custom')"
                 :src="tex('allHeroesCostume')"
                 rarity="common"
                 :checked="false"
@@ -214,6 +214,7 @@
 </style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import type { HeroData } from '~/assets/data/common';
 import { getAllCategories, getAllSources, getAllThemes, getCategoryIcon, getHeroCostumes, RARITY_ORDER, type Costume } from '~/assets/data/cosmetics/costumes/costumes';
 import CostumeDetailModal from '../modals/CostumeDetailModal.vue';
@@ -447,7 +448,7 @@ function openCreateCostumeModal(id?: string) {
     const existingCostume = heroCostumes.value.find(c => c.id == id);
 
     openModal(EditCustomCostumeModal, {
-        title: !!existingCostume ? `Edit costume ${existingCostume.name}` : 'Create a new costume',
+        title: !!existingCostume ? t('Edit costume {name}', { name: existingCostume.name }) : t('Create a new costume'),
         heroId: props.hero.id,
         costume: cloneObjectRefAsRaw(existingCostume)
     })
@@ -456,7 +457,7 @@ function openCreateCostumeModal(id?: string) {
         const hero = unknownHeroes.value.find(h => h.id == props.hero.id);
         if (!hero) {
             notify(
-                `The hero doesn't exist!`,
+                t('The hero doesn\'t exist!'),
                 5000,
                 { image: 'warning', color: '#c94f36' }
             );
@@ -480,7 +481,7 @@ function openCreateCostumeModal(id?: string) {
             deleteCostumeImage(res.costume.id).catch((e) => {
                 console.error(e);
                 notify(
-                    `An unexpected error occured. We couldn't delete the previous image of the costume.`,
+                    t('An unexpected error occured. We couldn\'t delete the previous image of the costume.'),
                     5000,
                     { image: 'warning', color: '#c94f36' }
                 );
@@ -490,7 +491,7 @@ function openCreateCostumeModal(id?: string) {
             saveCostumeImage(res.costume.id, res.image).catch((e) => {
                 console.error(e);
                 notify(
-                    `An unexpected error occured. We couldn't save "${res.costume.name}"'s image.`,
+                    t('An unexpected error occured. We couldn\'t save the image of "{name}".', { name: res.costume.name }),
                     5000,
                     { image: 'warning', color: '#c94f36' }
                 );

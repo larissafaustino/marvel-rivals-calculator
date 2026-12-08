@@ -1,18 +1,18 @@
 <template>
     <div class="common-page">
-        <h1>CHANGELOG</h1>
+        <h1>{{ $t('CHANGELOG') }}</h1>
 
         <PanelChangelog />
 
         <br/>
         <p class="disclaimer">
-            This is a filtered changelog that covers significant changes, for all modifications head over to our
+            {{ $t('This is a filtered changelog that covers significant changes, for all modifications head over to our') }}
             <a
                 :href="`https://github.com/${config.githubUser}/${config.githubRepo}/commits/main/`"
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                GitHub Commits</a>.
+                {{ $t('GitHub Commits') }}</a>.
         </p>
         <br/>
     </div>
@@ -27,8 +27,9 @@
 </style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 useSeoMeta({
-    title: 'Changelog | MR Proficiency Calculator',
+    title: () => `${t('Changelog')} | MR Proficiency Calculator`,
     description: 'See all changes  made and features added to the tool in chronological order, linked with their GitHub commits.',
     
     ogTitle: 'Changelog | MR Proficiency Calculator',

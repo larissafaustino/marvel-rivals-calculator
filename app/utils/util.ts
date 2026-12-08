@@ -1,3 +1,4 @@
+import { intlLocale } from '~/i18n';
 export function styleObjectToCSS(styleObj: Record<string, string|undefined|null>): string {
     return Object.entries(styleObj)
         .filter(([_, value]) => !!value)
@@ -84,7 +85,7 @@ export function toDate(time: number|string|Date) {
         date = time;
     else
         date = new Date(time);
-    return date.toLocaleDateString();
+    return date.toLocaleDateString(intlLocale());
 }
 
 export function toDateAndTime(time: number|string|Date) {
@@ -93,7 +94,7 @@ export function toDateAndTime(time: number|string|Date) {
         date = time;
     else
         date = new Date(time);
-    return date.toLocaleDateString() + " " + date.toLocaleTimeString();
+    return date.toLocaleDateString(intlLocale()) + " " + date.toLocaleTimeString(intlLocale());
 }
 
 export const MONTHS = [

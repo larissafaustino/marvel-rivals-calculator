@@ -5,7 +5,7 @@
         <UiSeparator class="separator" />
 
         <h3>
-            Convert to
+            {{ $t('Convert to') }}
         </h3>
         <div class="hero" @click="heroSelectOpen = true">
             <img
@@ -18,7 +18,7 @@
                 draggable="false"
             >
             <div class="info">
-                <h3>{{ selectedHeroData?.name ?? `Select Hero` }}</h3>
+                <h3>{{ selectedHeroData?.name ?? $t('Select Hero') }}</h3>
                 <Tex
                     image="swap"
                     color="#fff"
@@ -30,25 +30,25 @@
         </div>
 
         <p class="info">
-            This will remove the custom added hero and move your data to the selected hero.
+            {{ $t('This will remove the custom added hero and move your data to the selected hero.') }}
             <br/>
-            This will remove all custom images (if any) you added to this hero!
+            {{ $t('This will remove all custom images (if any) you added to this hero!') }}
             <br/>
-            This will also overwrite your current stats for the selected hero, if you have any.
+            {{ $t('This will also overwrite your current stats for the selected hero, if you have any.') }}
             <br/>
-            This action is irreversible!
+            {{ $t('This action is irreversible!') }}
         </p>
 
         <div class="buttons">
             <FormButton size="small" @click="confirm()">
-                Confirm
+                {{ $t('Confirm') }}
             </FormButton>
-            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">Cancel</FormButton>
+            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">{{ $t('Cancel') }}</FormButton>
         </div>
 
         <InfoOverlay
             v-if="heroSelectOpen"
-            title="Select a hero"
+            :title="$t('Select a hero')"
             large
             @close="heroSelectOpen = false"
         >
@@ -131,6 +131,7 @@ p.info
 </style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import type { HeroData } from '~/assets/data/common';
 import { HERO_LIST } from '~/assets/data/heroes';
 
@@ -172,7 +173,7 @@ function clickHero(heroId: string) {
 function confirm() {
     if (!selectedHero.value) {
         notify(
-            `You must select a hero first`,
+            t('You must select a hero first'),
             3000,
             { image: 'warning', color: '#c94f36' }
         );

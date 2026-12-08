@@ -16,7 +16,7 @@
 
         <div class="column">
             <div class="head">
-                PERMANENT MISSIONS
+                {{ $t('PERMANENT MISSIONS') }}
             </div>
             <ul>
                 <li
@@ -51,13 +51,13 @@
                 </li>
             </ul>
             <div v-if="!small" class="info">
-                Repeatable without limits<br/>
-                Modes: Quick Match, Competitive
+                {{ $t('Repeatable without limits') }}<br/>
+                {{ $t('Modes: Quick Match, Competitive') }}
             </div>
         </div>
         <div class="column">
             <div class="head">
-                DAILY MISSIONS
+                {{ $t('DAILY MISSIONS') }}
             </div>
             <ul>
                 <li
@@ -90,8 +90,8 @@
                 </li>
             </ul>
             <div v-if="!small" class="info">
-                Repeatable up to <span>15x</span> every 24h; Resets {{ getResetTime() }}<br/>
-                Modes: Arcade (matchmaking)
+                <span v-html="$t('Repeatable up to <span>15x</span> every 24h; Resets {time}', { time: getResetTime() })" /><br/>
+                {{ $t('Modes: Arcade (matchmaking)') }}
             </div>
         </div>
     </div>
@@ -100,6 +100,7 @@
 <style src="@/assets/style/components/mission-table.sass" scoped></style>
 
 <script setup lang="ts">
+import { t, intlLocale } from '~/i18n';
 import { CHALLENGE_TEXTS, NO_DAILY_POINTS_ATTENUATION_RANK_IDS, PROFICIENCY_RANKS, type Challenge, type HeroData, type ProficiencyRank } from '~/assets/data/common';
 import type { TooltipBinding } from '~/directives/tooltip';
 
@@ -132,7 +133,7 @@ function getResetTime() {
     ))
 
     // only time
-    const localTime = utcNine.toLocaleTimeString([], {
+    const localTime = utcNine.toLocaleTimeString(intlLocale(), {
         hour: '2-digit',
         minute: '2-digit'
     });
@@ -147,7 +148,7 @@ function getResetTime() {
     const formattedOffset = `UTC${sign}${hours}${minutes ? ':' + minutes.toString().padStart(2, '0') : ''}`;
 
     // get timezone name if any
-    const parts = new Intl.DateTimeFormat(undefined, {
+    const parts = new Intl.DateTimeFormat(intlLocale(), {
         timeZoneName: 'short'
     }).formatToParts(new Date())
     const tzName = parts.find(p => p.type === 'timeZoneName')?.value
@@ -156,7 +157,7 @@ function getResetTime() {
 }
 
 function generateChallengeText(type: Challenge['type'], needed: number) {
-    return CHALLENGE_TEXTS[type].replaceAll('%NEEDED%', needed.toLocaleString(undefined, {maximumFractionDigits: 0}));
+    return t(CHALLENGE_TEXTS[type]).replaceAll('%NEEDED%', needed.toLocaleString(intlLocale(), {maximumFractionDigits: 0}));
 }
 
 function attenuateRewardPointsForDailyMission(reward: number, rank: ProficiencyRank['id']) {

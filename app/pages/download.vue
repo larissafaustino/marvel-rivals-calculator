@@ -1,13 +1,13 @@
 <template>
     <div class="common-page with-padding">
         <h1>
-            Download your data
+            {{ $t('Download your data') }}
         </h1>
-        <h2>You have data for the following heroes:</h2>
+        <h2>{{ $t('You have data for the following heroes:') }}</h2>
         <ul class="heroes">
             <li :class="{selected: selectedHero == null}" @click="clickHero(null)">
                 <div class="icon">
-                    <img :src="tex('allHeroesIcon')" alt="All Heroes" draggable="false" />
+                    <img :src="tex('allHeroesIcon')" :alt="$t('All Heroes')" draggable="false" />
                 </div>
             </li>
             <li
@@ -17,7 +17,7 @@
                 @click="clickHero(hero.hero.id)"
 
                 v-tooltip="({
-                    text: hero.hero.name + (hero.isUnknownHero ? ' (Custom Added)' : ''),
+                    text: hero.hero.name + (hero.isUnknownHero ? ` (${$t('Custom Added')})` : ''),
                     icon: hero.isUnknownHero
                         ? {
                             image: 'unknownHero',
@@ -68,9 +68,11 @@
         >
             <h2>
                 {{ !selectedHero ?
-                    (dataExpanded ? 'Hide your raw data' : 'View your raw data')
+                    (dataExpanded ? $t('Hide your raw data') : $t('View your raw data'))
                     :
-                    (dataExpanded ? `Hide ${selectedHeroData?.possesiveName} raw data` : `View ${selectedHeroData?.possesiveName} raw data`)
+                    (dataExpanded
+                        ? $t('Hide {possessive} raw data', { possessive: selectedHeroData?.possesiveName, name: selectedHeroData?.hero.name })
+                        : $t('View {possessive} raw data', { possessive: selectedHeroData?.possesiveName, name: selectedHeroData?.hero.name }))
                 }}
             </h2>
             <Tex
@@ -111,7 +113,7 @@
 
                     size="small"
                 >
-                    <h4>Include added heroes</h4>
+                    <h4>{{ $t('Include added heroes') }}</h4>
                 </FormCheckbox>
             </li>
             <li>
@@ -120,8 +122,8 @@
 
                     size="small"
                 >
-                    <h4 v-if="!selectedHero">Include favourite heroes</h4>
-                    <h4 v-else>Include favourite status</h4>
+                    <h4 v-if="!selectedHero">{{ $t('Include favourite heroes') }}</h4>
+                    <h4 v-else>{{ $t('Include favourite status') }}</h4>
                 </FormCheckbox>
             </li>
             <li>
@@ -130,8 +132,8 @@
 
                     size="small"
                 >
-                    <h4 v-if="!selectedHero">Include achievements progress</h4>
-                    <h4 v-else>Include this hero's achievements progress</h4>
+                    <h4 v-if="!selectedHero">{{ $t('Include achievements progress') }}</h4>
+                    <h4 v-else>{{ $t('Include this hero\'s achievements progress') }}</h4>
                 </FormCheckbox>
             </li>
             <li>
@@ -140,8 +142,8 @@
 
                     size="small"
                 >
-                    <h4 v-if="!selectedHero">Include owned cosmetics</h4>
-                    <h4 v-else>Include this hero's owned costumes</h4>
+                    <h4 v-if="!selectedHero">{{ $t('Include owned cosmetics') }}</h4>
+                    <h4 v-else>{{ $t('Include this hero\'s owned costumes') }}</h4>
                 </FormCheckbox>
             </li>
             <template v-if="!selectedHero">
@@ -151,7 +153,7 @@
 
                         size="small"
                     >
-                        <h4>Include collections</h4>
+                        <h4>{{ $t('Include collections') }}</h4>
                     </FormCheckbox>
                 </li>
                 <li>
@@ -160,7 +162,7 @@
 
                         size="small"
                     >
-                        <h4>Include preferences</h4>
+                        <h4>{{ $t('Include preferences') }}</h4>
                     </FormCheckbox>
                 </li>
             </template>
@@ -172,14 +174,14 @@
 
                 @click="downloadHeroData"
             >
-                DOWNLOAD {{ selectedHeroData?.possesiveName }} DATA
+                {{ $t('DOWNLOAD {possessive} DATA', { possessive: selectedHeroData?.possesiveName?.toUpperCase(), name: selectedHeroData?.hero.name?.toUpperCase() }) }}
             </FormButton>
             <FormButton
                 size="small"
 
                 @click="downloadData"
             >
-                {{ !!selectedHero ? `DOWNLOAD ALL DATA` : `DOWNLOAD MY DATA` }}
+                {{ !!selectedHero ? $t('DOWNLOAD ALL DATA') : $t('DOWNLOAD MY DATA') }}
 
                 <Tex
                     image="download"
@@ -192,13 +194,13 @@
         </div>
 
         <p>
-            You can import the data into the calculator on any other device
-            <NuxtLink to="/import">here</NuxtLink>.
+            {{ $t('You can import the data into the calculator on any other device') }}
+            <NuxtLink to="/import">{{ $t('here') }}</NuxtLink>.
         </p>
 
         <br/>
         <p v-if="hasData">
-            You can also <u @click="deleteData">delete your data</u>.
+            {{ $t('You can also') }} <u @click="deleteData">{{ $t('delete your data') }}</u>.
         </p>
     </div>
 </template>
@@ -396,6 +398,7 @@ p
 </style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { getAchievements, type Achievement } from '~/assets/data/achievements/achievements';
 import {
     DEFAULT_HERO_STORE,
@@ -421,7 +424,7 @@ import { loadCostumeImage } from '~/services/costume-image-operations';
 import { getAllHeroImages } from '~/services/hero-image-operations';
 
 useSeoMeta({
-    title: 'Download | MR Proficiency Calculator',
+    title: () => `${t('Download')} | MR Proficiency Calculator`,
     description: 'Download (export) your data from the calculator to import on any other device',
     
     ogTitle: 'Download | MR Proficiency Calculator',
@@ -712,9 +715,9 @@ function copyData() {
     setClipboard(JSON.stringify(whichData));
 
     const message = !!selectedHero.value ? 
-        `Copied ${selectedHeroData.value?.possesiveName} data to clipboard`
+        t('Copied {possessive} data to clipboard', { possessive: selectedHeroData.value?.possesiveName, name: selectedHeroData.value?.hero.name })
         :
-        `Copied your data to clipboard`
+        t('Copied your data to clipboard')
 
     notify(
         message,
@@ -748,10 +751,11 @@ function deleteData() {
     const hasOtherAccounts = accounts.value.length > 1;
 
     openModal(ConfirmModal, {
-        title: 'Delete Your Data',
-        message: hasOtherAccounts ?
-            `Are you sure you want to delete the data of the account "${profile.value.name}"? Your other accounts won't be affected. This action is irreversible.<br/><i>P.S.: The data lives on your device.</i>`
-          : 'Are you sure you want to delete your data? This action is irreversible.<br/><i>P.S.: The data lives on your device.</i>',
+        title: t('Delete Your Data'),
+        message: (hasOtherAccounts
+            ? t('Are you sure you want to delete the data of the account "{name}"? Your other accounts won\'t be affected. This action is irreversible.', { name: profile.value.name })
+            : t('Are you sure you want to delete your data? This action is irreversible.'))
+            + `<br/><i>${t('P.S.: The data lives on your device.')}</i>`,
     })
     .promise
     .then(() => {
@@ -768,7 +772,7 @@ function deleteData() {
 onMounted(() => {
     if (sessionStorage.getItem('dataDeleted')) {
         sessionStorage.removeItem('dataDeleted');
-        notify(`Your data was deleted successfully.`, 3000, { image: 'check', color: '#458a14' });
+        notify(t('Your data was deleted successfully.'), 3000, { image: 'check', color: '#458a14' });
     }
 })
 

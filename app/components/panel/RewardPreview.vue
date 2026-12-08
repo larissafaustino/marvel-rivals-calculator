@@ -78,7 +78,7 @@
                                 height="30px"
 
                                 v-tooltip="{
-                                    text: 'Hero Select'
+                                    text: $t('Hero Select')
                                 }"
                             />
                         </template>
@@ -91,7 +91,7 @@
                                 height="30px"
 
                                 v-tooltip="{
-                                    text: 'In-Game UI'
+                                    text: $t('In-Game UI')
                                 }"
                             />
                         </template>
@@ -127,10 +127,10 @@
                 v-model="displayRelatedRewards"
             >
                 <template #off>
-                    all rewards
+                    {{ $t('all rewards') }}
                 </template>
                 <template #on>
-                    customize preview
+                    {{ $t('customize preview') }}
                 </template>
             </FormToggle>
         </div>
@@ -154,7 +154,7 @@
                 @level-click="clickReward"
             >
                 <template #empty>
-                    <h3>This reward is not customizable</h3>
+                    <h3>{{ $t('This reward is not customizable') }}</h3>
                 </template>
             </PanelHeroProficiencyRewardList>
         </PanelHorizontalScrollContainer>
@@ -164,6 +164,7 @@
 <style src="@/assets/style/components/reward-preview.sass" scoped></style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { DEFAULT_PROFILE_STORE, levelToRank, ProfileStoreSchema, type HeroData, type Reward } from '~/assets/data/common';
 import { FRAMES, type Frame } from '~/assets/data/cosmetics/frames/frames';
 import { NAMEPLATES } from '~/assets/data/cosmetics/nameplates/nameplates';
@@ -239,12 +240,12 @@ const rewardListFilter = computed(() => {
 const rewardTooltip = computed<TooltipBinding>(() => {
     if (!displayRelatedRewards.value)
         return {
-            text: `Preview reward`,
+            text: t('Preview reward'),
             icon: 'mouseLeft'
         }
     
     return {
-        text: 'Add to preview',
+        text: t('Add to preview'),
         icon: 'mouseLeft'
     }
 });
@@ -344,7 +345,7 @@ function frameToCosmeticItem(f: Frame, large = false) {
         ...f,
         image: `/img/cosmetics/items/frames/${large ? 'nameplate' : 'icon'}/${name}${f.id}.png`,
         tooltip: {
-            text: `${owned ? 'Unmark' : 'Mark'} as <b>owned</b>`,
+            text: owned ? t('Unmark as <b>owned</b>') : t('Mark as <b>owned</b>'),
             icon: 'mouseRight'
         }
     }

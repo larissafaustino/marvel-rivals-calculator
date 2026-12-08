@@ -36,7 +36,7 @@
             </div>
 
             <div class="bar">
-                <h3 class="title">{{ collection.title }}</h3>
+                <h3 class="title">{{ $t(collection.title) }}</h3>
                 <div class="flags">
                     <div class="flag">
                         <span>{{ collection.items.length }}</span>

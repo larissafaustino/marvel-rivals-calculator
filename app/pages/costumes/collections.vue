@@ -4,7 +4,7 @@
         
         <div class="mobile-title dark">
             <h1>
-                Collections
+                {{ $t('Collections') }}
             </h1>
         </div>
         <UiSeparator class="mobile-separator with-spacing" dark />
@@ -18,7 +18,7 @@
                         width="20px"
                         height="20px"
                     />
-                    NEW COLLECTION
+                    {{ $t('NEW COLLECTION') }}
                 </FormButton>
             </div>
 
@@ -30,18 +30,18 @@
                     :costumes-by-id="costumesById"
                 />
                 <div v-else class="no-collections">
-                    <p>You haven't created any collections</p>
+                    <p>{{ $t('You haven\'t created any collections') }}</p>
                     <FormButton
                         size="tiny"
                         to="/costumes?create-collection=1"
                     >
-                        Make a collection
+                        {{ $t('Make a collection') }}
                     </FormButton>
                 </div>
             </ClientOnly>
 
             <template v-if="officialCollections.length">
-                <h2>OFFICIAL COLLECTIONS</h2>
+                <h2>{{ $t('OFFICIAL COLLECTIONS') }}</h2>
                 <PanelCollectionList
                     v-if="collectionsStore.length"
 
@@ -121,9 +121,10 @@
 </style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { CostumeCollectionStoreSchema, getCostumesAsList, OFFICIAL_COLLECTIONS, type CostumeCollection } from '~/assets/data/cosmetics/costumes/costumes';
 
-const title = `Costume Collections | MR Proficiency Calculator`;
+const title = () => `${t('Costume Collections')} | MR Proficiency Calculator`;
 useSeoMeta({
     title
 });

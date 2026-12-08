@@ -37,7 +37,7 @@
                     height="40px"
                 />
                 <div v-if="markedItems?.includes(item.id)" class="mark">
-                    {{ markName ?? 'Owned' }}
+                    {{ $t(markName ?? 'Owned') }}
                 </div>
             </ClientOnly>
         </li>

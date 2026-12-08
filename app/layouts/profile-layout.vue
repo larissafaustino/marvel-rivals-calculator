@@ -28,7 +28,7 @@
                     </NuxtLink>
 
                     <div class="title">
-                        <h1>Profile</h1>
+                        <h1>{{ $t('Profile') }}</h1>
                     </div>
 
                     <div class="mobile-spacer" />
@@ -36,16 +36,16 @@
             </template>
 
             <template #overview>
-                Overview
+                {{ $t('Overview') }}
             </template>
             <template #customize>
-                Customize
+                {{ $t('Customize') }}
             </template>
             <template #_customize_nameplate>
-                Nameplate
+                {{ $t('Nameplate') }}
             </template>
             <template #_customize_frame>
-                Frame
+                {{ $t('Frame') }}
             </template>
         </UiNavBar>
 

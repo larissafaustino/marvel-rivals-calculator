@@ -2,7 +2,7 @@
     <div class="landing">
         <InfoOverlay
             v-if="heroSelectOpen"
-            title="Select a hero"
+            :title="$t('Select a hero')"
             large
             @close="heroSelectOpen = false"
         >
@@ -55,8 +55,8 @@
             </div>
             <div id="header-cta" class="cta">
                 <FormButton to="/heroes" size="small">
-                    <span class="mobile">Go</span>
-                    <span class="desktop">Start Calculating</span>
+                    <span class="mobile">{{ $t('Go') }}</span>
+                    <span class="desktop">{{ $t('Start Calculating') }}</span>
 
                     <Tex
                         image="arrowRight"
@@ -100,11 +100,12 @@
                                     />
                                 </div>
                             </div>
-                            <h1 id="hero-title">
-                                Plan Your Path to <span id="hero-title-mastery">Mastery</span>
-                            </h1>
+                            <h1
+                                id="hero-title"
+                                v-html="$t('Plan Your Path to {mastery}', { mastery: `<span id=&quot;hero-title-mastery&quot;>${$t('Mastery')}</span>` })"
+                            />
                             <h2 id="hero-subtitle">
-                                Calculate exactly how long it takes to unlock every proficiency reward for any hero
+                                {{ $t('Calculate exactly how long it takes to unlock every proficiency reward for any hero') }}
                             </h2>
                         </div>
 
@@ -113,7 +114,7 @@
                             class="call-to-action"
                             to="/heroes"
                         >
-                            Start Calculating
+                            {{ $t('Start Calculating') }}
                         </FormButton>
                     </div>
 
@@ -156,7 +157,7 @@
                                         @click="credibilityClickHero(hero.heroId)"
 
                                         v-tooltip="({
-                                            text: `See <b>average stats</b>`,
+                                            text: $t('See <b>average stats</b>'),
                                             icon: 'mouseLeft'
                                         } satisfies TooltipBinding)"
                                     >
@@ -165,24 +166,24 @@
                                             :alt="`${hero.heroName} Logo (Spray)`"
                                             draggable="false"
                                         />
-                                        <span v-if="hero.featured">NEW</span>
+                                        <span v-if="hero.featured">{{ $t('NEW') }}</span>
                                     </div>
                                     <div
                                         class="inner"
                                         @click="credibilityClickHero(hero.heroId)"
 
                                         v-tooltip="({
-                                            text: `See <b>average stats</b>`,
+                                            text: $t('See <b>average stats</b>'),
                                             icon: 'mouseLeft'
                                         } satisfies TooltipBinding)"
                                     >
                                         <template v-if="hero.matchCount">
                                             <h3>{{ hero.matchCount?.toLocaleString() ?? 0 }}</h3>
-                                            <p>MATCHES</p>
+                                            <p>{{ $t('MATCHES') }}</p>
                                         </template>
                                         <template v-else>
-                                            <p>0 MATCHES</p>
-                                            <h3 class="not-yet">COMING SOON</h3>
+                                            <p>0 {{ $t('MATCHES') }}</p>
+                                            <h3 class="not-yet">{{ $t('COMING SOON') }}</h3>
                                         </template>
                                     </div>
                                 </div>
@@ -196,13 +197,14 @@
                     </PanelHorizontalScrollContainer>
                 </div>
                 <div class="info">
-                    <h2 class="animate-text lines">
-                        Built using real match data from <span>{{ totalMatches }}+</span> games
-                    </h2>
+                    <h2
+                        class="animate-text lines"
+                        v-html="$t('Built using real match data from <span>{count}+</span> games', { count: totalMatches })"
+                    />
                     <ul class="free">
-                        <li>Open source</li>
-                        <li>Free forever</li>
-                        <li>No account needed</li>
+                        <li>{{ $t('Open source') }}</li>
+                        <li>{{ $t('Free forever') }}</li>
+                        <li>{{ $t('No account needed') }}</li>
                     </ul>
                     <Transition>
                         <div
@@ -215,7 +217,7 @@
                             <template
                                 v-if="credibilitySelectedHero.avgStats"
                             >
-                                <h4>Average Stats per 10 minutes</h4>
+                                <h4>{{ $t('Average Stats per 10 minutes') }}</h4>
                                 <ul class="stats with-border-decorations">
                                     <li
                                         v-for="[statType, statValue] in Object.entries(credibilitySelectedHero.avgStats)"
@@ -225,13 +227,13 @@
                                             :alt="`${CHALLENGE_NAMES[statType as Challenge['type']]!} Icon`"
                                             draggable="false"
                                         >
-                                        <p>{{ CHALLENGE_NAMES[statType as Challenge['type']]! }}</p>
-                                        <p class="stat-value">{{ statValue.toLocaleString(undefined, { maximumFractionDigits: 1 }) }}</p>
+                                        <p>{{ $t(CHALLENGE_NAMES[statType as Challenge['type']]!) }}</p>
+                                        <p class="stat-value">{{ statValue.toLocaleString(intlLocale(), { maximumFractionDigits: 1 }) }}</p>
                                     </li>
                                 </ul>
                             </template>
                             <div v-else class="no-stats">
-                                <h3>Looks like we don't have generic stats for {{ credibilitySelectedHero._hero.name }} yet.</h3>
+                                <h3>{{ $t('Looks like we don\'t have generic stats for {hero} yet.', { hero: credibilitySelectedHero._hero.name }) }}</h3>
                             </div>
 
                             <br/>
@@ -240,7 +242,7 @@
                                 size="tiny"
                                 :to="`/heroes/${credibilitySelectedHeroId}`"
                             >
-                                GO TO HERO
+                                {{ $t('GO TO HERO') }}
                                 <Tex
                                     image="arrowRight"
 
@@ -256,10 +258,10 @@
             <section id="rewards" class="showcase-rewards double h100">
                 <div class="rewards-sticky-title">
                     <h2 class="animate-text lines">
-                        Browse every proficiency reward for every hero
+                        {{ $t('Browse every proficiency reward for every hero') }}
                     </h2>
                     <h3>
-                        all in one place
+                        {{ $t('all in one place') }}
                     </h3>
 
                     <div class="hero-swap">
@@ -292,10 +294,8 @@
             </section>
             <section id="question" class="question separator separator-top">
                 <div class="content">
-                    <h2>
-                        Ever wondered how much more you have to grind to get that sweet <span id="champion-icon-text">Champion Icon</span>?
-                    </h2>
-                    <h3>Well, even if you didn't, you can find an answer here.</h3>
+                    <h2 v-html="$t('Ever wondered how much more you have to grind to get that sweet {icon}?', { icon: `<span id=&quot;champion-icon-text&quot;>${$t('Champion Icon')}</span>` })" />
+                    <h3>{{ $t('Well, even if you didn\'t, you can find an answer here.') }}</h3>
                 </div>
                 <div class="graphics">
                     <UiAnimatedIconLarge
@@ -335,22 +335,18 @@
                     />
                 </div>
                 <div class="title">
-                    <h2 class="animate-text">
-                        Generic estimates don't account for how <span>YOU</span> play
-                    </h2>
-                    <h3>
-                        By putting in your <span>own</span> stats, you get the most accurate results
-                    </h3>
+                    <h2 class="animate-text" v-html="$t('Generic estimates don\'t account for how <span>YOU</span> play')" />
+                    <h3 v-html="$t('By putting in your <span>own</span> stats, you get the most accurate results')" />
                     <br/>
                     <h4>
-                        Choose between Quickmatch/Competitive and Arcade modes for the most exact estimates!
+                        {{ $t('Choose between Quickmatch/Competitive and Arcade modes for the most exact estimates!') }}
                     </h4>
                 </div>
             </section>
             <section class="results titled h100">
                 <div class="title">
-                    <h3 class="animate-text">Your Damage, Your Healing, Your Stats</h3>
-                    <h2 class="animate-text">Your Estimates, Your <span>Time</span></h2>
+                    <h3 class="animate-text">{{ $t('Your Damage, Your Healing, Your Stats') }}</h3>
+                    <h2 class="animate-text" v-html="$t('Your Estimates, Your <span>Time</span>')" />
                 </div>
                 <div class="calculator-showcase showcase with-border-decorations with-corner-decorations">
                     <UiCorners />
@@ -369,8 +365,8 @@
 
             <section class="planner titled h100">
                 <div class="title">
-                    <h3 class="animate-text"><i>“<span>How many</span> matches a day do I need to hit LV50 by Friday?”</i></h3>
-                    <h2 class="animate-text">Well, let's see</h2>
+                    <h3 class="animate-text"><i v-html="$t('“<span>How many</span> matches a day do I need to hit LV50 by Friday?”')" /></h3>
+                    <h2 class="animate-text">{{ $t('Well, let\'s see') }}</h2>
                 </div>
 
                 <div class="planner-mobile showcase with-border-decorations">
@@ -415,20 +411,20 @@
                     <img src="/img/tex/promo/new-hero.webp" alt="Missing Hero Logo" draggable="false" />
                 </div>
                 <div class="new-hero">
-                    <h3 class="animate-text">A new hero was added to <span>MARVEL RIVALS</span>, but not here?</h3>
-                    <h2 class="animate-text"><span>No problem</span>, you can still use the calculator</h2>
+                    <h3 class="animate-text" v-html="$t('A new hero was added to <span>MARVEL RIVALS</span>, but not here?')" />
+                    <h2 class="animate-text" v-html="$t('<span>No problem</span>, you can still use the calculator')" />
 
                     <br/>
                     <FormButton id="new-hero-button" color-scheme="white" to="/heroes/new">
-                        JUST ADD IT YOURSELF!
+                        {{ $t('JUST ADD IT YOURSELF!') }}
                     </FormButton>
                 </div>
             </section>
 
             <section class="achievements titled">
                 <div class="title">
-                    <h2 class="animate-text">Track your hero <span>achievements</span></h2>
-                    <h3 class="animate-text"><span>{{ heroPossesiveName }}</span> achievements</h3>
+                    <h2 class="animate-text" v-html="$t('Track your hero <span>achievements</span>')" />
+                    <h3 class="animate-text" v-html="$t('<span>{possessive}</span> achievements', { possessive: heroPossesiveName, name: currentHero.name })" />
                 </div>
 
                 <div class="panel-wrapper with-corner-decorations">
@@ -440,9 +436,9 @@
                 </div>
 
                 <div class="all-cta">
-                    <h3>Or view and track all achievements in the game</h3>
+                    <h3>{{ $t('Or view and track all achievements in the game') }}</h3>
                     <FormButton to="/achievements">
-                        ALL ACHIEVEMENTS
+                        {{ $t('ALL ACHIEVEMENTS') }}
                     </FormButton>
                 </div>
             </section>
@@ -458,19 +454,15 @@
                 </div>
 
                 <div class="title">
-                    <h2 class="animate-text">
-                        Check out all heroes' <span>costumes</span>
-                    </h2>
-                    <h3>
-                        Track which costumes you <span>own</span>!
-                    </h3>
+                    <h2 class="animate-text" v-html="$t('Check out all heroes\' <span>costumes</span>')" />
+                    <h3 v-html="$t('Track which costumes you <span>own</span>!')" />
 
                     <FormButton
                         class="all-costumes"
                         to="/costumes"
                         size="small"
                     >
-                        OR SEE ALL COSTUMES
+                        {{ $t('OR SEE ALL COSTUMES') }}
                     </FormButton>
 
                     <div class="hero-swap">
@@ -495,7 +487,7 @@
 
             <section class="changelog titled">
                 <div class="title">
-                    <h2>Recent changes</h2>
+                    <h2>{{ $t('Recent changes') }}</h2>
                 </div>
 
                 <PanelChangelog
@@ -506,18 +498,18 @@
                 />
 
                 <FormButton to="/changelog">
-                    VIEW ALL CHANGES
+                    {{ $t('VIEW ALL CHANGES') }}
                 </FormButton>
             </section>
 
             <section id="cta-final" class="cta-final titled separator-top">
                 <div class="title">
-                    <h2>Ready to plan your <span>grind</span>?</h2>
+                    <h2 v-html="$t('Ready to plan your <span>grind</span>?')" />
 
                     <br/><br/><br/>
 
                     <FormButton id="cta-final-cta" to="/heroes">
-                        Open the calculator
+                        {{ $t('Open the calculator') }}
                     </FormButton>
                 </div>
                 <div class="lord-icons-grid">
@@ -551,6 +543,7 @@
 <style src="@/assets/style/pages/index.sass" scoped></style>
 
 <script setup lang="ts">
+import { intlLocale } from '~/i18n';
 import appConfig, { useAbsoluteUrl } from '~/composables/config';
 import { AVG_COMP_MATCH_DURATION_MIN,
     AVG_QUICK_MATCH_DURATION_MIN,
@@ -889,7 +882,7 @@ onMounted(() => {
 
 //====================
 
-const totalMatches = getAllMatchCount().toLocaleString();
+const totalMatches = getAllMatchCount().toLocaleString(intlLocale());
 function findHighestMatchCount() {
     let highestMatchCount = 0;
     for (const hero of HERO_LIST) {

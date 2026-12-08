@@ -36,13 +36,13 @@
             object-fit="contain"
 
             v-tooltip="({
-                text: `<strong>Daily missions to complete</strong>
+                text: `<strong>${$t('Daily missions to complete')}</strong>
                 <br/><br/>
-                How many arcade missions you finish each day before switching to another mode (or stopping). Each mission requires 15 completions to fully clear.
+                ${$t('How many arcade missions you finish each day before switching to another mode (or stopping). Each mission requires 15 completions to fully clear.')}
                 <br/>
-                Missions are not in a specific order, the first one that gets finished will be the one you do best at according to your average stats (usually completed from last to first in 18v18 Annihilation).
+                ${$t('Missions are not in a specific order, the first one that gets finished will be the one you do best at according to your average stats (usually completed from last to first in 18v18 Annihilation).')}
                 <br/><br/>
-                Current: <b>${maxFeasableMissions}</b>
+                ${$t('Current:')} <b>${maxFeasableMissions}</b>
                 `,
                 touchEnabled: true
             } satisfies TooltipBinding)"

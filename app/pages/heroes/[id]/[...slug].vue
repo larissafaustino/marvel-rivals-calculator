@@ -57,9 +57,9 @@
 
                             v-tooltip="({
                                 text: isFavourite ? 
-                                    `Remove from <b>favourites</b>`
+                                    $t('Remove from <b>favourites</b>')
                                     :
-                                    `Add to <b>favourites</b>`,
+                                    $t('Add to <b>favourites</b>'),
                                 icon: 'mouseLeft'
                             } satisfies TooltipBinding)"
                         />
@@ -70,22 +70,22 @@
             </template>
 
             <template #overview>
-                Overview
+                {{ $t('Overview') }}
             </template>
             <template #customize>
-                Customize
+                {{ $t('Customize') }}
             </template>
             <template #estimates>
-                Estimates
+                {{ $t('Estimates') }}
             </template>
             <template #planner>
-                Planner
+                {{ $t('Planner') }}
             </template>
             <template v-if="!isUnknownHero" #achievements>
-                Achievements
+                {{ $t('Achievements') }}
             </template>
             <template #costumes>
-                Costumes
+                {{ $t('Costumes') }}
             </template>
         </UiNavBar>
 
@@ -163,7 +163,7 @@
                         </div>
                         <div class="name">
                             <h4>
-                                {{ category.name }}
+                                {{ $t(category.name) }}
                             </h4>
                         </div>
                     </div>
@@ -189,7 +189,7 @@
                         </div>
                         <div class="name">
                             <h4>
-                                {{ category }}
+                                {{ $t(category) }}
                             </h4>
                         </div>
                     </div>
@@ -245,13 +245,13 @@
                             >
                                 <div class="message">
                                     <p>
-                                        <span>Change your rank</span> by pressing on the icon/name.
+                                        <span v-html="$t('<span>Change your rank</span> by pressing on the icon/name.')" />
                                     </p>
                                     <p>
-                                        Level up by pressing on &nbsp;<span>&#708; LV{{ currentRankComp.level }}</span>
+                                        {{ $t('Level up by pressing on') }} &nbsp;<span>&#708; LV{{ currentRankComp.level }}</span>
                                     </p>
                                     <p>
-                                        <span>Change your points</span> by pressing on the number or <span>dragging</span> the progress bar.
+                                        <span v-html="$t('<span>Change your points</span> by pressing on the number or <span>dragging</span> the progress bar.')" />
                                     </p>
                                 </div>
 
@@ -268,7 +268,7 @@
                                 @click="selectCurrentLevel()"
 
                                 v-tooltip="({
-                                    text: `Select <b>current level</b>`,
+                                    text: $t('Select <b>current level</b>'),
                                     icon: 'mouseLeft'
                                 } satisfies TooltipBinding)"
                             >
@@ -280,13 +280,13 @@
                                             draggable="false"
                                         />
                                     </div>
-                                    <h2>{{ currentRankComp.rank.name }}</h2>
+                                    <h2>{{ $t(currentRankComp.rank.name) }}</h2>
                                 </div>
                                 <div
                                     :class="{ level: 1, 'can-level-up': canLevelUp.state }"
                                     @click.stop="levelUp"
                                     v-tooltip="canLevelUp.state ? ({
-                                        text: `Level up`,
+                                        text: $t('Level up'),
                                         icon: 'mouseLeft'
                                     } satisfies TooltipBinding) : undefined"
                                 >
@@ -318,7 +318,7 @@
                                         object-fit="contain"
 
                                         v-tooltip="({
-                                            text: 'Set <b>proficiency points</b>',
+                                            text: $t('Set <b>proficiency points</b>'),
                                             icon: 'mouseLeft'
                                         } satisfies TooltipBinding)"
                                     >
@@ -339,7 +339,7 @@
                                     class="set warning-wrapper"
                                     @click="modifyHeroData"
                                     v-tooltip="({
-                                        text: `${hero.name} <b>options</b>`,
+                                        text: $t('{hero} <b>options</b>', { hero: hero.name }),
                                         icon: 'mouseLeft'
                                     } satisfies TooltipBinding)"
                                 >
@@ -371,7 +371,7 @@
                                             backgroundImage: texUrl('popupGoldDownRight')
                                         }"
                                     >
-                                        You can change your hero details from here too
+                                        {{ $t('You can change your hero details from here too') }}
                                         <Tex
                                             class="close"
                                             image="crossBlue"
@@ -404,11 +404,11 @@
                             :selected-item="storedLevel.goal"
 
                             :reward-tooltip="{
-                                text: `Preview reward`,
+                                text: $t('Preview reward'),
                                 icon: 'mouseLeft'
                             }"
                             :level-tooltip="{
-                                text: `Set as <b>goal</b>`,
+                                text: $t('Set as <b>goal</b>'),
                                 icon: 'mouseLeft'
                             }"
 
@@ -416,10 +416,10 @@
                             @level-click="setGoal"
                         />
 
-                        <p>(You can select your goal by clicking on an item)</p>
+                        <p>({{ $t('You can select your goal by clicking on an item') }})</p>
 
                         <FormButton color-scheme="yellow" size="small" @click="setPage('estimates')">
-                            SEE YOUR ESTIMATES
+                            {{ $t('SEE YOUR ESTIMATES') }}
                         </FormButton>
                     </template>
                     <template v-else #rewards>
@@ -611,6 +611,7 @@
 <style src="@/assets/style/pages/heroes/id.sass" scoped></style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { useModalManager } from '#imports';
 import { CHALLENGE_ICONS, CHALLENGE_NAMES, DEFAULT_HERO_STORE, DEFAULT_PREFERENCES_STORE, getAverageStatsForHero, getHeroMatchCount, levelToRank, PlayerHeroStoreSchema, PreferencesStoreSchema, PROFICIENCY_RANKS, replaceRewardPlaceholders, type Challenge, type HeroData, type HeroRole, type PlayerHeroStore, type PreferencesStore, type ProficiencyRank, type Reward } from '~/assets/data/common';
 import { createHero, deleteHero, editHero, HERO_LIST, UNKNOWN_HERO } from '~/assets/data/heroes';
@@ -679,15 +680,15 @@ if (heroId == 'new') {
 
     function errorNotify() {
         notify(
-            `An unexpected error occured and we couldn't save the hero's data.`,
+            t('An unexpected error occured and we couldn\'t save the hero\'s data.'),
             3000,
             { image: 'warning', color: '#c94f36' }
         );
     }
 
     const configureHeroModal = openModal(ConfigureHeroModal, {
-        title: 'Set Up Hero',
-        message: 'In case this tool is no longer updated, you can add new heroes through this interface.'
+        title: t('Set Up Hero'),
+        message: t('In case this tool is no longer updated, you can add new heroes through this interface.')
     })
 
     configureHeroModal
@@ -707,7 +708,7 @@ if (heroId == 'new') {
         }
 
         notify(
-            `Hero created successfully!`,
+            t('Hero created successfully!'),
             3000,
             { image: 'check', color: '#458a14' }
         );
@@ -771,7 +772,7 @@ else if (import.meta.client && hasGenericAvgStats)
 
 const url = useCanonicalUrl('heroes', hero.value.id);
 useSeoMeta({
-    title: `${hero.value.name} | MR Proficiency Calculator`,
+    title: () => `${hero.value.name} | MR Proficiency Calculator`,
     description,
 
     ogTitle: `${hero.value.name} | MR Proficiency Calculator`,
@@ -819,7 +820,7 @@ function toggleFavourite() {
         favourites.value.splice(favourites.value.indexOf(hero.value.id), 1);
 
         notify(
-            `Removed <b>${hero.value.name}</b> from your favourites`,
+            t('Removed <b>{hero}</b> from your favourites', { hero: hero.value.name }),
             3000, 
             { image: 'favourite', color: 'var(--color)' }
         );
@@ -828,7 +829,7 @@ function toggleFavourite() {
         favourites.value.push(hero.value.id);
 
         notify(
-            `Added <b>${hero.value.name}</b> to your favourites`,
+            t('Added <b>{hero}</b> to your favourites', { hero: hero.value.name }),
             3000, 
             { image: 'favourite', color: 'var(--color)' }
         );
@@ -959,7 +960,7 @@ function levelUp() {
     storedLevel.value.points = 0;
 
     notify(
-        `Leveled up to LV${canLevelUp.value.level}!`,
+        t('Leveled up to LV{level}!', { level: canLevelUp.value.level }),
         2000, 
         { image: 'levelUp', width: 20, height: 20, color: 'var(--color)' }
     );
@@ -1006,7 +1007,7 @@ function modifyHeroData() {
 
 function selectCurrentLevel(callback = () => {}, callbackOnSuccess = false) {
     openModal(ListSelect, {
-        title: 'Select your current level',
+        title: t('Select your current level'),
         hero: hero.value,
         showAllLevels: true,
         currentLevel: storedLevel.value.level
@@ -1016,7 +1017,7 @@ function selectCurrentLevel(callback = () => {}, callbackOnSuccess = false) {
         setLevel(level);
 
         notify(
-            `Updated your level!`,
+            t('Updated your level!'),
             2000, 
             { image: 'check', width: 20, height: 20, color: 'var(--color)' }
         );
@@ -1029,8 +1030,8 @@ function selectCurrentLevel(callback = () => {}, callbackOnSuccess = false) {
 
 function editProficiencyPoints(callback = () => {}, callbackOnSuccess = false) {
     openModal(ProficiencyPointsModal, {
-        title: 'Edit your proficiency points',
-        inputPlaceholder: 'Type your points...',
+        title: t('Edit your proficiency points'),
+        inputPlaceholder: t('Type your points...'),
         inputValue: storedLevel.value.points,
         numberInput: {
             step: 50,
@@ -1052,7 +1053,7 @@ function editProficiencyPoints(callback = () => {}, callbackOnSuccess = false) {
         storedLevel.value.points = points;
 
         notify(
-            `Updated your proficiency points!`,
+            t('Updated your proficiency points!'),
             2000, 
             { image: 'proficiency', state: 'hover' }
         );
@@ -1065,8 +1066,8 @@ function editProficiencyPoints(callback = () => {}, callbackOnSuccess = false) {
 
 function editAvgStats(callback = () => {}, callbackOnSuccess = false, arcade = false) {
     openModal<AverageStatsOutput>(AverageStatsModal, {
-        title: 'Set your average stats',
-        message: 'Input your Avg/10 Mins stats to get accurate time spans to get your desired rewards!',
+        title: t('Set your average stats'),
+        message: t('Input your Avg/10 Mins stats to get accurate time spans to get your desired rewards!'),
         hero: hero.value,
         tab: arcade ? 'arcade' : undefined,
 
@@ -1155,7 +1156,7 @@ function editAvgStats(callback = () => {}, callbackOnSuccess = false, arcade = f
         }
 
         notify(
-            `Updated your average stats!`,
+            t('Updated your average stats!'),
             2000, 
             { image: 'gameTime', color: 'var(--color)' }
         );
@@ -1168,7 +1169,7 @@ function editAvgStats(callback = () => {}, callbackOnSuccess = false, arcade = f
 
 function selectLevelGoal(callback = () => {}, callbackOnSuccess = false) {
     openModal(ListSelect, {
-        title: 'Set your level/reward goal!',
+        title: t('Set your level/reward goal!'),
         hero: hero.value,
         showAllLevels: true,
         currentLevel: storedLevel.value.goal
@@ -1186,7 +1187,7 @@ function selectLevelGoal(callback = () => {}, callbackOnSuccess = false) {
 function editUnknownHero(callback = () => {}, callbackOnSuccess = false) {
     const currentId = `${hero.value.id}`
 
-    function errorNotify(message = `An unexpected error occured and we couldn't save the hero's data.`) {
+    function errorNotify(message = t('An unexpected error occured and we couldn\'t save the hero\'s data.')) {
         notify(
             message,
             3000,
@@ -1195,8 +1196,8 @@ function editUnknownHero(callback = () => {}, callbackOnSuccess = false) {
     }
 
     openModal(ConfigureHeroModal, {
-        title: 'Edit Hero',
-        message: 'Edit the custom hero\'s properties',
+        title: t('Edit Hero'),
+        message: t('Edit the custom hero\'s properties'),
         hero: structuredClone(extractRawValue(hero))
     })
     .promise
@@ -1219,7 +1220,7 @@ function editUnknownHero(callback = () => {}, callbackOnSuccess = false) {
         hero.value = editedHero as HeroData;
 
         notify(
-            `Hero data edited successfully!`,
+            t('Hero data edited successfully!'),
             3000,
             { image: 'check', color: '#458a14' }
         );
@@ -1234,7 +1235,7 @@ function editUnknownHero(callback = () => {}, callbackOnSuccess = false) {
 
 async function editUnknownHeroImages(callback = () => {}, callbackOnSuccess = false) {
     openModal(EditUnknownHeroImages, {
-        title: 'Edit Hero Images',
+        title: t('Edit Hero Images'),
         hero: structuredClone(extractRawValue(hero)),
         heroImages: await getAllHeroImages(hero.value)
     })
@@ -1250,7 +1251,7 @@ async function editUnknownHeroImages(callback = () => {}, callbackOnSuccess = fa
                 if (blob === null) {
                     deleteHeroImage(hero.value.id, key).catch(() => {
                         notify(
-                            `An unexpected error occured. We couldn't delete the "${HERO_IMAGES[key]!.name}" image.`,
+                            t('An unexpected error occured. We couldn\'t delete the "{name}" image.', { name: t(HERO_IMAGES[key]!.name) }),
                             5000,
                             { image: 'warning', color: '#c94f36' }
                         );
@@ -1262,7 +1263,7 @@ async function editUnknownHeroImages(callback = () => {}, callbackOnSuccess = fa
                 saveHeroImage(hero.value.id, key, blob).catch((e) => {
                     console.error(e);
                     notify(
-                        `An unexpected error occured. We couldn't save the "${HERO_IMAGES[key]!.name}" image.`,
+                        t('An unexpected error occured. We couldn\'t save the "{name}" image.', { name: t(HERO_IMAGES[key]!.name) }),
                         5000,
                         { image: 'warning', color: '#c94f36' }
                     );
@@ -1277,7 +1278,7 @@ async function editUnknownHeroImages(callback = () => {}, callbackOnSuccess = fa
         hero.value.iconLargeAnimationOffset = result.animation.iconLargeAnimationOffset ?? defaultHero.iconLargeAnimationOffset;
         
         notify(
-            `Hero images edited successfully!`,
+            t('Hero images edited successfully!'),
             3000,
             { image: 'check', color: '#458a14' }
         );
@@ -1289,8 +1290,8 @@ async function editUnknownHeroImages(callback = () => {}, callbackOnSuccess = fa
 
 function convertUnknownHero(callback = () => {}, callbackOnSuccess = false) {
     openModal(ConvertUnknownHeroModal, {
-        title: 'Convert Hero',
-        message: 'Moves your stats and progression to an existing hero <br/> <i>(use this when heroes you added manually have been added officially to the calulcator)</i>',
+        title: t('Convert Hero'),
+        message: t('Moves your stats and progression to an existing hero') + ' <br/> <i>(' + t('use this when heroes you added manually have been added officially to the calculator') + ')</i>',
         hero: structuredClone(extractRawValue(hero))
     })
     .promise
@@ -1299,7 +1300,7 @@ function convertUnknownHero(callback = () => {}, callbackOnSuccess = false) {
 
         if (!officialHero) {
             notify(
-                `An unexpected error occured. We couldn't find the target hero.`,
+                t('An unexpected error occured. We couldn\'t find the target hero.'),
                 3000,
                 { image: 'warning', color: '#c94f36' }
             );
@@ -1314,7 +1315,7 @@ function convertUnknownHero(callback = () => {}, callbackOnSuccess = false) {
 
         if (!matchesMissions) {
             notify(
-                `Conversion failed. Missions of the custom hero don't match those of the target hero.`,
+                t('Conversion failed. Missions of the custom hero don\'t match those of the target hero.'),
                 5000,
                 { image: 'warning', color: '#c94f36' }
             );
@@ -1341,7 +1342,7 @@ function convertUnknownHero(callback = () => {}, callbackOnSuccess = false) {
         }
         catch {
             notify(
-                `Failed to delete some or all custom hero images.`,
+                t('Failed to delete some or all custom hero images.'),
                 5000,
                 { image: 'warning', color: '#c94f36' }
             );
@@ -1351,7 +1352,7 @@ function convertUnknownHero(callback = () => {}, callbackOnSuccess = false) {
             callback();
 
         notify(
-            `Hero converted successfully!`,
+            t('Hero converted successfully!'),
             3000,
             { image: 'check', color: '#458a14' }
         );
@@ -1364,8 +1365,8 @@ function convertUnknownHero(callback = () => {}, callbackOnSuccess = false) {
 
 function deleteUnknownHero(callback = () => {}, callbackOnSuccess = false) {
     openModal(ConfirmModal, {
-        title: 'Delete Hero',
-        message: 'Are you sure you want to delete this hero? This action is irreversible.',
+        title: t('Delete Hero'),
+        message: t('Are you sure you want to delete this hero? This action is irreversible.'),
     })
     .promise
     .then(() => {
@@ -1375,7 +1376,7 @@ function deleteUnknownHero(callback = () => {}, callbackOnSuccess = false) {
             callback();
 
         notify(
-            `Hero deleted successfully!`,
+            t('Hero deleted successfully!'),
             3000,
             { image: 'check', color: '#458a14' }
         );
@@ -1402,10 +1403,10 @@ function setGoal(level: number) {
         }
     }
 
-    const rewardName = replaceRewardPlaceholders(reward.name, hero.value);
+    const rewardName = replaceRewardPlaceholders(t(reward.name), hero.value);
 
     notify(
-        `Selected <b>LV${level}</b> <i>[${rewardName}]</i> as your goal!`, 
+        t('Selected <b>LV{level}</b> <i>[{reward}]</i> as your goal!', { level, reward: rewardName }), 
         3000, 
         { image: 'target', color: 'var(--color)' }
     );

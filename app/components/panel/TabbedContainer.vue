@@ -8,7 +8,7 @@
                 :class="{ selected: tab == name }"
                 @click="tab = name"
             >
-                {{ slotLabels?.[name] ?? name.toUpperCase() }}
+                {{ $t(slotLabels?.[name] ?? name.toUpperCase()) }}
             </li>
         </ul>
 

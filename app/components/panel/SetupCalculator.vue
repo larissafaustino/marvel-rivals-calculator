@@ -2,7 +2,7 @@
     <div :class="{'calculator-setup': 1, headless}">
         <template v-if="(!arcade && !hasAvgStats) || (arcade && !hasAvgArcadeStats)">
             <h2 class="rich-title">
-                It looks like you haven't set your average {{ arcade ? 'arcade' : '' }} stats yet
+                {{ arcade ? $t('It looks like you haven\'t set your average arcade stats yet') : $t('It looks like you haven\'t set your average stats yet') }}
             </h2>
             <FormButton @click="$emit('openStatsMenu')">
                 <Tex
@@ -12,31 +12,31 @@
                     width="50px"
                     height="50px"
                 />
-                Set your {{ arcade ? 'arcade' : '' }} stats
+                {{ arcade ? $t('Set your arcade stats') : $t('Set your stats') }}
             </FormButton>
             <template v-if="!arcade && !isUnknownHero && hasGenericAvgStats">
-                <p>OR</p>
+                <p>{{ $t('OR') }}</p>
                 <FormButton @click="useGenericStats">
-                    Use generic stats
+                    {{ $t('Use generic stats') }}
                 </FormButton>
                 <p class="info">
-                    (Generic stats are gathered from hundreds of games of the top 500 players on {{ hero.name }})
+                    ({{ $t('Generic stats are gathered from hundreds of games of the top 500 players on {hero}', { hero: hero.name }) }})
                 </p>
             </template>
             <template v-else-if="!arcade && !isUnknownHero && !hasGenericAvgStats">
                 <p class="info">
-                    (Sorry! It looks like we don't have generic stats for this hero yet)
+                    ({{ $t('Sorry! It looks like we don\'t have generic stats for this hero yet') }})
                 </p>
             </template>
 
             <template v-if="arcade">
                 <p class="info">
-                    (We do not have generic average stats for arcade, but you can still type in your own)
+                    ({{ $t('We do not have generic average stats for arcade, but you can still type in your own') }})
                 </p>
             </template>
         </template>
         <template v-else-if="isLv1AndGoalLv1">
-            <h2 class="rich-title">It looks like you haven't set a goal yet</h2>
+            <h2 class="rich-title">{{ $t('It looks like you haven\'t set a goal yet') }}</h2>
             <FormButton @click="$emit('openGoalMenu')">
                 <Tex
                     image="target"
@@ -46,18 +46,18 @@
                     height="50px"
                     object-fit="cover"
                 />
-                Set your goal
+                {{ $t('Set your goal') }}
             </FormButton>
         </template>
         <template v-else-if="isIncorrectSelection">
-            <h2 class="rich-title">Your current level is
+            <h2 class="rich-title">{{ $t('Your current level is') }}
                 <span class="icon"><img :src="levelToRank(level.level)?.icon" draggable="false" /></span>
                 <span class="level">LV{{ level.level }}</span>
-                and your goal is
+                {{ $t('and your goal is') }}
                 <span class="icon"><img :src="goal.rank?.icon" draggable="false" /></span>
                 <span class="level">LV{{ goal.level }}</span>.
                 <br/>
-                Congrats! You have passed your goal!
+                {{ $t('Congrats! You have passed your goal!') }}
             </h2>
             <div class="buttons">
                 <FormButton @click="$emit('openGoalMenu')">
@@ -69,7 +69,7 @@
                         height="50px"
                         object-fit="cover"
                     />
-                    Set a new goal
+                    {{ $t('Set a new goal') }}
                 </FormButton>
                 <FormButton @click="$emit('openLevelMenu')">
                     <Tex
@@ -79,7 +79,7 @@
                         height="50px"
                         object-fit="cover"
                     />
-                    Change your level
+                    {{ $t('Change your level') }}
                 </FormButton>
             </div>
         </template>

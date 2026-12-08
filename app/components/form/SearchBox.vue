@@ -3,7 +3,7 @@
         <input
             ref="searchInput"
             type="text"
-            placeholder="Search..."
+            :placeholder="$t('Search...')"
 
             v-bind="$attrs"
 

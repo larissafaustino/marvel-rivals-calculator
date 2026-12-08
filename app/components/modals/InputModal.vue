@@ -14,9 +14,9 @@
 
         <div class="buttons">
             <FormButton size="small" @click="$emit('confirm', inputModel)">
-                Confirm
+                {{ $t('Confirm') }}
             </FormButton>
-            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">Cancel</FormButton>
+            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">{{ $t('Cancel') }}</FormButton>
         </div>
     </div>
 </template>

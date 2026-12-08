@@ -2,7 +2,7 @@
     <div class="achievements-panel">
         <div v-if="category !== 'my-list'" class="header">
             <div class="title">
-                <h3>ACHIEVEMENTS POINTS</h3>
+                <h3>{{ $t('ACHIEVEMENTS POINTS') }}</h3>
                 <div class="counter">
                     <Tex
                         image="achievementPoint"
@@ -30,7 +30,7 @@
         </div>
         <div v-else class="header">
             <div class="title">
-                <h3>MY LIST</h3>
+                <h3>{{ $t('MY LIST') }}</h3>
             </div>
         </div>
 
@@ -47,9 +47,9 @@
 
                     v-tooltip="({
                         text: achievement.completed ?
-                            'Reset'
+                            $t('Reset')
                             :
-                            'Mark as <b>completed</b>',
+                            $t('Mark as <b>completed</b>'),
                         icon: 'mouseLeft'
                     } satisfies TooltipBinding)"
 
@@ -73,12 +73,12 @@
                     <div class="details">
                         <div class="info">
                             <div class="title">
-                                <h3>{{ achievement.title }}</h3>
+                                <h3>{{ $t(achievement.title) }}</h3>
                                 <p v-if="achievement.completed" class="completed">
-                                    COMPLETED
+                                    {{ $t('COMPLETED') }}
                                 </p>
                             </div>
-                            <p>{{ achievement.description }}</p>
+                            <p>{{ $t(achievement.description) }}</p>
                         </div>
 
                         <div
@@ -115,9 +115,9 @@
 
                         v-tooltip="({
                             text: achievement.inList ?
-                                'Remove from <b>My List</b>'
+                                $t('Remove from <b>My List</b>')
                                 :
-                                'Add to <b>My List</b>',
+                                $t('Add to <b>My List</b>'),
                             icon: 'mouseLeft'
                         } satisfies TooltipBinding)"
                     >
@@ -147,19 +147,19 @@
             </UiVirtualizedScroll>
         </ul>
         <div v-else-if="achievements.length != 0" class="no-results">
-            <p>No achievements match your filters</p>
+            <p>{{ $t('No achievements match your filters') }}</p>
             <FormButton
                 size="tiny"
                 @click="$emit('resetFilters')"
             >
-                Reset filters
+                {{ $t('Reset filters') }}
             </FormButton>
         </div>
         <div v-else-if="category == 'my-list'" class="no-results">
-            <p>You haven't added any achievements to your list yet</p>
+            <p>{{ $t('You haven\'t added any achievements to your list yet') }}</p>
         </div>
         <div v-else class="no-results">
-            <p>There are no achievements here</p>
+            <p>{{ $t('There are no achievements here') }}</p>
         </div>
     </div>
 </template>

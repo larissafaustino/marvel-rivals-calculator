@@ -15,7 +15,7 @@
                         height="30px"
                     />
                     <p>
-                        {{ RARITY_DATA[selectedItem.rarity].name }}
+                        {{ $t(RARITY_DATA[selectedItem.rarity].name) }}
                     </p>
                 </div>
                 <div class="divider" />
@@ -29,7 +29,7 @@
                             size="small"
                             color-scheme="dark"
                         >
-                            OWNED
+                            {{ $t('OWNED') }}
                         </FormCheckbox>
                     </ClientOnly>
                 </div>
@@ -38,16 +38,16 @@
             <div ref="selected-item-info" class="info">
                 <div v-if="selectedItem.category" class="item">
                     <div class="label">
-                        Category
+                        {{ $t('Category') }}
                     </div>
                     <div class="data">
-                        {{ selectedItem.category }}
+                        {{ $t(selectedItem.category) }}
                     </div>
                 </div>
 
                 <div v-if="getHeroForItem?.(selectedItem.id)" class="item">
                     <div class="label">
-                        Hero
+                        {{ $t('Hero') }}
                     </div>
                     <div class="data">
                         <NuxtLink
@@ -60,17 +60,17 @@
 
                 <div v-if="selectedItem.source || selectedItem.sourceFull" class="item">
                     <div class="label">
-                        Source
+                        {{ $t('Source') }}
                     </div>
                     <div class="data">
                         <NuxtLink
                             v-if="selectedItem.source === 'Achievements'"
                             :to="tryCreateAchievementLink(selectedItem.sourceFull)"
                         >
-                            {{ selectedItem.source ?? selectedItem.sourceFull }}
+                            {{ $t(selectedItem.source ?? selectedItem.sourceFull ?? '') }}
                         </NuxtLink>
                         <template v-else>
-                            {{ selectedItem.source ?? selectedItem.sourceFull }}
+                            {{ $t(selectedItem.source ?? selectedItem.sourceFull ?? '') }}
                         </template>
 
                         <a
@@ -86,8 +86,8 @@
 
                             v-tooltip="({
                                 text: !selectedItem.sourceLink.startsWith('http')
-                                    ? 'Open the <b>wiki page</b>'
-                                    : 'Open the <b>link</b>',
+                                    ? $t('Open the <b>wiki page</b>')
+                                    : $t('Open the <b>link</b>'),
                                 icon: 'mouseLeft'
                             } satisfies TooltipBinding)"
                         >
@@ -105,13 +105,13 @@
                     </div>
 
                     <div v-if="selectedItem.source" class="data extra">
-                        {{ selectedItem.sourceFull }}
+                        {{ $t(selectedItem.sourceFull ?? '') }}
                     </div>
                 </div>
 
                 <div v-if="selectedItem.theme" class="item">
                     <div class="label">
-                        Theme
+                        {{ $t('Theme') }}
                     </div>
                     <div class="data">
                         <div class="with-icon">
@@ -133,7 +133,7 @@
                             rel="noopener noreferrer"
 
                             v-tooltip="({
-                                text: 'Open the <b>wiki page</b>',
+                                text: $t('Open the <b>wiki page</b>'),
                                 icon: 'mouseLeft'
                             } satisfies TooltipBinding)"
                         >
@@ -151,7 +151,7 @@
 
                 <div v-if="selectedItem.releaseDate" class="item">
                     <div class="label">
-                        Release Date
+                        {{ $t('Release Date') }}
                     </div>
                     <div class="data">
                         {{ formatDate(selectedItem.releaseDate) }}
@@ -166,10 +166,10 @@
                         @click="$emit('toggleEquipped', selectedItem.id)"
                     >
                         <template v-if="!unequippable">
-                            {{ equipped ? 'Equipped' : 'Equip' }}
+                            {{ equipped ? $t('Equipped') : $t('Equip') }}
                         </template>
                         <template v-else>
-                            {{ equipped ? 'Remove' : 'Equip' }}
+                            {{ equipped ? $t('Remove') : $t('Equip') }}
                         </template>
                     </FormButton>
                 </div>
@@ -357,6 +357,7 @@
 </style>
 
 <script setup lang="ts">
+import { intlLocale } from '~/i18n';
 import { RARITY_DATA, type HeroData } from '~/assets/data/common';
 import type { CosmeticItem } from './ListView.vue';
 import type { TooltipBinding } from '~/directives/tooltip';
@@ -383,7 +384,7 @@ const selectedItemInfo = useTemplateRef('selected-item-info');
 const toWikiLink = (id: string) => `https://marvelrivals.fandom.com${id}`;
 
 function formatDate(date: string) {
-    let formatted = new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
+    let formatted = new Date(date + 'T00:00:00').toLocaleDateString(intlLocale(), {
         year: 'numeric', month: 'long', day: 'numeric'
     });
 

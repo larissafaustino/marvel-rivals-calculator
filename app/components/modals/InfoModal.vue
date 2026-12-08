@@ -5,7 +5,7 @@
         
         <div v-if="!noButton" class="buttons">
             <FormButton type="primary" @click="confirm">
-                Okay
+                {{ $t('Okay') }}
             </FormButton>
         </div>
     </div>

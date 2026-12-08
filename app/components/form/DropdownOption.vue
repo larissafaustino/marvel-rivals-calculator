@@ -4,7 +4,7 @@
         :class="{ option: 1, selected }"
 
         v-tooltip="(selected && singleWord && option.label) ? ({
-            text: option.label
+            text: $t(option.label)
         } satisfies TooltipBinding) : undefined"
     >
         <div class="option-content">
@@ -22,7 +22,7 @@
                     text: 1,
                     'single-word': singleWord
                 }"
-                v-html="option.label"
+                v-html="$t(option.label)"
             />
         </div>
         <div
@@ -38,7 +38,7 @@
         :class="{separator: 1, collapsible: option.separator === 'collapsible'}"
     >
         <span v-if="option.label">
-            {{ option.label }}
+            {{ $t(option.label) }}
         </span>
         <Tex
             v-if="option.separator === 'collapsible'"

@@ -17,7 +17,7 @@
                             <ClientOnly>
                                 <h2>{{ profile.name }}</h2>
                                 <template #fallback>
-                                    <h2>Guest</h2>
+                                    <h2>{{ $t('Guest') }}</h2>
                                 </template>
                             </ClientOnly>
                             <Tex
@@ -33,7 +33,7 @@
                             class="share"
                             @click="openAccounts"
                             v-tooltip="({
-                                text: 'Switch account',
+                                text: $t('Switch account'),
                                 icon: 'mouseLeft'
                             } satisfies TooltipBinding)"
                         >
@@ -48,7 +48,7 @@
                             class="share"
                             @click="createProfileSheet"
                             v-tooltip="({
-                                text: 'Share your profile',
+                                text: $t('Share your profile'),
                                 icon: 'mouseLeft'
                             } satisfies TooltipBinding)"
                         >
@@ -64,7 +64,7 @@
 
                 <div class="overview">
                     <div class="bar with-settings">
-                        <h3>Proficiency Stats</h3>
+                        <h3>{{ $t('Proficiency Stats') }}</h3>
                         <div class="settings-button" @click="openBannerSettings">
                             <Tex
                                 image="swap"
@@ -72,7 +72,7 @@
                                 height="20px"
                                 color="#454658"
                             />
-                            <p>Change Banner</p>
+                            <p>{{ $t('Change Banner') }}</p>
                         </div>
                     </div>
                     <div class="panels">
@@ -91,7 +91,7 @@
                                     >
                                     <img 
                                         :src="PROFICIENCY_RANK_BADGES[highestRanksWithHeroData[0]!.rank.id]"
-                                        :alt="highestRanksWithHeroData[0]!.rank.name + ' Badge'"
+                                        :alt="$t('{rank} Badge', { rank: $t(highestRanksWithHeroData[0]!.rank.name) })"
                                         draggable="false"
                                     />
                                     <div class="level">
@@ -100,7 +100,7 @@
                                 </div>
                                 <div class="details">
                                     <div class="level">
-                                        {{ highestRanksWithHeroData[0]!.rank.name }}
+                                        {{ $t(highestRanksWithHeroData[0]!.rank.name) }}
                                         LV. {{ highestRanksWithHeroData[0]!.store.level }}
                                     </div>
                                     <div class="hero">
@@ -110,7 +110,7 @@
                             </template>
                             <div v-else class="no-data">
                                 <div class="info">
-                                    No Data
+                                    {{ $t('No Data') }}
                                 </div>
                             </div>
                         </div>
@@ -128,8 +128,8 @@
                                     />
                                     <div class="info">
                                         <p>{{ rank.store.hero.name }}</p>
-                                        <h3>{{ rank.store.level }} <span>LVLS</span></h3>
-                                        <h4>{{ rank.rank.name }}</h4>
+                                        <h3>{{ rank.store.level }} <span>{{ $t('LVLS') }}</span></h3>
+                                        <h4>{{ $t(rank.rank.name) }}</h4>
                                     </div>
                                 </div>
 
@@ -142,7 +142,7 @@
                                         height="45px"
                                     />
                                     <div class="info">
-                                        <p>Proficiency Points</p>
+                                        <p>{{ $t('Proficiency Points') }}</p>
                                         <ClientOnly>
                                             <h3>{{ totalPoints.toLocaleString(undefined, { maximumFractionDigits: 0 }) }}</h3>
                                             <template #fallback>
@@ -154,7 +154,7 @@
                                 <div class="item">
                                     <img :src="tex('lordBadgeGray')">
                                     <div class="info">
-                                        <p>Lord+ Heroes</p>
+                                        <p>{{ $t('Lord+ Heroes') }}</p>
                                         <ClientOnly>
                                             <h3>{{ lordsNo }}</h3>
                                             <template #fallback>
@@ -166,7 +166,7 @@
                                 <div class="item">
                                     <img :src="tex('championBadgeGray')">
                                     <div class="info">
-                                        <p>Champion Heroes</p>
+                                        <p>{{ $t('Champion Heroes') }}</p>
                                         <ClientOnly>
                                             <h3>{{ champsNo }}</h3>
                                             <template #fallback>
@@ -177,7 +177,7 @@
                                 </div>
                             </div>
                             <div class="panel favourites">
-                                <span class="bar">Other</span>
+                                <span class="bar">{{ $t('Other') }}</span>
 
                                 <div class="item">
                                     <Tex
@@ -188,7 +188,7 @@
                                         height="65px"
                                     />
                                     <div class="info">
-                                        <p>Achievements Unlocked</p>
+                                        <p>{{ $t('Achievements Unlocked') }}</p>
                                         <ClientOnly>
                                             <h3>{{ achievementsCount }}</h3>
                                             <template #fallback>
@@ -206,7 +206,7 @@
                                         height="65px"
                                     />
                                     <div class="info">
-                                        <p>Costumes Owned</p>
+                                        <p>{{ $t('Costumes Owned') }}</p>
                                         <ClientOnly>
                                             <h3>{{ ownedCostumesCount }}</h3>
                                             <template #fallback>
@@ -237,13 +237,13 @@
                 width="23px"
                 height="23px"
             />
-            <h3>Change Hero</h3>
+            <h3>{{ $t('Change Hero') }}</h3>
         </div>
 
         <InfoOverlay
             v-if="heroSelectOpen"
             class="profile-change-hero-overlay"
-            title="Change hero"
+            :title="$t('Change hero')"
             large
             no-overflow
             no-style
@@ -317,7 +317,7 @@
                             size="small"
                             @click="confirmSelectHero"
                         >
-                            Confirm
+                            {{ $t('Confirm') }}
                         </FormButton>
                     </div>
                 </div>
@@ -327,14 +327,14 @@
                         size="small"
                         @click="confirmSelectHero"
                     >
-                        Confirm
+                        {{ $t('Confirm') }}
                     </FormButton>
                     <FormButton
                         size="small"
                         color-scheme="white"
                         @click="heroSelectOpen = false"
                     >
-                        Cancel
+                        {{ $t('Cancel') }}
                     </FormButton>
                 </div>
             </div>
@@ -386,7 +386,7 @@
 
                             @click="profileSheetUrl = null"
                         >
-                            Close
+                            {{ $t('Close') }}
                         </FormButton>
                         <FormButton
                             size="small"
@@ -401,7 +401,7 @@
                                 width="30px"
                                 height="30px"
                             />
-                            Download
+                            {{ $t('Download') }}
                         </FormButton>
                         <FormButton
                             size="small"
@@ -416,7 +416,7 @@
                                 width="32px"
                                 height="24px"
                             />
-                            Get a link
+                            {{ $t('Get a link') }}
                         </FormButton>
                     </div>
                 </div>
@@ -443,6 +443,7 @@
 <style src="@/assets/style/pages/profile.sass" scoped></style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { onClickOutside } from '@vueuse/core';
 import { ACHIEVEMENTS, getAchievements, type Achievement } from '~/assets/data/achievements/achievements';
 import { calcTotalXp, DEFAULT_HERO_STORE, DEFAULT_PROFILE_STORE, LATEST_SEASON_NO, PROFICIENCY_RANK_BADGE_BGS, PROFICIENCY_RANK_BADGES, PROFICIENCY_RANKS, ProfileStoreSchema, RARITY_DATA, seasonToImg, type HeroData, type PlayerHeroStore, type ProfileSheetDataExportable } from '~/assets/data/common';
@@ -457,7 +458,7 @@ import type { TooltipBinding } from '~/directives/tooltip';
 import { loadCostumeImage } from '~/services/costume-image-operations';
 import { clearProfileSheetCache, generateProfileSheet } from '~/services/generate-profile-sheet';
 
-const title = `Profile | MR Proficiency Calculator`
+const title = () => `${t('Profile')} | MR Proficiency Calculator`
 const description = `See your overall proficiency progress and stats`
 useSeoMeta({
     title,
@@ -563,7 +564,7 @@ function openAccounts() {
 
 function changeName() {
     openModal(ProfileModal, {
-        title: "Update your profile",
+        title: t('Update your profile'),
         name: profile.value.name
     })
     .promise
@@ -572,7 +573,7 @@ function changeName() {
 
         if (name.length < 3 || name.length > 50) {
             notify(
-                `Name must be between 3 and 50 characters long!`,
+                t('Name must be between 3 and 50 characters long!'),
                 3000,
                 { image: 'warning', color: '#c94f36' }
             );
@@ -704,7 +705,7 @@ watch(heroSelectOpen, (open) => {
 // banner settings
 function openBannerSettings() {
     openModal(SeasonBannerSelector, {
-        title: "Select a season banner",
+        title: t('Select a season banner'),
     })
     .promise
     .then((season: string) => {
@@ -833,14 +834,14 @@ async function copyProfileSheetLink() {
         await setClipboard(link);
 
         notify(
-            `Link copied to clipboard!`,
+            t('Link copied to clipboard!'),
             3000,
             { image: 'check', color: '#458a14' }
         );
     }
     catch {
         notify(
-            `Failed to copy link`,
+            t('Failed to copy link'),
             3000,
             { image: 'warning', color: '#c94f36' }
         );

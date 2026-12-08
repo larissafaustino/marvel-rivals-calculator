@@ -6,30 +6,30 @@
             </div>
 
             <p>
-                This website is not affiliated with nor endorsed by NetEase Games or Marvel Entertainment.
+                {{ $t('This website is not affiliated with nor endorsed by NetEase Games or Marvel Entertainment.') }}
                 <br/><br/>
-                All visual assets, character names, character likenesses, game logos, trademarks, and other intellectual property appearing on this site are the property of NetEase Games and/or Marvel Entertainment.
+                {{ $t('All visual assets, character names, character likenesses, game logos, trademarks, and other intellectual property appearing on this site are the property of NetEase Games and/or Marvel Entertainment.') }}
                 <br/>
-                Marvel Rivals™ is a trademark of NetEase Games. Marvel characters and related marks are trademarks of Marvel Entertainment, LLC. All rights reserved by their respective owners.
+                {{ $t('Marvel Rivals™ is a trademark of NetEase Games. Marvel characters and related marks are trademarks of Marvel Entertainment, LLC. All rights reserved by their respective owners.') }}
                 <br/><br/>
-                This is an unofficial fan-made tool created for the community.
+                {{ $t('This is an unofficial fan-made tool created for the community.') }}
             </p>
         </div>
         <ul class="pages">
             <li>
-                <NuxtLink to="/heroes">HEROES</NuxtLink>
-                <NuxtLink to="/achievements">ACHIEVEMENTS</NuxtLink>
-                <NuxtLink to="/costumes">COSTUMES</NuxtLink>
-                <NuxtLink to="/profile/customize/nameplate">NAMEPLATES</NuxtLink>
-                <NuxtLink to="/profile/customize/frame">FRAMES</NuxtLink>
+                <NuxtLink to="/heroes">{{ $t('HEROES') }}</NuxtLink>
+                <NuxtLink to="/achievements">{{ $t('ACHIEVEMENTS') }}</NuxtLink>
+                <NuxtLink to="/costumes">{{ $t('COSTUMES') }}</NuxtLink>
+                <NuxtLink to="/profile/customize/nameplate">{{ $t('NAMEPLATES') }}</NuxtLink>
+                <NuxtLink to="/profile/customize/frame">{{ $t('FRAMES') }}</NuxtLink>
             </li>
             <li>
-                <NuxtLink to="/profile">PROFILE</NuxtLink>
-                <NuxtLink to="/download">DOWNLOAD MY DATA</NuxtLink>
-                <NuxtLink to="/import">IMPORT DATA</NuxtLink>
-                <div v-if="canInstallPwa" @click="installPwa">ADD TO HOME SCREEN</div>
-                <NuxtLink to="/changelog">CHANGELOG</NuxtLink>
-                <a :href="`mailto:${appConfig.email}`" target="_blank">CONTACT</a>
+                <NuxtLink to="/profile">{{ $t('PROFILE') }}</NuxtLink>
+                <NuxtLink to="/download">{{ $t('DOWNLOAD MY DATA') }}</NuxtLink>
+                <NuxtLink to="/import">{{ $t('IMPORT DATA') }}</NuxtLink>
+                <div v-if="canInstallPwa" @click="installPwa">{{ $t('ADD TO HOME SCREEN') }}</div>
+                <NuxtLink to="/changelog">{{ $t('CHANGELOG') }}</NuxtLink>
+                <a :href="`mailto:${appConfig.email}`" target="_blank">{{ $t('CONTACT') }}</a>
             </li>
         </ul>
         <div class="links">

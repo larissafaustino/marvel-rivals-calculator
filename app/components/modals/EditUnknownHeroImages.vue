@@ -5,7 +5,7 @@
         <br/>
 
         <div class="color">
-            <h3>COLOUR</h3>
+            <h3>{{ $t('COLOUR') }}</h3>
             <div class="input">
                 <input
                     type="color"
@@ -32,7 +32,7 @@
                     v-for="([key, { name, description }]) in objectEntries(HERO_IMAGES)"
                     :key="key"
                 >
-                    <h3>{{ name }}</h3>
+                    <h3>{{ $t(name) }}</h3>
                     <div class="images-layout">
                         <div class="wrapper">
                             <div
@@ -57,11 +57,11 @@
                                     width="40px"
                                     height="40px"
                                 />
-                                <p>Drag and drop your image here</p>
-                                <p class="or">or</p>
+                                <p>{{ $t('Drag and drop your image here') }}</p>
+                                <p class="or">{{ $t('or') }}</p>
                                 <ul>
                                     <li class="button-style" @click="fileUploadInputs[key]?.click()">
-                                        Select image
+                                        {{ $t('Select image') }}
                                     </li>
                                 </ul>
 
@@ -78,10 +78,10 @@
 
                             <div v-if="heroImages[key]" class="actions">
                                 <div @click="fileUploadInputs[key]?.click()" class="button-style">
-                                    Change
+                                    {{ $t('Change') }}
                                 </div>
                                 <div @click="removeImage(key)" class="button-style">
-                                    Remove
+                                    {{ $t('Remove') }}
                                 </div>
                             </div>
                         </div>
@@ -90,18 +90,18 @@
                                 <img
                                     :src="`${hero.dataDir}${key}.webp`"
                                     draggable="false"
-                                    :alt="`Hero Image ${name}`"
+                                    :alt="$t('Hero Image {name}', { name: $t(name) })"
                                 >
                             </div>
                             <div class="actions">
                                 <div @click="downloadExample(key)" class="button-style">
-                                    Download
+                                    {{ $t('Download') }}
                                 </div>
                             </div>
                         </div>
                     </div>
                     <p v-if="description">
-                        {{ description }}
+                        {{ $t(description) }}
                     </p>
 
                     <div
@@ -177,9 +177,9 @@
 
         <div class="buttons">
             <FormButton size="small" @click="confirm">
-                Confirm
+                {{ $t('Confirm') }}
             </FormButton>
-            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">Cancel</FormButton>
+            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">{{ $t('Cancel') }}</FormButton>
         </div>
     </div>
 </template>
@@ -468,6 +468,7 @@ export type AnimationProperties = {
 </script>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import type { HeroData, Reward } from '~/assets/data/common';
 import { heroRolesAsArray, UNKNOWN_HERO } from '~/assets/data/heroes';
 import { getImageDimensions, type HeroImages, HERO_IMAGES } from '~/services/hero-image-operations';
@@ -527,7 +528,7 @@ function downloadExample(key: keyof HeroImages) {
 async function addImage(key: keyof HeroImages, files?: FileList|null) {
     if (!files || !files[0] || !files[0].type.startsWith('image/')) {
         notify(
-            `File could not be imported!`,
+            t('File could not be imported!'),
             3000,
             { image: 'warning', color: '#c94f36' }
         );

@@ -59,7 +59,7 @@
                 </template>
                 <template v-else-if="!square">
                     <div class="text">
-                        {{ currentOptions.length + ' SELECTED' }}
+                        {{ $t('{count} SELECTED', { count: currentOptions.length }) }}
                     </div>
                 </template>
             </div>
@@ -208,6 +208,7 @@ export function leftIconSizeToCSS(opt: Option|Placeholder) {
 </script>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import { onClickOutside } from '@vueuse/core'
 import { texUrl, type TextureKey } from '~/assets/data/textures';
 import type { TooltipBinding } from '~/directives/tooltip';
@@ -292,7 +293,7 @@ const filteredOptions = computed(() => {
         if (opt.separator)
             return true;
 
-        return opt.label?.toLowerCase().includes(searchText.value.toLowerCase())
+        return (opt.label ? t(opt.label) : undefined)?.toLowerCase().includes(searchText.value.toLowerCase())
     })
 });
 
@@ -359,7 +360,7 @@ const currentOptions = computed(() => {
     }
 
     return selected.map(opt => {
-        let selectedLabel: string|undefined = opt.label ?? '<unknown>';
+        let selectedLabel: string|undefined = opt.label ? t(opt.label) : '<unknown>';
         if (opt.whenSelected) {
             type WithLabel = Extract<Option['whenSelected'], { label: string }>;
             type WithIcon = Extract<Option['whenSelected'], { showOnlyLeftIcon: boolean }>;
@@ -367,7 +368,7 @@ const currentOptions = computed(() => {
             const whenSelectedLabel = (opt.whenSelected as WithLabel).label;
             const whenSelectedIcon = (opt.whenSelected as WithIcon).showOnlyLeftIcon;
             if (typeof whenSelectedLabel !== 'undefined')
-                selectedLabel = whenSelectedLabel;
+                selectedLabel = t(whenSelectedLabel);
             else if (whenSelectedIcon && selected.length > 1)
                 selectedLabel = undefined;
         }
@@ -394,14 +395,14 @@ const shouldConcatenate = computed(() => {
 });
 
 const tooltipText = computed(() =>
-    currentOptions.value.map(opt => opt.label).join(', ')
+    currentOptions.value.map(opt => opt.label && t(opt.label)).join(', ')
 );
 
 const placeholderText = computed(() => {
     if (typeof props.placeholder === 'object')
-        return props.placeholder.label ?? null;
+        return props.placeholder.label ? t(props.placeholder.label) : null;
 
-    return props.placeholder ?? 'ALL';
+    return props.placeholder ?? t('ALL');
 })
 
 // ============================ EXPANDING ===============================

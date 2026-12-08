@@ -1,7 +1,7 @@
 <template>
     <div class="common-page with-padding">
         <h1>
-            Import data
+            {{ $t('Import data') }}
         </h1>
         <div
             v-if="dataSegment === null"
@@ -22,26 +22,26 @@
                 width="80px"
                 height="80px"
             />
-            <p>Drag and drop your <u>.mrprof</u> file here</p>
-            <p class="or">or</p>
+            <p v-html="$t('Drag and drop your <u>.mrprof</u> file here')" />
+            <p class="or">{{ $t('or') }}</p>
             <ul>
                 <li @click="fileUploadInput?.click()">
-                    Select file
+                    {{ $t('Select file') }}
                 </li>
                 <li @click="paste">
-                    Paste from clipboard
+                    {{ $t('Paste from clipboard') }}
                 </li>
             </ul>
         </div>
 
         <div v-if="overwriteCheck" class="overwrite-check">
             <h2>
-                You are about to import the following data:
+                {{ $t('You are about to import the following data:') }}
             </h2>
             <template v-if="dataSegment?.type == 'hero'">
                 <ul class="import-list">
-                    <li v-if="dataSegment.data.stored">Hero Proficiency progress</li>
-                    <li v-if="dataSegment.data.__unknownHero">Added hero info</li>
+                    <li v-if="dataSegment.data.stored">{{ $t('Hero Proficiency progress') }}</li>
+                    <li v-if="dataSegment.data.__unknownHero">{{ $t('Added hero info') }}</li>
                     <li
                         v-if="
                         dataSegment.data.__unknownHero
@@ -50,17 +50,17 @@
                          || dataSegment.data.hero?.customCostumes?.length
                         )"
                     >
-                        Added hero images
+                        {{ $t('Added hero images') }}
                     </li>
-                    <li v-if="dataSegment.data.isFavourite">Hero favourite status</li>
-                    <li v-if="dataSegment.data.achievements">Hero achievements</li>
-                    <li v-if="dataSegment.data.ownedCostumes">Hero owned costumes</li>
+                    <li v-if="dataSegment.data.isFavourite">{{ $t('Hero favourite status') }}</li>
+                    <li v-if="dataSegment.data.achievements">{{ $t('Hero achievements') }}</li>
+                    <li v-if="dataSegment.data.ownedCostumes">{{ $t('Hero owned costumes') }}</li>
                 </ul>
             </template>
             <template v-else-if="dataSegment?.type == 'profile'">
                 <ul class="import-list">
-                    <li v-if="dataSegment.data.storedHeroes">Proficiency progress</li>
-                    <li v-if="dataSegment.data.unknownHeroes">Added heroes info</li>
+                    <li v-if="dataSegment.data.storedHeroes">{{ $t('Proficiency progress') }}</li>
+                    <li v-if="dataSegment.data.unknownHeroes">{{ $t('Added heroes info') }}</li>
                     <li
                         v-if="
                         dataSegment.data.unknownHeroes
@@ -69,23 +69,23 @@
                          || dataSegment.data.unknownHeroes.some(h => h.customCostumes?.length)
                         )"
                     >
-                        Added heroes images
+                        {{ $t('Added heroes images') }}
                     </li>
-                    <li v-if="dataSegment.data.favourites">Favourites</li>
-                    <li v-if="dataSegment.data.achievements">Achievements</li>
-                    <li v-if="dataSegment.data.collections">Collections</li>
-                    <li v-if="dataSegment.data.ownedCostumes">Owned costumes</li>
-                    <li v-if="dataSegment.data.ownedNameplates">Owned nameplates</li>
-                    <li v-if="dataSegment.data.ownedFrames">Owned frames</li>
-                    <li v-if="dataSegment.data.preferences">Preferences</li>
-                    <li v-if="dataSegment.data.profile">Profile (name, nameplate, frame, etc.)</li>
+                    <li v-if="dataSegment.data.favourites">{{ $t('Favourites') }}</li>
+                    <li v-if="dataSegment.data.achievements">{{ $t('Achievements') }}</li>
+                    <li v-if="dataSegment.data.collections">{{ $t('Collections') }}</li>
+                    <li v-if="dataSegment.data.ownedCostumes">{{ $t('Owned costumes') }}</li>
+                    <li v-if="dataSegment.data.ownedNameplates">{{ $t('Owned nameplates') }}</li>
+                    <li v-if="dataSegment.data.ownedFrames">{{ $t('Owned frames') }}</li>
+                    <li v-if="dataSegment.data.preferences">{{ $t('Preferences') }}</li>
+                    <li v-if="dataSegment.data.profile">{{ $t('Profile (name, nameplate, frame, etc.)') }}</li>
                 </ul>
             </template>
-            <p><i>Note: Importing this data will <b>REPLACE</b> your current data!</i></p>
+            <p><i v-html="$t('Note: Importing this data will <b>REPLACE</b> your current data!')" /></p>
 
             <template v-if="overwriteCheck.remaining.length">
                 <h2>
-                    You will import the data of the following heroes
+                    {{ $t('You will import the data of the following heroes') }}
                 </h2>
                 <ul class="heroes">
                     <li
@@ -100,7 +100,7 @@
                         @click="clickHero(hero, true)"
 
                         v-tooltip="({
-                            text: hero.hero.name + (hero.type == 'unknown' || hero.type == 'both' ? ' (Custom Added)' : ''),
+                            text: hero.hero.name + (hero.type == 'unknown' || hero.type == 'both' ? ` (${$t('Custom Added')})` : ''),
                             icon: hero.type == 'unknown' || hero.type == 'both'
                                 ? {
                                     image: 'unknownHero',
@@ -189,7 +189,7 @@
                             size="small"
                             append-slot
                         >
-                            <h4>Import stats</h4>
+                            <h4>{{ $t('Import stats') }}</h4>
                         </FormCheckbox>
                         <FormCheckbox
                             v-if="selectedRemainingHeroData.type == 'both' || selectedRemainingHeroData.type == 'unknown'"
@@ -198,7 +198,7 @@
                             size="small"
                             append-slot
                         >
-                            <h4>Import hero info</h4>
+                            <h4>{{ $t('Import hero info') }}</h4>
                         </FormCheckbox>
                         <FormCheckbox
                             v-if="selectedRemainingHeroData.type == 'both' || selectedRemainingHeroData.type == 'unknown'"
@@ -207,7 +207,7 @@
                             size="small"
                             append-slot
                         >
-                            <h4>Import hero images</h4>
+                            <h4>{{ $t('Import hero images') }}</h4>
                         </FormCheckbox>
 
                         <Tex
@@ -221,7 +221,7 @@
 
                             width="20px"
                             height="20px"
-                            title="Close"
+                            :title="$t('Close')"
                         />
                     </div>
                 </div>
@@ -230,9 +230,9 @@
             <template v-if="heroesWithData.length && overwriteCheck.conflicting.length">
                 <div>
                     <h2>
-                        We found conflicts with your current data
+                        {{ $t('We found conflicts with your current data') }}
                     </h2>
-                    <p>The following heroes already have data attached to them. Choose which ones to <b>overwrite</b>.</p>
+                    <p v-html="$t('The following heroes already have data attached to them. Choose which ones to <b>overwrite</b>.')" />
                 </div>
                 <ul class="heroes">
                     <li
@@ -247,7 +247,7 @@
                         @click="clickHero(hero)"
                         
                         v-tooltip="({
-                            text: hero.hero.name + (hero.type == 'unknown' || hero.type == 'both' ? ' (Custom Added)' : ''),
+                            text: hero.hero.name + (hero.type == 'unknown' || hero.type == 'both' ? ` (${$t('Custom Added')})` : ''),
                             icon: hero.type == 'unknown' || hero.type == 'both'
                                 ? {
                                     image: 'unknownHero',
@@ -337,7 +337,7 @@
                         size="small"
                         append-slot
                     >
-                        <h4>Overwrite stats</h4>
+                        <h4>{{ $t('Overwrite stats') }}</h4>
                     </FormCheckbox>
                     <FormCheckbox
                         v-if="selectedHeroData.type == 'both' || selectedHeroData.type == 'unknown'"
@@ -346,7 +346,7 @@
                         size="small"
                         append-slot
                     >
-                        <h4>Overwrite hero info</h4>
+                        <h4>{{ $t('Overwrite hero info') }}</h4>
                     </FormCheckbox>
                     <FormCheckbox
                         v-if="selectedHeroData.type == 'both' || selectedHeroData.type == 'unknown'"
@@ -355,7 +355,7 @@
                         size="small"
                         append-slot
                     >
-                        <h4>Overwrite hero images</h4>
+                        <h4>{{ $t('Overwrite hero images') }}</h4>
                     </FormCheckbox>
                     <Tex
                         image="cross"
@@ -369,13 +369,13 @@
                         width="20px"
                         height="20px"
 
-                        title="Close"
+                        :title="$t('Close')"
                     />
                 </div>
             </div>
 
             <p>
-                I acknowledge that by importing the data, my current data, stats of / data of (for manually added) heroes that are checked above, preferences and favourites, will be overwritten or modified.
+                {{ $t('I acknowledge that by importing the data, my current data, stats of / data of (for manually added) heroes that are checked above, preferences and favourites, will be overwritten or modified.') }}
             </p>
         </div>
 
@@ -386,7 +386,7 @@
 
                 @click="importData"
             >
-                IMPORT DATA
+                {{ $t('IMPORT DATA') }}
             </FormButton>
             <FormButton
                 v-if="dataSegment"
@@ -394,21 +394,21 @@
 
                 @click="clearData()"
             >
-                CLEAR
+                {{ $t('CLEAR') }}
             </FormButton>
         </div>
 
         <p>
             <i>
-                <b>READ ME:</b> This page can only import <b>.mrprof</b> files exported by the calculator. This feature exists to allow you to transfer data across devices.
+                <span v-html="$t('<b>READ ME:</b> This page can only import <b>.mrprof</b> files exported by the calculator. This feature exists to allow you to transfer data across devices.')" />
                 <br/>
-                <b>There is currently no way for you to import your in-game data directly from Marvel Rivals!</b>
+                <b>{{ $t('There is currently no way for you to import your in-game data directly from Marvel Rivals!') }}</b>
             </i>
         </p>
 
         <p>
-            You can download your data from other devices
-            <NuxtLink to="/download">here</NuxtLink>.
+            {{ $t('You can download your data from other devices') }}
+            <NuxtLink to="/download">{{ $t('here') }}</NuxtLink>.
         </p>
 
         <input
@@ -658,6 +658,7 @@ p
 </style>
 
 <script setup lang="ts">
+import { t } from '~/i18n';
 import type { Achievement } from '~/assets/data/achievements/achievements';
 import {
     AnySegmentSchema,
@@ -682,7 +683,7 @@ import { saveCostumeImage } from '~/services/costume-image-operations';
 import { HERO_IMAGES, saveHeroImage } from '~/services/hero-image-operations';
 
 useSeoMeta({
-    title: 'Import | MR Proficiency Calculator',
+    title: () => `${t('Import')} | MR Proficiency Calculator`,
     description: 'Import data into the calculator from any other device',
     
     ogTitle: 'Import | MR Proficiency Calculator',
@@ -1034,7 +1035,7 @@ function processContent(content: string) {
         // conversion failed
         if (data === null) {
             notify(
-                `Failed to parse imported file, version mismatch could not be resolved. Try hard refreshing (Shift + R) the website or try again later.`,
+                t('Failed to parse imported file, version mismatch could not be resolved. Try hard refreshing (Shift + R) the website or try again later.'),
                 5000,
                 { image: 'warning', color: '#c94f36' }
             );
@@ -1108,7 +1109,7 @@ function importFiles(files?: FileList|null) {
             }
             catch (e) {
                 notify(
-                    `The file \"${file.name}\" is invalid`,
+                    t('The file "{name}" is invalid', { name: file.name }),
                     3000,
                     { image: 'warning', color: '#c94f36' }
                 );
@@ -1126,7 +1127,7 @@ function paste() {
         .then(text => processContent(text))
         .catch(err => {
             notify(
-                `We were unable to read your clipboard`,
+                t('We were unable to read your clipboard'),
                 3000,
                 { image: 'warning', color: '#c94f36' }
             );
@@ -1154,7 +1155,7 @@ onMounted(async () => {
         }
         catch (e) {
             notify(
-                `The file \"${file.name}\" is invalid`,
+                t('The file "{name}" is invalid', { name: file.name }),
                 3000,
                 { image: 'warning', color: '#c94f36' }
             );
@@ -1193,7 +1194,7 @@ async function importData() {
 
                     await saveHeroImage(hero.id, key, blob).catch(() => {
                         notify(
-                            `An unexpected error occured. We couldn't save the "${HERO_IMAGES[key]!.name}" image.`,
+                            t('An unexpected error occured. We couldn\'t save the "{name}" image.', { name: t(HERO_IMAGES[key]!.name) }),
                             5000,
                             { image: 'warning', color: '#c94f36' }
                         );
@@ -1208,7 +1209,7 @@ async function importData() {
 
                     await saveCostumeImage(c.id, blob).catch(() => {
                         notify(
-                            `An unexpected error occured. We couldn't save "${c.name}"'s image.`,
+                            t('An unexpected error occured. We couldn\'t save the image of "{name}".', { name: c.name }),
                             5000,
                             { image: 'warning', color: '#c94f36' }
                         );
@@ -1266,7 +1267,7 @@ async function importData() {
 
                         await saveHeroImage(unknownHero.id, key, blob).catch(() => {
                             notify(
-                                `An unexpected error occured. We couldn't save the "${HERO_IMAGES[key]!.name}" image.`,
+                                t('An unexpected error occured. We couldn\'t save the "{name}" image.', { name: t(HERO_IMAGES[key]!.name) }),
                                 5000,
                                 { image: 'warning', color: '#c94f36' }
                             );
@@ -1282,7 +1283,7 @@ async function importData() {
 
                         await saveCostumeImage(c.id, blob).catch(() => {
                             notify(
-                                `An unexpected error occured. We couldn't save "${c.name}"'s image.`,
+                                t('An unexpected error occured. We couldn\'t save the image of "{name}".', { name: c.name }),
                                 5000,
                                 { image: 'warning', color: '#c94f36' }
                             );
@@ -1360,7 +1361,7 @@ async function importData() {
     dataSegment.value = null;
 
     notify(
-        `The data was imported successfully.`,
+        t('The data was imported successfully.'),
         3000,
         { image: 'check', color: '#458a14' }
     );

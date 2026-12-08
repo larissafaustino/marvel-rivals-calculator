@@ -2,12 +2,12 @@
     <NuxtLayout name="default">
         <div class="common-page">
             <h1>
-                Error {{ error.status }}
+                {{ $t('Error {status}', { status: error.status }) }}
             </h1>
             <p>{{ error.message }}</p>
 
             <br/>
-            <NuxtLink to="/">Go back Home</NuxtLink>
+            <NuxtLink to="/">{{ $t('Go back Home') }}</NuxtLink>
         </div>
         
         <ClientOnly>

@@ -33,7 +33,7 @@
             <span
                 v-if="isMarkedAs('new')"
                 class="new">
-                NEW
+                {{ $t('NEW') }}
             </span>
         </ClientOnly>
 

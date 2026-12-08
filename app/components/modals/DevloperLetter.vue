@@ -39,7 +39,7 @@
 
                             @click="closeModal"
                         >
-                            Read more
+                            {{ $t('Read more') }}
                         </FormButton>
                     </div>
                 </div>
@@ -48,9 +48,9 @@
             <div class="button">
                 <div @click="closeModal" class="desktop">
                     <div class="key">
-                        <span>SPACE</span>
+                        <span>{{ $t('SPACE') }}</span>
                     </div>
-                    <span>CONTINUE</span>
+                    <span>{{ $t('CONTINUE') }}</span>
                 </div>
                 <FormButton
                     class="mobile"
@@ -59,7 +59,7 @@
 
                     @click="closeModal"
                 >
-                    CONTINUE
+                    {{ $t('CONTINUE') }}
                 </FormButton>
             </div>
         </div>
@@ -72,7 +72,14 @@
 import { DEVELOPER_LETTER } from '~/assets/data/changelog';
 import { DEFAULT_PREFERENCES_STORE, PreferencesStoreSchema } from '~/assets/data/common';
 
-const letterData = DEVELOPER_LETTER();
+// recomputed when the locale changes (this modal lives outside the keyed layout)
+const letterDataRef = computed(() => DEVELOPER_LETTER());
+const letterData = reactive({
+    get title() { return letterDataRef.value.title },
+    get message() { return letterDataRef.value.message },
+    get version() { return letterDataRef.value.version },
+    get validUntil() { return letterDataRef.value.validUntil },
+});
 const preferences = useLocalStorage('preferences', DEFAULT_PREFERENCES_STORE(), PreferencesStoreSchema);
 
 const { options } = useDeveloperLetterOptions();

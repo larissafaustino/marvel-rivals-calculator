@@ -13,16 +13,16 @@
         <div class="checkbox">
             <FormCheckbox v-model="showOwnerModel" color-scheme="dark">
                 <div class="text">
-                    Include my name <i>({{ profile.name }})</i>
+                    {{ $t('Include my name') }} <i>({{ profile.name }})</i>
                 </div>
             </FormCheckbox>
         </div>
 
         <div class="buttons">
             <FormButton size="small" @click="$emit('confirm', { title: inputModel, showOwner: showOwnerModel })">
-                Confirm
+                {{ $t('Confirm') }}
             </FormButton>
-            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">Cancel</FormButton>
+            <FormButton size="small" color-scheme="white" @click="$emit('cancel')">{{ $t('Cancel') }}</FormButton>
         </div>
     </div>
 </template>

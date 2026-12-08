@@ -143,6 +143,13 @@ export default defineNuxtConfig({
             ],
             script: [
                 {
+                    // Prerendered pages are in English and switch to the reader's language once
+                    // hydrated (app/plugins/i18n.ts). Set <html lang> right away so the browser's
+                    // own translator doesn't translate the page on top of ours.
+                    tagPosition: 'head',
+                    innerHTML: `(function(){try{var s=localStorage.getItem('locale');var pt=s?s==='pt-BR':(navigator.languages||[navigator.language]).some(function(l){return /^pt/i.test(l)});if(pt){var h=document.documentElement;h.lang='pt-BR';h.setAttribute('translate','no')}}catch(e){}})()`,
+                },
+                {
                     defer: true,
                     src: "https://cloud.umami.is/script.js",
                     'data-website-id': 'ba5a487f-a0b3-4f9c-b31b-a17a81e785ba',

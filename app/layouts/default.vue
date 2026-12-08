@@ -55,23 +55,23 @@
 
                         object-fit="contain"
                     />
-                    Home
+                    {{ $t('Home') }}
                 </div>
             </template>
             <template #heroes>
-                Heroes
+                {{ $t('Heroes') }}
             </template>
             <template #achievements>
-                Achievements
+                {{ $t('Achievements') }}
             </template>
             <template #costumes>
-                Costumes
+                {{ $t('Costumes') }}
             </template>
             <template #_costumes_all>
-                All
+                {{ $t('All') }}
             </template>
             <template #_costumes_collections>
-                Collections
+                {{ $t('Collections') }}
             </template>
 
             <template #append v-if="shouldShowAppend">
@@ -79,7 +79,7 @@
                     <div
                         class="currency"
                         v-tooltip="({
-                            text: 'Your Total <b>Proficiency Points</b>'
+                            text: $t('Your Total <b>Proficiency Points</b>')
                         } satisfies TooltipBinding)"
                     >
                         <Tex
@@ -99,6 +99,8 @@
                     </div>
                 </div>
                 <div class="icons">
+                    <UiLanguageSwitcher />
+
                     <NuxtLink
                         class="icon"
                         to="/download"
@@ -107,7 +109,7 @@
                         @click="navBar?.closeMenu()"
                         
                         v-tooltip="({
-                            text: '<b>Download</b> your data'
+                            text: $t('<b>Download</b> your data')
                         } satisfies TooltipBinding)"
                     >
                         <Tex
@@ -126,7 +128,7 @@
                         @click="navBar?.closeMenu()"
 
                         v-tooltip="({
-                            text: '<b>Import</b> data'
+                            text: $t('<b>Import</b> data')
                         } satisfies TooltipBinding)"
                     >
                         <Tex
@@ -144,7 +146,7 @@
                         rel="noopener noreferrer"
 
                         v-tooltip="({
-                            text: 'Join the <b>Discord Server</b>'
+                            text: $t('Join the <b>Discord Server</b>')
                         } satisfies TooltipBinding)"
                     >
                         <Tex
@@ -203,7 +205,7 @@
                     <div
                         class="currency"
                         v-tooltip="({
-                            text: 'Your Total <b>Proficiency Points</b>'
+                            text: $t('Your Total <b>Proficiency Points</b>')
                         } satisfies TooltipBinding)"
                     >
                         <Tex
@@ -223,13 +225,15 @@
                     </div>
                 </div>
                 <div class="icons">
+                    <UiLanguageSwitcher />
+
                     <NuxtLink
                         class="icon"
                         to="/download"
                         active-class="selected"
 
                         v-tooltip="({
-                            text: '<b>Download</b> your data'
+                            text: $t('<b>Download</b> your data')
                         } satisfies TooltipBinding)"
                     >
                         <Tex
@@ -246,7 +250,7 @@
                         active-class="selected"
 
                         v-tooltip="({
-                            text: '<b>Import</b> data'
+                            text: $t('<b>Import</b> data')
                         } satisfies TooltipBinding)"
                     >
                         <Tex

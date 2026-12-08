@@ -17,32 +17,32 @@
                         height="26px"
                         object-fit="contain"
                     />
-                    <p>Where to find my average stats?</p>
+                    <p>{{ $t('Where to find my average stats?') }}</p>
                 </div>
 
                 <div
                     v-if="!rolesWithAvgStats.includes(role) && genericStatsUsed.length && statsType == 'normal'"
                     :class="{'uses-generic': 1, open: genericStatsExpanded}"
-                    :title="`You are currently using generic stats.\nGeneric stats are gathered from hundreds of games of the top 500 players on ${hero.name}.`"
+                    :title="$t('You are currently using generic stats.') + '\n' + $t('Generic stats are gathered from hundreds of games of the top 500 players on {hero}.', { hero: hero.name })"
                     @click="genericStatsExpanded = !genericStatsExpanded"
                 >
-                    <h3>GENERIC STATS</h3>
+                    <h3>{{ $t('GENERIC STATS') }}</h3>
 
                     <template v-if="genericStatsExpanded">
-                        <h4>Current:</h4>
+                        <h4>{{ $t('Current:') }}</h4>
                         <ul>
                             <li
                                 v-for="stat in genericStatsUsed"
                             >
                                 <div class="stat-type">
                                     <img :src="stat.icon" draggable="false" />
-                                    <p>{{ stat.name }}:</p>
+                                    <p>{{ $t(stat.name) }}:</p>
                                 </div>
                                 <p>{{ stat.value?.toFixed(1) }}</p>
                             </li>
                         </ul>
                         <p class="info">
-                            Generic stats are gathered from hundreds of games of the top 500 players on {{ hero.name }}.
+                            {{ $t('Generic stats are gathered from hundreds of games of the top 500 players on {hero}.', { hero: hero.name }) }}
                         </p>
                     </template>
                 </div>
@@ -50,7 +50,7 @@
                     v-else-if="!headless && genericAverageStats && statsType == 'normal'"
                     class="uses-generic blue" @click="useGenericStats"
                 >
-                    USE GENERIC STATS
+                    {{ $t('USE GENERIC STATS') }}
                 </div>
             </div>
 
@@ -60,10 +60,10 @@
                     v-model="statsType"
                 >
                     <template #normal>
-                        Quick/Comp
+                        {{ $t('Quick/Comp') }}
                     </template>
                     <template #arcade>
-                        Arcade
+                        {{ $t('Arcade') }}
                     </template>
                 </FormMultiToggle>
             </div>
@@ -131,7 +131,7 @@
                     </div>
                     <div v-if="type !== 'play'" class="wrapper">
                         <div v-if="warningPopup == type" class="popup">
-                            That number looks wrong. Are you sure it's correct?
+                            {{ $t('That number looks wrong. Are you sure it\'s correct?') }}
                             <Tex
                                 class="close"
                                 image="cross"
@@ -141,15 +141,15 @@
                         </div>
 
                         <span>
-                            Average {{ name }} per 10 minutes
+                            {{ $t('Average {stat} per 10 minutes', { stat: $t(name) }) }}
                             <span class="info">{{ 
                                 type == 'kos_assists' || type == 'damage_heal' ?
-                                '(you can add numbers together in here)'
+                                $t('(you can add numbers together in here)')
                                 : ''
                             }}</span>
                         </span>
                         <FormAdvancedInput
-                            :input-placeholder="`e.g.: ${stats.example}`"
+                            :input-placeholder="$t('e.g.: {value}', { value: stats.example })"
                             :number-input="{
                                 allowMath: type == 'kos_assists' || type == 'damage_heal',
                                 step: stats.step,
@@ -166,7 +166,7 @@
                     </div>
                     <div v-else class="wrapper">
                         <span>
-                            10 minutes of gameplay
+                            {{ $t('10 minutes of gameplay') }}
                         </span>
                     </div>
                 </li>
@@ -178,62 +178,62 @@
                 size="small"
                 @click="confirm"
             >
-                Confirm
+                {{ $t('Confirm') }}
             </FormButton>
             <FormButton
                 size="small"
                 color-scheme="white"
                 @click="$emit('cancel')"
             >
-                Cancel
+                {{ $t('Cancel') }}
             </FormButton>
         </div>
 
         <InfoOverlay
             v-if="infoModalOpen"
-            title="How do I find my average stats?"
+            :title="$t('How do I find my average stats?')"
             @close="infoModalOpen = false"
         >
             <p>
-                I. Open Marvel Rivals and go to your Profile.
+                {{ $t('I. Open Marvel Rivals and go to your Profile.') }}
             </p>
             <img src="/img/info/average-stats/step-1.png" />
             <br />
             <br />
 
             <p>
-                II. Go to the "Statistics" tab.
+                {{ $t('II. Go to the "Statistics" tab.') }}
             </p>
             <img src="/img/info/average-stats/step-2.png" />
             <br />
             <br />
 
             <p>
-                II.I (Optional) If you want your Arcade stats (such as 18v18 Annihilation), click on the dropdown and select your preferred arcade gamemode.
+                {{ $t('II.I (Optional) If you want your Arcade stats (such as 18v18 Annihilation), click on the dropdown and select your preferred arcade gamemode.') }}
             </p>
             <img src="/img/info/average-stats/step-2.1.png" />
             <br />
             <br />
 
             <p>
-                III. Select the hero you want, then scroll the right panel in order to find the statistics the calculator/missions require.
+                {{ $t('III. Select the hero you want, then scroll the right panel in order to find the statistics the calculator/missions require.') }}
             </p>
             <img src="/img/info/average-stats/step-3.png" />
-            <p>(Optionally, you can select a Season where you played more with your hero.)</p>
+            <p>{{ $t('(Optionally, you can select a Season where you played more with your hero.)') }}</p>
             <br />
             <br />
 
             <p>
-                IV. Type out the number in the "Avg/10 Mins" column into its respective field.
+                {{ $t('IV. Type out the number in the "Avg/10 Mins" column into its respective field.') }}
                 <br/>
                 <br/>
-                Optionally, you can type in your arcade stats instead - or both.
+                {{ $t('Optionally, you can type in your arcade stats instead - or both.') }}
                 <br/>
-                (Note: if you only type your arcade stats, you will still be asked if you want to use generic stats or type your own. Feel free to use generic stats if you only care about arcade.)
+                {{ $t('(Note: if you only type your arcade stats, you will still be asked if you want to use generic stats or type your own. Feel free to use generic stats if you only care about arcade.)') }}
             </p>
             <img src="/img/info/average-stats/step-4.png" />
             <p>
-                Remove the thousands-separator-comma or thousands-separator-period when typing:
+                {{ $t('Remove the thousands-separator-comma or thousands-separator-period when typing:') }}
                 <br/>
                 <span class="monospace center">
                     19,236 ⮕ 19236
@@ -242,13 +242,13 @@
                 </span>
             </p>
             <p>
-                (Tip: you can add numbers together if the stat is a double-stat, like "KOs and Assists" or "Damage and Healing". Once you click away from the text box, the math will do itself for you.)
+                {{ $t('(Tip: you can add numbers together if the stat is a double-stat, like "KOs and Assists" or "Damage and Healing". Once you click away from the text box, the math will do itself for you.)') }}
             </p>
             <p>
                 <i>
-                    Make sure that decimal numbers (e.g.: <span class="monospace">12.4</span> or <span class="monospace">12,5</span> - depending on where you live) are typed with a period (<span class="monospace">.</span>) and not a comma (<span class="monospace">,</span>).
+                    <span v-html="$t('Make sure that decimal numbers (e.g.: <span class=&quot;monospace&quot;>12.4</span> or <span class=&quot;monospace&quot;>12,5</span> - depending on where you live) are typed with a period (<span class=&quot;monospace&quot;>.</span>) and not a comma (<span class=&quot;monospace&quot;>,</span>).')" />
                     <br/>
-                    (Not to be confused with a thousands separator comma, like: <span class="monospace">12<b>,</b>967</span>)
+                    <span v-html="$t('(Not to be confused with a thousands separator comma, like: <span class=&quot;monospace&quot;>12<b>,</b>967</span>)')" />
                 </i>
             </p>
 
@@ -258,7 +258,7 @@
 
                 @click="infoModalOpen = false"
             >
-                Got it
+                {{ $t('Got it') }}
             </FormButton>
         </InfoOverlay>
     </div>
