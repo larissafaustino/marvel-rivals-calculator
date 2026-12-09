@@ -39,3 +39,7 @@ scripts/*
 !scripts/generate-hero-seo-image
 !scripts/generate-hero-seo-image/*
 !scripts/tsconfig.json
+
+# Cloudflare (local D1 database and secrets)
+.wrangler
+.dev.vars

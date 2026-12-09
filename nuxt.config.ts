@@ -192,6 +192,8 @@ export default defineNuxtConfig({
         ],
         '@vite-pwa/nuxt',
         '@nuxtjs/sitemap',
+        // gives the dev server the Cloudflare bindings (local D1 database) declared in wrangler.toml
+        'nitro-cloudflare-dev',
     ],
 
     pwa: {
@@ -269,7 +271,6 @@ export default defineNuxtConfig({
     },
 
     devServer: {
-        host: "192.168.0.199",
         port: 5500
     }
 })

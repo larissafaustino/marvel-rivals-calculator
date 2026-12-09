@@ -1,0 +1,2 @@
+# Local secrets for `npm run dev` (copy to .dev.vars)
+INVITE_CODE=amigas

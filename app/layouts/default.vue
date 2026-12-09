@@ -100,6 +100,7 @@
                 </div>
                 <div class="icons">
                     <UiLanguageSwitcher />
+                    <GroupAccountButton />
 
                     <NuxtLink
                         class="icon"
@@ -226,6 +227,7 @@
                 </div>
                 <div class="icons">
                     <UiLanguageSwitcher />
+                    <GroupAccountButton />
 
                     <NuxtLink
                         class="icon"
