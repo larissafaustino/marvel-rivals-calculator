@@ -8,7 +8,6 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "marvel-rivals-group"
-# Replaced with the real id once the database exists on Cloudflare
-# (`npx wrangler d1 create marvel-rivals-group`).
-database_id = "00000000-0000-0000-0000-000000000000"
+# Created with `npx wrangler d1 create marvel-rivals-group`.
+database_id = "25b28b7d-9e59-4af2-91f9-3ca355e0fe4a"
 migrations_dir = "server/db/migrations"

@@ -1,0 +1,55 @@
+name: Deploy to Cloudflare Pages
+
+# Site + API (login, group stats, ranking, data sync) on Cloudflare Pages with the D1 database.
+# Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; the group's
+# invite code (INVITE_CODE) is a secret of the Pages project itself, set on Cloudflare.
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch: # allows manual trigger from GitHub UI
+
+concurrency:
+    group: deploy-cloudflare
+    cancel-in-progress: false
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: pnpm/action-setup@v4
+              with:
+                  version: 10
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 20
+                  cache: 'pnpm'
+
+            - name: Install dependencies
+              run: pnpm install
+
+            # served from the domain root: no NUXT_APP_BASE_URL
+            - name: Build
+              run: pnpm build:cloudflare
+
+            # before the deploy, so the new code never runs against an old schema
+            - name: Apply database migrations
+              uses: cloudflare/wrangler-action@v3
+              with:
+                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  packageManager: pnpm
+                  command: d1 migrations apply marvel-rivals-group --remote
+
+            - name: Deploy
+              uses: cloudflare/wrangler-action@v3
+              with:
+                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  packageManager: pnpm
+                  command: pages deploy dist --project-name marvel-rivals-calculator --branch main
