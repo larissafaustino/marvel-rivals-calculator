@@ -18,7 +18,7 @@
                 draggable="false"
             >
             <div class="info">
-                <h3>{{ selectedHeroData?.name ?? $t('Select Hero') }}</h3>
+                <h3>{{ selectedHeroData?.name ? $t(selectedHeroData.name) : $t('Select Hero') }}</h3>
                 <Tex
                     image="swap"
                     color="#fff"

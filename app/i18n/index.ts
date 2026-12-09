@@ -93,3 +93,24 @@ export function initLocale() {
         document.documentElement.lang = LOCALES.find(l => l.id === value)!.htmlLang;
     }, { immediate: true }));
 }
+
+/**
+ * Grammatical gender of heroes in Portuguese (English name as key). Heroes not
+ * listed are masculine.
+ */
+const HERO_GENDERS: Record<string, 'f' | 'pl'> = {
+    'Angela': 'f', 'Black Cat': 'f', 'Black Widow': 'f', 'Elsa Bloodstone': 'f', 'Emma Frost': 'f',
+    'Hela': 'f', 'Invisible Woman': 'f', 'Jubilee': 'f', 'Luna Snow': 'f', 'Magik': 'f',
+    'Mantis': 'f', 'Peni Parker': 'f', 'Phoenix': 'f', 'Psylocke': 'f', 'Rogue': 'f',
+    'Scarlet Witch': 'f', 'Squirrel Girl': 'f', 'Storm': 'f', 'White Fox': 'f',
+    'Cloak and Dagger': 'pl',
+};
+
+/**
+ * Picks the form that agrees with the hero in a translated text: "Lendári[o|a|os]"
+ * becomes "Lendário", "Lendária" or "Lendários". Texts without brackets are unchanged.
+ */
+export function genderize(text: string, heroName: string): string {
+    const index = { f: 1, pl: 2 }[HERO_GENDERS[heroName] ?? ''] ?? 0;
+    return text.replace(/\[([^\]|]*)\|([^\]|]*)\|([^\]|]*)\]/g, (_, m, f, pl) => [m, f, pl][index]);
+}

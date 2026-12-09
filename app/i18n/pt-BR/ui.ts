@@ -402,6 +402,7 @@ export default {
     "Level up": "Subir de nível",
     "Set <b>proficiency points</b>": "Definir <b>pontos de proficiência</b>",
     "{hero} <b>options</b>": "<b>Opções</b> de {hero}",
+    "{hero} options": "Opções de {hero}",
     "You can change your hero details from here too": "Você também pode alterar os detalhes do herói por aqui",
     "Set as <b>goal</b>": "Definir como <b>meta</b>",
     "You can select your goal by clicking on an item": "Você pode escolher sua meta clicando em um item",

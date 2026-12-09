@@ -52,7 +52,7 @@
                         draggable="false"
                     />
                 </div>
-                <h3>{{ name }}</h3>
+                <h3>{{ $t(name) }}</h3>
             </div>
             <ul class="classes">
                 <li

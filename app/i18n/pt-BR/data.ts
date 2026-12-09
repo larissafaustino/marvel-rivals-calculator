@@ -34,12 +34,12 @@ export default {
     'Champion Badge': 'Insígnia de Campeão',
     'Colonel Avatar Frame': 'Moldura de avatar de Coronel',
     'Elite Avatar Frame': 'Moldura de avatar de Elite',
-    // hero titles are in-game cosmetic names (and gendered in Portuguese): kept in English
-    'Fantastic %HERO_NAME%': 'Fantastic %HERO_NAME%',
-    'Uncanny %HERO_NAME%': 'Uncanny %HERO_NAME%',
-    'Amazing %HERO_NAME%': 'Amazing %HERO_NAME%',
-    'Immortal %HERO_NAME%': 'Immortal %HERO_NAME%',
-    'Legendary %HERO_NAME%': 'Legendary %HERO_NAME%',
+    // hero titles: [masculine|feminine|plural] is picked by the hero's gender (genderize in app/i18n)
+    'Fantastic %HERO_NAME%': '%HERO_NAME% Fantástic[o|a|os]',
+    'Uncanny %HERO_NAME%': '%HERO_NAME% Incr[ível|ível|íveis]',
+    'Amazing %HERO_NAME%': '%HERO_NAME% Espetacular[||es]',
+    'Immortal %HERO_NAME%': '%HERO_NAME% Imorta[l|l|is]',
+    'Legendary %HERO_NAME%': '%HERO_NAME% Lendári[o|a|os]',
     '%HERO_NAME%': '%HERO_NAME%',
     'No Reward': 'Sem recompensa',
     'Champion Icon': 'Ícone de Campeão',
@@ -115,7 +115,7 @@ export default {
 
     // achievement categories
     'Galacta\'s Guide': 'Guia da Galacta',
-    'Rivalry Rising': 'Rivalidade em Ascensão',
+    'Rivalry Rising': 'Rivalidade Ascendente',
     'Heroic Journey': 'Jornada Heroica',
     'Chronoverse Saga': 'Saga do Cronoverso',
     'My List': 'Minha lista',

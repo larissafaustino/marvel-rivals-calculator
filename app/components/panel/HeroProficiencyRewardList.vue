@@ -81,7 +81,7 @@
 <style src="@/assets/style/components/hero-proficiency-reward-list.sass" scoped></style>
 
 <script setup lang="ts">
-import { t } from '~/i18n';
+import { genderize, t } from '~/i18n';
 import { levelToRank, replaceRewardPlaceholders, type HeroData, type ProficiencyRank, type Reward } from '~/assets/data/common';
 import { tex } from '~/assets/data/textures';
 import type { TooltipBinding } from '~/directives/tooltip';
@@ -202,7 +202,7 @@ const aggregatedRewards = computed(() => {
 
         const processed: Reward = {
             ...reward,
-            name: replaceRewardPlaceholders(t(reward.name), props.hero),
+            name: replaceRewardPlaceholders(genderize(t(reward.name), props.hero.name), { ...props.hero, name: t(props.hero.name) }),
             icon
         }
 

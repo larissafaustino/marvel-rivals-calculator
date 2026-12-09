@@ -127,7 +127,7 @@
                                         draggable="false"
                                     />
                                     <div class="info">
-                                        <p>{{ rank.store.hero.name }}</p>
+                                        <p>{{ $t(rank.store.hero.name) }}</p>
                                         <h3>{{ rank.store.level }} <span>{{ $t('LVLS') }}</span></h3>
                                         <h4>{{ $t(rank.rank.name) }}</h4>
                                     </div>
@@ -611,7 +611,7 @@ const heroSelectCostumes = computed<{ id: string|null, name: string, rarity: Cos
     return [
         {
             id: 'default',
-            name: selectedHero.name,
+            name: t(selectedHero.name),
             rarity: null
         },
         ...heroCostumes.map(c => ({

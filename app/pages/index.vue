@@ -233,7 +233,7 @@
                                 </ul>
                             </template>
                             <div v-else class="no-stats">
-                                <h3>{{ $t('Looks like we don\'t have generic stats for {hero} yet.', { hero: credibilitySelectedHero._hero.name }) }}</h3>
+                                <h3>{{ $t('Looks like we don\'t have generic stats for {hero} yet.', { hero: $t(credibilitySelectedHero._hero.name) }) }}</h3>
                             </div>
 
                             <br/>
@@ -270,7 +270,7 @@
                                 <div class="details" />
                             </div>
 
-                            <span>{{ currentHero.name }}</span>
+                            <span>{{ $t(currentHero.name) }}</span>
                             <Tex
                                 image="swap"
                                 color="var(--dark)"
@@ -424,7 +424,7 @@
             <section class="achievements titled">
                 <div class="title">
                     <h2 class="animate-text" v-html="$t('Track your hero <span>achievements</span>')" />
-                    <h3 class="animate-text" v-html="$t('<span>{possessive}</span> achievements', { possessive: heroPossesiveName, name: currentHero.name })" />
+                    <h3 class="animate-text" v-html="$t('<span>{possessive}</span> achievements', { possessive: heroPossesiveName, name: $t(currentHero.name) })" />
                 </div>
 
                 <div class="panel-wrapper with-corner-decorations">
@@ -471,7 +471,7 @@
                                 <div class="details" />
                             </div>
 
-                            <span>{{ currentHero.name }}</span>
+                            <span>{{ $t(currentHero.name) }}</span>
                             <Tex
                                 image="swap"
                                 color="var(--dark)"
