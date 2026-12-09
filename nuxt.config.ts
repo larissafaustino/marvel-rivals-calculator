@@ -3,6 +3,8 @@ import { HERO_LIST } from './app/assets/data/heroes';
 import config from './app/composables/config'
 import { ACHIEVEMENT_CATEGORIES } from './app/assets/data/achievements/achievements';
 import type { Plugin } from 'vite';
+import { readdirSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 
 /**
  * Path the site is served from. Defaults to the domain root ("/"); set
@@ -118,6 +120,22 @@ export default defineNuxtConfig({
 
                 ...ACHIEVEMENT_CATEGORIES.map(c => `/achievements/${c.id}`)
             ]
+        },
+        hooks: {
+            // design sources (Aseprite/Photoshop) live in public/ but aren't used by the site;
+            // some are over Cloudflare Pages' 25 MiB file limit
+            'compiled'(nitro) {
+                const removeSources = (dir: string) => {
+                    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+                        const path = join(dir, entry.name);
+                        if (entry.isDirectory())
+                            removeSources(path);
+                        else if (/\.(ase|aseprite|psd)$/i.test(entry.name))
+                            rmSync(path);
+                    }
+                };
+                removeSources(nitro.options.output.publicDir);
+            },
         },
     },
 
