@@ -775,6 +775,15 @@
     "reward": 5
   },
   {
+    "id": "a1b905eb-9113-4da8-ba82-68658bfae222_behold-eternity",
+    "title": "Behold, Eternity!",
+    "description": "Use 1 emote in front of Eternity's Statue in God Quarry.",
+    "category": "chronoverse-saga",
+    "rarity": "copper",
+    "requirement": 1,
+    "reward": 5
+  },
+  {
     "id": "46b71861-eda6-4a18-ba11-2b490057e2ab_memento-mori",
     "title": "Memento Mori",
     "description": "Use 1 emote in front of Apocalypse's Sarcophagus in Thebes.",
