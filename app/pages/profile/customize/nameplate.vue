@@ -436,6 +436,7 @@ const searchNameplate = (item: CosmeticItem, searchText: string) => {
      || item.sourceFull?.toLowerCase().includes(searchLower)
      || item.theme?.toLowerCase().includes(searchLower)
      || (hero && hero.name.toLowerCase().includes(searchLower))
+     || (hero && t(hero.name).toLowerCase().includes(searchLower))
      || (hero && hero.aliases?.some(a => a.toLowerCase().includes(searchLower)))
     )
         return true;

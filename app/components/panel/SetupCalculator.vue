@@ -20,7 +20,7 @@
                     {{ $t('Use generic stats') }}
                 </FormButton>
                 <p class="info">
-                    ({{ $t('Generic stats are gathered from hundreds of games of the top 500 players on {hero}', { hero: hero.name }) }})
+                    ({{ $t('Generic stats are gathered from hundreds of games of the top 500 players on {hero}', { hero: $t(hero.name) }) }})
                 </p>
             </template>
             <template v-else-if="!arcade && !isUnknownHero && !hasGenericAvgStats">

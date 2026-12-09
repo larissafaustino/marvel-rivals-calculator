@@ -97,7 +97,7 @@
 <style src="@/assets/style/pages/achievements.sass" scoped></style>
 
 <script setup lang="ts">
-import { t } from '~/i18n';
+import { intlLocale, t } from '~/i18n';
 import { ACHIEVEMENT_CATEGORIES, ACHIEVEMENT_ICONS, ACHIEVEMENT_RARITY_NAMES, getAchievements, type AchievementCategory, type AchievementType, type AchievementTypeCategory, type AchievementTypeRarity } from '~/assets/data/achievements/achievements';
 import { PreferencesStoreSchema, type PreferencesStore, DEFAULT_PREFERENCES_STORE } from '~/assets/data/common';
 import type { Option } from '~/components/form/Dropdown.vue';
@@ -246,11 +246,19 @@ watch(activeSortBy, (sortBy, prevSortBy) => {
     }
 });
 
+// lowercase, without accents: "juizo" finds "Juízo"
+function normalizeSearchText(text: string) {
+    return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
 function filterAchievements(achievement: AchievementWithState) {
     let searchTextMatch = true;
-    if (!!searchText.value)
-        searchTextMatch = achievement.title.toLowerCase().includes(searchText.value.toLowerCase())
-                       || achievement.description.toLowerCase().includes(searchText.value.toLowerCase())
+    if (!!searchText.value) {
+        const query = normalizeSearchText(searchText.value);
+        // the text on screen (current language) and the original English one
+        searchTextMatch = [achievement.title, achievement.description, t(achievement.title), t(achievement.description)]
+            .some(text => normalizeSearchText(text).includes(query));
+    }
 
     let rarityMatch = true;
     if (activeRarityFilters.value.length)
@@ -258,6 +266,10 @@ function filterAchievements(achievement: AchievementWithState) {
 
     return searchTextMatch && rarityMatch;
 }
+function compareTitles(a: AchievementWithState, b: AchievementWithState) {
+    return t(a.title).localeCompare(t(b.title), intlLocale());
+}
+
 function sortAchievements(a: AchievementWithState, b: AchievementWithState) {
     const az = activeSortBy.value.includes('az');
     const za = activeSortBy.value.includes('za');
@@ -269,9 +281,9 @@ function sortAchievements(a: AchievementWithState, b: AchievementWithState) {
             return 1;
         else {
             if (az)
-                return a.title.localeCompare(b.title);
+                return compareTitles(a, b);
             if (za)
-                return a.title.localeCompare(b.title) * -1;
+                return compareTitles(a, b) * -1;
 
             // no sorting if no az or za
             return 0;
@@ -279,9 +291,9 @@ function sortAchievements(a: AchievementWithState, b: AchievementWithState) {
     }
 
     if (az)
-        return a.title.localeCompare(b.title)
+        return compareTitles(a, b)
     if (za)
-        return a.title.localeCompare(b.title) * -1;
+        return compareTitles(a, b) * -1;
 
     return 0;
 }

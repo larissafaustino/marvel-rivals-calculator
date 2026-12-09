@@ -1,4 +1,4 @@
-import { t } from '~/i18n';
+import { genderize, t } from '~/i18n';
 import { levelToRank, replaceRewardPlaceholders, type HeroData, type Reward } from "~/assets/data/common";
 import { tex } from "~/assets/data/textures";
 import { HERO_IMAGES } from "~/services/hero-image-operations";
@@ -22,7 +22,7 @@ export const useLevel = (level: number, hero: HeroData) => {
 
     const processedReward: Reward = {
         ...reward,
-        name: replaceRewardPlaceholders(t(reward.name), hero),
+        name: replaceRewardPlaceholders(genderize(t(reward.name), hero.name), { ...hero, name: t(hero.name) }),
         icon
     }
 

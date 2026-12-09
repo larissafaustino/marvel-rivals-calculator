@@ -100,7 +100,7 @@
                         @click="clickHero(hero, true)"
 
                         v-tooltip="({
-                            text: hero.hero.name + (hero.type == 'unknown' || hero.type == 'both' ? ` (${$t('Custom Added')})` : ''),
+                            text: $t(hero.hero.name) + (hero.type == 'unknown' || hero.type == 'both' ? ` (${$t('Custom Added')})` : ''),
                             icon: hero.type == 'unknown' || hero.type == 'both'
                                 ? {
                                     image: 'unknownHero',
@@ -177,7 +177,7 @@
                             />
                         </div>
                         <h3>
-                            {{ selectedRemainingHeroData.hero.name }}
+                            {{ $t(selectedRemainingHeroData.hero.name) }}
                         </h3>
                     </div>
 
@@ -247,7 +247,7 @@
                         @click="clickHero(hero)"
                         
                         v-tooltip="({
-                            text: hero.hero.name + (hero.type == 'unknown' || hero.type == 'both' ? ` (${$t('Custom Added')})` : ''),
+                            text: $t(hero.hero.name) + (hero.type == 'unknown' || hero.type == 'both' ? ` (${$t('Custom Added')})` : ''),
                             icon: hero.type == 'unknown' || hero.type == 'both'
                                 ? {
                                     image: 'unknownHero',
@@ -325,7 +325,7 @@
                         />
                     </div>
                     <h3>
-                        {{ selectedHeroData.hero.name }}
+                        {{ $t(selectedHeroData.hero.name) }}
                     </h3>
                 </div>
 

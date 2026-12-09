@@ -21,7 +21,7 @@
             </div>
             <div class="hero-info">
                 <h3 class="name">
-                    {{ hero.name }}
+                    {{ $t(hero.name) }}
                 </h3>
                 <div class="role">
                     <Tex

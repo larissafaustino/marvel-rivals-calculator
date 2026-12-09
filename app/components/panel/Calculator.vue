@@ -21,7 +21,7 @@
                     />
                 </div>
             </span>&nbsp;<span :class="['reward', `rarity-${goal.reward.rarity}`]">
-                {{ $t(goal.reward.name) }}
+                {{ goal.reward.name }}
             </span>)
             <br/>
             (<span class="level">{{ $tn(levelCount, '{count} level', '{count} levels') }}</span>)

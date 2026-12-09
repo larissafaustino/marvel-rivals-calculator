@@ -23,7 +23,7 @@
                 <div
                     v-if="!rolesWithAvgStats.includes(role) && genericStatsUsed.length && statsType == 'normal'"
                     :class="{'uses-generic': 1, open: genericStatsExpanded}"
-                    :title="$t('You are currently using generic stats.') + '\n' + $t('Generic stats are gathered from hundreds of games of the top 500 players on {hero}.', { hero: hero.name })"
+                    :title="$t('You are currently using generic stats.') + '\n' + $t('Generic stats are gathered from hundreds of games of the top 500 players on {hero}.', { hero: $t(hero.name) })"
                     @click="genericStatsExpanded = !genericStatsExpanded"
                 >
                     <h3>{{ $t('GENERIC STATS') }}</h3>
@@ -42,7 +42,7 @@
                             </li>
                         </ul>
                         <p class="info">
-                            {{ $t('Generic stats are gathered from hundreds of games of the top 500 players on {hero}.', { hero: hero.name }) }}
+                            {{ $t('Generic stats are gathered from hundreds of games of the top 500 players on {hero}.', { hero: $t(hero.name) }) }}
                         </p>
                     </template>
                 </div>

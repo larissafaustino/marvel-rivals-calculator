@@ -156,7 +156,7 @@
                                     :to="`/heroes/${entry.hero.id}`"
                                     @click.stop
                                 >
-                                    {{ entry.hero.name }}
+                                    {{ $t(entry.hero.name) }}
                                 </NuxtLink>
                             </td>
                             <td class="role-cell">
@@ -250,7 +250,7 @@
                                 :to="`/heroes/${entry.hero.id}`"
                                 @click.stop
                             >
-                                {{ entry.hero.name }}
+                                {{ $t(entry.hero.name) }}
                             </NuxtLink>
                             <div class="card-role">
                                 <img
@@ -342,7 +342,7 @@
 
             <div class="info">
                 <h3 class="name">
-                    {{ featuredHero.hero.name }}
+                    {{ $t(featuredHero.hero.name) }}
                 </h3>
             </div>
 
@@ -422,7 +422,7 @@
                 >
                     <PanelHeroCard
                         :id="hero.id"
-                        :name="hero.name"
+                        :name="$t(hero.name)"
                         :roles="hero.roles"
                         :color="hero.color"
                         :portrait="useHeroImage('portrait', hero).value"
@@ -456,6 +456,7 @@
 <style src="@/assets/style/components/hero-list.sass" scoped></style>
 
 <script setup lang="ts">
+import { intlLocale, t } from '~/i18n';
 import { NuxtLink } from '#components';
 import { calcTotalXp, DEFAULT_HERO_STORE, DEFAULT_PREFERENCES_STORE, PlayerHeroStoreSchema, PreferencesStoreSchema, PROFICIENCY_RANKS, ROLE_ICONS, type HeroData, type HeroRole, type PlayerHeroStore, type PreferencesStore } from '~/assets/data/common';
 import { getFeaturedHero, HERO_LIST, heroRolesAsArray } from '~/assets/data/heroes';
@@ -481,7 +482,7 @@ const props = withDefaults(defineProps<{
     links: true,
     addHeroEnabled: true,
     showUnknownHeroes: true,
-    sortHeroes: (a,b) => a.name.localeCompare(b.name),
+    sortHeroes: (a,b) => t(a.name).localeCompare(t(b.name), intlLocale()),
     view: 'gallery',
 });
 
@@ -610,6 +611,7 @@ function filterHeroList(list: HeroData[]) {
     if (searchText.value)
         list = list.filter(h => 
             h.name.toLowerCase().includes(searchText.value.toLowerCase())
+         || t(h.name).toLowerCase().includes(searchText.value.toLowerCase())
          || h.aliases?.find(a => a.toLowerCase().includes(searchText.value.toLowerCase()))
         );
 
@@ -747,6 +749,7 @@ const sortedHeroData = computed(() => {
     if (search)
         data = data.filter(e =>
             e.hero.name.toLowerCase().includes(search.toLowerCase()) ||
+            t(e.hero.name).toLowerCase().includes(search.toLowerCase()) ||
             e.hero.aliases?.find(a => a.toLowerCase().includes(search.toLowerCase()))
         );
 
@@ -754,7 +757,7 @@ const sortedHeroData = computed(() => {
         let cmp = 0;
         switch (sortKey.value) {
             case 'name':
-                cmp = a.hero.name.localeCompare(b.hero.name);
+                cmp = t(a.hero.name).localeCompare(t(b.hero.name), intlLocale());
                 break;
 
             case 'role':

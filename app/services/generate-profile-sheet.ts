@@ -509,7 +509,7 @@ export async function generateProfileSheet(data: ProfileSheetData): Promise<Blob
                                             fontSize: '18px',
                                             color: '#ffffffc2'
                                         },
-                                        children: `${data.profile.highestRank.heroName}`
+                                        children: t(data.profile.highestRank.heroName)
                                     }
                                 }
                             ]
@@ -634,7 +634,7 @@ export async function generateProfileSheet(data: ProfileSheetData): Promise<Blob
                 },
                 children: [
                     data.heroes.slice(0, 3).map((h, i) =>
-                        Item(heroIcons[i]!, h.name, `${h.levels}`, t('LVLS'), t(h.rankName))
+                        Item(heroIcons[i]!, t(h.name), `${h.levels}`, t('LVLS'), t(h.rankName))
                     ),
 
                     Item(

@@ -1159,6 +1159,7 @@ const sortedCostumes = computed<ListCostume[]>(() => {
                             !!hero
                         && (
                                 hero.name.toLowerCase().includes(searchLower)
+                                || t(hero.name).toLowerCase().includes(searchLower)
                             || !!hero.aliases?.some(a => a.toLowerCase().includes(searchLower))
                             )
                         );

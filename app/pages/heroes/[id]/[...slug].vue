@@ -41,7 +41,7 @@
                     </NuxtLink>
 
                     <div class="title">
-                        <h1>{{ hero.name }}</h1>
+                        <h1>{{ $t(hero.name) }}</h1>
                         <Tex
                             class="favourite"
                             image="favourite"
@@ -339,7 +339,7 @@
                                     class="set warning-wrapper"
                                     @click="modifyHeroData"
                                     v-tooltip="({
-                                        text: $t('{hero} <b>options</b>', { hero: hero.name }),
+                                        text: $t('{hero} <b>options</b>', { hero: $t(hero.name) }),
                                         icon: 'mouseLeft'
                                     } satisfies TooltipBinding)"
                                 >
@@ -611,7 +611,7 @@
 <style src="@/assets/style/pages/heroes/id.sass" scoped></style>
 
 <script setup lang="ts">
-import { t } from '~/i18n';
+import { genderize, t } from '~/i18n';
 import { useModalManager } from '#imports';
 import { CHALLENGE_ICONS, CHALLENGE_NAMES, DEFAULT_HERO_STORE, DEFAULT_PREFERENCES_STORE, getAverageStatsForHero, getHeroMatchCount, levelToRank, PlayerHeroStoreSchema, PreferencesStoreSchema, PROFICIENCY_RANKS, replaceRewardPlaceholders, type Challenge, type HeroData, type HeroRole, type PlayerHeroStore, type PreferencesStore, type ProficiencyRank, type Reward } from '~/assets/data/common';
 import { createHero, deleteHero, editHero, HERO_LIST, UNKNOWN_HERO } from '~/assets/data/heroes';
@@ -772,7 +772,7 @@ else if (import.meta.client && hasGenericAvgStats)
 
 const url = useCanonicalUrl('heroes', hero.value.id);
 useSeoMeta({
-    title: () => `${hero.value.name} | MR Proficiency Calculator`,
+    title: () => `${t(hero.value.name)} | MR Proficiency Calculator`,
     description,
 
     ogTitle: `${hero.value.name} | MR Proficiency Calculator`,
@@ -820,7 +820,7 @@ function toggleFavourite() {
         favourites.value.splice(favourites.value.indexOf(hero.value.id), 1);
 
         notify(
-            t('Removed <b>{hero}</b> from your favourites', { hero: hero.value.name }),
+            t('Removed <b>{hero}</b> from your favourites', { hero: t(hero.value.name) }),
             3000, 
             { image: 'favourite', color: 'var(--color)' }
         );
@@ -829,7 +829,7 @@ function toggleFavourite() {
         favourites.value.push(hero.value.id);
 
         notify(
-            t('Added <b>{hero}</b> to your favourites', { hero: hero.value.name }),
+            t('Added <b>{hero}</b> to your favourites', { hero: t(hero.value.name) }),
             3000, 
             { image: 'favourite', color: 'var(--color)' }
         );
@@ -996,7 +996,7 @@ function openWhereModal(where: string, returnToModal = true) {
 
 function modifyHeroData() {
     openModal(ModifyHeroData, {
-        title: `${hero.value.name} options`,
+        title: t('{hero} options', { hero: t(hero.value.name) }),
         hero: hero.value,
         isUnknownHero: isUnknownHero.value
     })
@@ -1403,7 +1403,7 @@ function setGoal(level: number) {
         }
     }
 
-    const rewardName = replaceRewardPlaceholders(t(reward.name), hero.value);
+    const rewardName = replaceRewardPlaceholders(genderize(t(reward.name), hero.value.name), { ...hero.value, name: t(hero.value.name) });
 
     notify(
         t('Selected <b>LV{level}</b> <i>[{reward}]</i> as your goal!', { level, reward: rewardName }), 

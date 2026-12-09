@@ -17,7 +17,7 @@
                 @click="clickHero(hero.hero.id)"
 
                 v-tooltip="({
-                    text: hero.hero.name + (hero.isUnknownHero ? ` (${$t('Custom Added')})` : ''),
+                    text: $t(hero.hero.name) + (hero.isUnknownHero ? ` (${$t('Custom Added')})` : ''),
                     icon: hero.isUnknownHero
                         ? {
                             image: 'unknownHero',
@@ -71,8 +71,8 @@
                     (dataExpanded ? $t('Hide your raw data') : $t('View your raw data'))
                     :
                     (dataExpanded
-                        ? $t('Hide {possessive} raw data', { possessive: selectedHeroData?.possesiveName, name: selectedHeroData?.hero.name })
-                        : $t('View {possessive} raw data', { possessive: selectedHeroData?.possesiveName, name: selectedHeroData?.hero.name }))
+                        ? $t('Hide {possessive} raw data', { possessive: selectedHeroData?.possesiveName, name: $t(selectedHeroData?.hero.name ?? '') })
+                        : $t('View {possessive} raw data', { possessive: selectedHeroData?.possesiveName, name: $t(selectedHeroData?.hero.name ?? '') }))
                 }}
             </h2>
             <Tex
@@ -174,7 +174,7 @@
 
                 @click="downloadHeroData"
             >
-                {{ $t('DOWNLOAD {possessive} DATA', { possessive: selectedHeroData?.possesiveName?.toUpperCase(), name: selectedHeroData?.hero.name?.toUpperCase() }) }}
+                {{ $t('DOWNLOAD {possessive} DATA', { possessive: selectedHeroData?.possesiveName?.toUpperCase(), name: $t(selectedHeroData?.hero.name ?? '').toUpperCase() }) }}
             </FormButton>
             <FormButton
                 size="small"
@@ -715,7 +715,7 @@ function copyData() {
     setClipboard(JSON.stringify(whichData));
 
     const message = !!selectedHero.value ? 
-        t('Copied {possessive} data to clipboard', { possessive: selectedHeroData.value?.possesiveName, name: selectedHeroData.value?.hero.name })
+        t('Copied {possessive} data to clipboard', { possessive: selectedHeroData.value?.possesiveName, name: t(selectedHeroData.value?.hero.name ?? '') })
         :
         t('Copied your data to clipboard')
 
