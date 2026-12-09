@@ -266,6 +266,8 @@ export default {
     "Stop Moon Knight from delivering the Faith-Harvesting Engine to the Temple of Khonshu.": "Impeça o Cavaleiro da Lua de entregar o Motor de Colheita da Fé ao Templo de Khonshu.",
     "Flawed Ascension": "Ascensão Falha",
     "Use the central pyramid elevator to launch yourself into the air in Thebes.": "Use o elevador da pirâmide central para se lançar ao ar em Tebas.",
+    "Behold, Eternity!": "Contemple a Eternidade!",
+    "Use 1 emote in front of Eternity's Statue in God Quarry.": "Use 1 emote em frente à estátua da Eternidade na Pedreira dos Deuses.",
     "Memento Mori": "Memento Mori",
     "Use 1 emote in front of Apocalypse's Sarcophagus in Thebes.": "Use 1 emote em frente ao Sarcófago de Apocalypse em Tebas.",
     "Test of Faith": "Prova de Fé",
