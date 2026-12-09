@@ -3,14 +3,40 @@
  * One row per player + hero + season + game mode.
  */
 
-export const GAME_MODES = ['quick', 'competitive', 'arcade'] as const;
+/** Stored in hero_stats.mode: never rename a value, only add new ones. */
+export const GAME_MODES = [
+    'quick',
+    'competitive',
+    'giant_brain',
+    'conquest',
+    'doom_match',
+    'tournament',
+    'clone_rumble',
+    'conquest_annihilation',
+    'free_fight',
+    'annihilation',
+    'bounty_annihilation',
+    'chrono_annihilation',
+] as const;
 export type GameMode = typeof GAME_MODES[number];
 
 export const GAME_MODE_LABELS: Record<GameMode, string> = {
     quick: 'Quick Match',
     competitive: 'Competitive',
-    arcade: 'Arcade',
+    giant_brain: 'Giant Brain',
+    conquest: 'Conquest',
+    doom_match: 'Doom Match',
+    tournament: 'Tournaments',
+    clone_rumble: 'Clone Rumble',
+    conquest_annihilation: 'Conquest (Annihilation)',
+    free_fight: 'Free Fight',
+    annihilation: '18v18 Annihilation',
+    bounty_annihilation: 'Bounty Annihilation - 18v18',
+    chrono_annihilation: 'Chrono Annihilation - 18v18',
 };
+
+/** Modes always shown in the stats editor; the others are added when needed. */
+export const MAIN_GAME_MODES: GameMode[] = ['quick', 'competitive'];
 
 export const STAT_FIELDS = [
     { key: 'secondsPlayed', column: 'seconds_played', label: 'Time Played', kind: 'time' },

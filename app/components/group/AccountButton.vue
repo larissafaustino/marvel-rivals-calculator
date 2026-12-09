@@ -65,7 +65,11 @@ function onClick() {
         title: t('Log out'),
         message: t('Do you want to log out of <b>{name}</b>?', { name: player.value.displayName }),
     }).promise
-        .then(() => logout())
+        .then(async () => {
+            // send what is still pending while the session is valid
+            await flushCloudSync();
+            await logout();
+        })
         .catch(() => null);
 }
 </script>

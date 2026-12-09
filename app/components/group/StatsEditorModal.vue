@@ -34,12 +34,25 @@
             />
         </div>
 
+        <div v-if="heroId && hiddenModeOptions.length" class="rank-row">
+            <span>{{ $t('Other game modes') }}</span>
+            <FormDropdown
+                :options="hiddenModeOptions"
+                v-model="modeToAdd"
+                :placeholder="$t('Add mode')"
+                class="mode-select"
+                small
+                fit-content
+                opened-direction="down"
+            />
+        </div>
+
         <div class="grid-wrapper">
             <table class="grid">
                 <thead>
                     <tr>
                         <th />
-                        <th v-for="m in GAME_MODES" :key="m">{{ $t(GAME_MODE_LABELS[m]) }}</th>
+                        <th v-for="m in visibleModes" :key="m">{{ $t(GAME_MODE_LABELS[m]) }}</th>
                         <th class="total">{{ $t('Total') }}</th>
                     </tr>
                 </thead>
@@ -49,7 +62,7 @@
                             {{ $t(field.label) }}
                             <small v-if="field.kind == 'time'">{{ $t('(h:mm)') }}</small>
                         </th>
-                        <td v-for="m in GAME_MODES" :key="m">
+                        <td v-for="m in visibleModes" :key="m">
                             <input
                                 v-model="currentDraft[m][field.key]"
                                 :class="{ input: 1, invalid: isInvalid(m, field.key) }"
@@ -89,7 +102,7 @@
 
 .rank-row
     width: 100%
-    max-width: 700px
+    max-width: 860px
     padding: 0 20px 12px
 
     display: flex
@@ -103,9 +116,12 @@
     .rank-select
         min-width: 170px
 
+    .mode-select
+        min-width: 290px
+
 .selectors
     width: 100%
-    max-width: 700px
+    max-width: 860px
     padding: 0 20px 12px
 
     display: flex
@@ -117,7 +133,7 @@
 
 .grid-wrapper
     width: 100%
-    max-width: 700px
+    max-width: 860px
     padding: 0 20px
     overflow-x: auto
 
@@ -189,7 +205,7 @@ import { t } from '~/i18n';
 import { SEASONS } from '~/assets/data/common';
 import { HERO_LIST } from '~/assets/data/heroes';
 import {
-    COMPETITIVE_RANKS, GAME_MODES, GAME_MODE_LABELS, STAT_FIELDS, sumStats, validateStats,
+    COMPETITIVE_RANKS, GAME_MODES, GAME_MODE_LABELS, MAIN_GAME_MODES, STAT_FIELDS, sumStats, validateStats,
     type GameMode, type HeroStatRow, type StatKey, type StatValues,
 } from '#shared/groupStats';
 import ConfirmModal from '~/components/modals/ConfirmModal.vue';
@@ -289,6 +305,29 @@ function formatTotal(key: StatKey) {
 
     return key == 'secondsPlayed' ? formatDuration(total) : formatNumber(total);
 }
+
+/* game modes: the main ones, the ones with data and the ones added by hand */
+
+const addedModes = ref<GameMode[]>([]);
+const modeToAdd = ref('');
+
+watch([heroId, season], () => addedModes.value = []);
+
+const visibleModes = computed(() => GAME_MODES.filter(m =>
+    MAIN_GAME_MODES.includes(m)
+ || addedModes.value.includes(m)
+ || Object.values(currentDraft.value[m]).some(v => v.trim() != '')));
+
+const hiddenModeOptions = computed(() => GAME_MODES
+    .filter(m => !visibleModes.value.includes(m))
+    .map(m => ({ label: GAME_MODE_LABELS[m], value: m })));
+
+watch(modeToAdd, (mode) => {
+    if (!mode)
+        return;
+    addedModes.value.push(mode as GameMode);
+    nextTick(() => modeToAdd.value = '');
+});
 
 const changedKeys = computed(() => Object.keys(drafts).filter(k => JSON.stringify(drafts[k]) != originals[k]));
 

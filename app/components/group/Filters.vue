@@ -1,7 +1,7 @@
 <template>
     <div class="group-filters">
         <FormDropdown :options="seasonOptions" v-model="season" small fit-content />
-        <FormDropdown :options="modeOptions" v-model="mode" small fit-content />
+        <FormDropdown :options="modeOptions" v-model="mode" class="mode" small fit-content />
 
         <template v-if="ranking">
             <FormDropdown
@@ -33,6 +33,10 @@
     // wide enough for the longest metric name in the opened list
     .metric
         min-width: 180px
+
+    // long names like "Aniquilação de recompensa - 18 VS. 18"
+    .mode
+        min-width: 290px
 </style>
 
 <script setup lang="ts">

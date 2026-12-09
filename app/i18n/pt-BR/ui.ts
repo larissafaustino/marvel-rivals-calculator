@@ -671,4 +671,22 @@ export default {
     "My stats": "Minhas estatísticas",
     "Nobody in the group has stats with this hero for this season and mode.": "Ninguém do grupo tem estatísticas com este herói nesta temporada e modo.",
     "See the ranking of every hero": "Ver o ranking de todos os heróis",
+
+    // group (shared database) - data sync
+    "Save your data in the group": "Salvar seus dados no grupo",
+    "Your group account has no proficiency, achievement or costume data yet. Do you want to send the data of the account in use now? It will be available on any device you log in.": "Sua conta do grupo ainda não tem dados de proficiência, conquistas ou trajes. Deseja enviar agora os dados da conta em uso? Eles ficarão disponíveis em qualquer aparelho em que você entrar.",
+
+    // group (shared database) - game modes
+    "Giant Brain": "Cérebro Gigante",
+    "Conquest": "Conquista",
+    "Doom Match": "Jogo do Destino",
+    "Tournaments": "Torneios",
+    "Clone Rumble": "Confronto de Clones",
+    "Conquest (Annihilation)": "Conquista (aniquilação)",
+    "Free Fight": "Combate livre",
+    "18v18 Annihilation": "18 VS. 18 Aniquilação",
+    "Bounty Annihilation - 18v18": "Aniquilação de recompensa - 18 VS. 18",
+    "Chrono Annihilation - 18v18": "Aniquilação Crono - 18 VS. 18",
+    "Other game modes": "Outros modos de jogo",
+    "Add mode": "Adicionar modo",
 } as Record<string, string>;
