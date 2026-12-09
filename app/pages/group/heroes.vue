@@ -49,50 +49,11 @@
                         />
                     </button>
 
-                    <div v-if="expanded == entry.heroId" class="ranking">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th class="player">{{ $t('Player') }}</th>
-                                    <th
-                                        v-for="column in tableColumns"
-                                        :key="column.id"
-                                        :class="{ metric: column.id == metric }"
-                                        :title="column.hint ? $t(column.hint) : undefined"
-                                    >
-                                        {{ $t(column.label) }}
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr
-                                    v-for="(row, idx) in entry.ranked"
-                                    :key="row.username"
-                                    :class="{
-                                        first: idx == 0 && isEligible(row, metricColumn, minMatchesNumber),
-                                        ineligible: !isEligible(row, metricColumn, minMatchesNumber),
-                                        me: row.username == player?.username,
-                                    }"
-                                >
-                                    <td>{{ isEligible(row, metricColumn, minMatchesNumber) ? idx + 1 : '—' }}</td>
-                                    <td class="player">
-                                        <NuxtLink :to="`/group/${row.username}`">{{ row.displayName }}</NuxtLink>
-                                    </td>
-                                    <td
-                                        v-for="column in tableColumns"
-                                        :key="column.id"
-                                        :class="{ metric: column.id == metric }"
-                                    >
-                                        {{ column.format(row) }}
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <p v-if="entry.ranked.some(r => !isEligible(r, metricColumn, minMatchesNumber))" class="note">
-                            {{ $t('Players without a position do not have enough matches for this metric.') }}
-                        </p>
-                    </div>
+                    <GroupHeroRankingTable
+                        v-if="expanded == entry.heroId"
+                        class="ranking"
+                        :rows="entry.ranked"
+                    />
                 </div>
             </div>
         </template>
@@ -165,51 +126,6 @@
 
 .ranking
     padding: 0 14px 14px
-    overflow-x: auto
-
-    table
-        width: 100%
-        border-collapse: collapse
-
-    th, td
-        padding: 5px 10px
-        text-align: right
-        white-space: nowrap
-
-        &.player
-            text-align: left
-
-        &.metric
-            font-family: $font-bold
-
-    th
-        background: #d6dcee
-        font-family: $font-bold
-        font-size: 13px
-        text-transform: uppercase
-
-        &.metric
-            background: $color
-
-    tbody tr
-        border-top: 1px solid #bcc0cd88
-
-        &.first
-            background: linear-gradient(90deg, #ffe46e, #fff3b800)
-
-        &.ineligible
-            opacity: .55
-
-        &.me .player
-            font-family: $font-bold
-
-    td.player a
-        text-decoration: underline
-
-    .note
-        margin: 8px 0 0
-        font-size: 13px
-        opacity: .75
 </style>
 
 <script setup lang="ts">
@@ -227,17 +143,6 @@ const { player, available, loaded } = useAuth();
 const { season, mode, metric, minMatches, metricColumn, minMatchesNumber } = useGroupFilters();
 const { rows, error } = useRankingRows();
 
-const tableColumns = computed(() => {
-    const ids = ['score', 'rank', 'matches', 'winRate', 'kda', 'mvps', 'svps', 'wins', 'time', 'damage10', 'healing10'];
-    if (!ids.includes(metric.value))
-        ids.unshift(metric.value);
-    else {
-        // the chosen metric first
-        ids.splice(ids.indexOf(metric.value), 1);
-        ids.unshift(metric.value);
-    }
-    return statColumns(ids);
-});
 
 const heroes = computed(() => {
     const byHero: Record<string, RankingRow[]> = {};

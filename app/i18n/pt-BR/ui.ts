@@ -664,4 +664,11 @@ export default {
     "Celestial": "Celestial",
     "Eternity": "Eternidade",
     "One Above All": "Um Acima de Todos",
+
+    // group (shared database) - hero page
+    "Group ranking": "Ranking do grupo",
+    "Who plays {hero} best in your group.": "Quem joga melhor de {hero} no seu grupo.",
+    "My stats": "Minhas estatísticas",
+    "Nobody in the group has stats with this hero for this season and mode.": "Ninguém do grupo tem estatísticas com este herói nesta temporada e modo.",
+    "See the ranking of every hero": "Ver o ranking de todos os heróis",
 } as Record<string, string>;
