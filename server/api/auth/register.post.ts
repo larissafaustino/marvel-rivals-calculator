@@ -1,7 +1,11 @@
 import { z } from 'zod';
 
+const RESERVED_USERNAMES = ['heroes', 'stats', 'ranking', 'me'];
+
 const RegisterSchema = z.object({
-    username: z.string().trim().toLowerCase().regex(/^[a-z0-9_.-]{3,24}$/),
+    username: z.string().trim().toLowerCase().regex(/^[a-z0-9_.-]{3,24}$/)
+        // used by pages under /group/
+        .refine(name => !RESERVED_USERNAMES.includes(name)),
     displayName: z.string().trim().min(1).max(40),
     password: z.string().min(6).max(200),
     inviteCode: z.string().trim(),

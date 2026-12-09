@@ -97,6 +97,8 @@ export default defineNuxtConfig({
         '/profile/**': { ssr: true },
         '/profile/share': { ssr: false },
 
+        '/group': { ssr: false },
+        '/group/**': { ssr: false },
         '/download': { ssr: false },
         '/import': { ssr: false },
     },
