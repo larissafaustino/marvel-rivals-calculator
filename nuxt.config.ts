@@ -3,7 +3,7 @@ import { HERO_LIST } from './app/assets/data/heroes';
 import config from './app/composables/config'
 import { ACHIEVEMENT_CATEGORIES } from './app/assets/data/achievements/achievements';
 import type { Plugin } from 'vite';
-import { readdirSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -134,7 +134,9 @@ export default defineNuxtConfig({
                             rmSync(path);
                     }
                 };
-                removeSources(nitro.options.output.publicDir);
+                // also called for the prerenderer's own build, which has no output folder
+                if (existsSync(nitro.options.output.publicDir))
+                    removeSources(nitro.options.output.publicDir);
             },
         },
     },
