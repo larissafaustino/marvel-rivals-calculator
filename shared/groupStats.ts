@@ -42,16 +42,72 @@ export const STAT_FIELDS = [
     { key: 'secondsPlayed', column: 'seconds_played', label: 'Time Played', kind: 'time' },
     { key: 'matches', column: 'matches', label: 'Matches', kind: 'count' },
     { key: 'wins', column: 'wins', label: 'Wins', kind: 'count' },
+    // not in the game's career stats list
     { key: 'mvps', column: 'mvps', label: 'MVP', kind: 'count' },
     { key: 'svps', column: 'svps', label: 'SVP', kind: 'count' },
-    { key: 'kos', column: 'kos', label: 'KOs', kind: 'count' },
     { key: 'deaths', column: 'deaths', label: 'Deaths', kind: 'count' },
+    // same order as the game's career stats list
+    { key: 'kos', column: 'kos', label: 'KOs', kind: 'count' },
     { key: 'assists', column: 'assists', label: 'Assists', kind: 'count' },
     { key: 'finalHits', column: 'final_hits', label: 'Final Hits', kind: 'count' },
     { key: 'damage', column: 'damage', label: 'Damage', kind: 'count' },
-    { key: 'damageBlocked', column: 'damage_blocked', label: 'Damage Blocked', kind: 'count' },
     { key: 'healing', column: 'healing', label: 'Healing', kind: 'count' },
+    { key: 'damageBlocked', column: 'damage_blocked', label: 'Damage Blocked', kind: 'count' },
 ] as const;
+
+/* seasons, as listed in the game's career stats (each season has a .0 and a .5 half) */
+
+const SEASON_NAMES: Record<number, string> = {
+    0: "Doom's Rise",
+    1: 'Eternal Night Falls',
+    2: 'Hellfire Gala',
+    3: 'The Abyss Awakens',
+    4: 'Heart of the Dragon',
+    5: 'Love Is a Battlefield',
+    6: 'Night at the Museum',
+    7: 'The Hunt Begins',
+    8: 'Sins of Alchemax',
+    9: 'Mystery of Thebes',
+    10: "Butcher's Blasphemy",
+    11: 'Judgment Day',
+};
+
+export interface StatSeason {
+    /** Stored in hero_stats.season / season_ranks.season: "10" is 10.0, "10.5" its second half. */
+    value: string
+    /** As the game shows it: "10.0", "10.5"; season 0 has no halves. */
+    number: string
+    name: string
+}
+
+/** Newest first. Add the next half here when it starts. */
+export const STAT_SEASONS: StatSeason[] = Object.keys(SEASON_NAMES)
+    .map(Number)
+    .flatMap(n => n == 0
+        ? [{ value: '0', number: '0', name: SEASON_NAMES[0]! }]
+        : [
+            { value: String(n), number: `${n}.0`, name: SEASON_NAMES[n]! },
+            { value: `${n}.5`, number: `${n}.5`, name: SEASON_NAMES[n]! },
+        ])
+    .reverse();
+
+/** Halves already announced but not started yet (UTC date). */
+const SEASON_STARTS: Record<string, string> = {
+    '11.5': '2026-12-11',
+};
+
+/** The season being played now: the editor opens on it. */
+export function currentStatSeason(now = Date.now()) {
+    return STAT_SEASONS.find(s => !SEASON_STARTS[s.value] || Date.parse(SEASON_STARTS[s.value]!) <= now)!;
+}
+
+export function isStatSeason(value: string) {
+    return STAT_SEASONS.some(s => s.value == value);
+}
+
+export function findStatSeason(value: string) {
+    return STAT_SEASONS.find(s => s.value == value);
+}
 
 export type StatKey = typeof STAT_FIELDS[number]['key'];
 export type StatValues = Record<StatKey, number>;

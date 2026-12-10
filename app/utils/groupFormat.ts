@@ -1,4 +1,14 @@
-import { intlLocale } from '~/i18n';
+import { intlLocale, t } from '~/i18n';
+import { findStatSeason } from '#shared/groupStats';
+
+/** "10.5" -> "S10.5 (Butcher's Blasphemy)", in PT "T10.5 (Blasfêmia do Carniceiro)", like the game. */
+export function statSeasonLabel(value: string) {
+    const season = findStatSeason(value);
+    if (!season)
+        return value;
+
+    return t('S{number} ({name})', { number: season.number, name: t(season.name) });
+}
 
 /** 45296 -> "12h 34m" */
 export function formatDuration(seconds: number) {

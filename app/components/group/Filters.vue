@@ -1,6 +1,6 @@
 <template>
     <div class="group-filters">
-        <FormDropdown :options="seasonOptions" v-model="season" small fit-content />
+        <FormDropdown :options="seasonOptions" v-model="season" class="season" small fit-content />
         <FormDropdown :options="modeOptions" v-model="mode" class="mode" small fit-content />
 
         <template v-if="ranking">
@@ -34,16 +34,15 @@
     .metric
         min-width: 180px
 
-    // long names like "Aniquilação de recompensa - 18 VS. 18"
-    .mode
+    // long names like "Aniquilação de recompensa - 18 VS. 18" or "T10.5 (Blasfêmia do Carniceiro)"
+    .mode, .season
         min-width: 290px
 </style>
 
 <script setup lang="ts">
 import { t } from '~/i18n';
 import type { TooltipBinding } from '~/directives/tooltip';
-import { SEASONS } from '~/assets/data/common';
-import { GAME_MODES, GAME_MODE_LABELS } from '#shared/groupStats';
+import { GAME_MODES, GAME_MODE_LABELS, STAT_SEASONS } from '#shared/groupStats';
 
 defineProps<{ ranking?: boolean }>();
 
@@ -52,10 +51,10 @@ const mode = defineModel<string>('mode', { default: 'all' });
 const metric = defineModel<string>('metric', { default: DEFAULT_METRIC });
 const minMatches = defineModel<string>('minMatches', { default: String(DEFAULT_MIN_MATCHES) });
 
-const seasonOptions = [
+const seasonOptions = computed(() => [
     { label: 'All seasons', value: 'all' },
-    ...SEASONS.filter(s => s.number != 'default').slice().reverse().map(s => ({ label: s.name, value: s.number })),
-];
+    ...STAT_SEASONS.map(s => ({ label: statSeasonLabel(s.value), value: s.value })),
+]);
 const modeOptions = [
     { label: 'All modes', value: 'all' },
     ...GAME_MODES.map(m => ({ label: GAME_MODE_LABELS[m], value: m })),

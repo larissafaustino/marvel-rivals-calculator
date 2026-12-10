@@ -1,9 +1,9 @@
 import { z } from 'zod';
-import { COMPETITIVE_RANKS } from '#shared/groupStats';
+import { COMPETITIVE_RANKS, isStatSeason } from '#shared/groupStats';
 
 const BodySchema = z.object({
     // season number -> position in COMPETITIVE_RANKS (1..n), 0 removes it
-    ranks: z.record(z.string().regex(/^\d{1,3}$/), z.number().int().min(0).max(COMPETITIVE_RANKS.length)),
+    ranks: z.record(z.string().refine(isStatSeason), z.number().int().min(0).max(COMPETITIVE_RANKS.length)),
 });
 
 /** Saves the competitive rank of a player in one or more seasons. */

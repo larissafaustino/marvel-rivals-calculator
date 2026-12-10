@@ -17,13 +17,14 @@
             <FormDropdown
                 :options="seasonOptions"
                 v-model="season"
+                class="season-select"
                 small
                 fit-content
             />
         </div>
 
         <div class="rank-row">
-            <span>{{ $t('Highest competitive rank in {season}', { season: $t(seasonName(season)) }) }}</span>
+            <span>{{ $t('Highest competitive rank in {season}', { season: statSeasonLabel(season) }) }}</span>
             <FormDropdown
                 :options="rankOptions"
                 v-model="rankDraft"
@@ -131,6 +132,9 @@
     > :first-child
         flex-grow: 1
 
+    .season-select
+        min-width: 290px
+
 .grid-wrapper
     width: 100%
     max-width: 860px
@@ -202,10 +206,9 @@
 
 <script setup lang="ts">
 import { t } from '~/i18n';
-import { SEASONS } from '~/assets/data/common';
 import { HERO_LIST } from '~/assets/data/heroes';
 import {
-    COMPETITIVE_RANKS, GAME_MODES, GAME_MODE_LABELS, MAIN_GAME_MODES, STAT_FIELDS, sumStats, validateStats,
+    COMPETITIVE_RANKS, STAT_SEASONS, currentStatSeason, GAME_MODES, GAME_MODE_LABELS, MAIN_GAME_MODES, STAT_FIELDS, sumStats, validateStats,
     type GameMode, type HeroStatRow, type StatKey, type StatValues,
 } from '#shared/groupStats';
 import ConfirmModal from '~/components/modals/ConfirmModal.vue';
@@ -225,10 +228,9 @@ const emit = defineEmits(['confirm', 'cancel']);
 const { openModal } = useModalManager();
 const { notify } = useNotificationManager();
 
-const STAT_SEASONS = SEASONS.filter(s => s.number != 'default').slice().reverse();
 
 const heroId = ref(props.heroId ?? '');
-const season = ref(props.season ?? STAT_SEASONS[0]!.number);
+const season = ref(props.season ?? currentStatSeason().value);
 
 const heroOptions = computed(() => HERO_LIST
     .map(h => ({
@@ -238,7 +240,7 @@ const heroOptions = computed(() => HERO_LIST
     }))
     .sort((a, b) => t(a.label).localeCompare(t(b.label))));
 
-const seasonOptions = STAT_SEASONS.map(s => ({ label: s.name, value: s.number }));
+const seasonOptions = computed(() => STAT_SEASONS.map(s => ({ label: statSeasonLabel(s.value), value: s.value })));
 
 /* drafts: what is typed, per hero and season, so switching keeps the edits */
 
@@ -333,10 +335,6 @@ const changedKeys = computed(() => Object.keys(drafts).filter(k => JSON.stringif
 
 /* competitive rank of each season (shared by every hero) */
 
-function seasonName(number: string) {
-    return SEASONS.find(s => s.number == number)?.name ?? number;
-}
-
 const rankOptions = [
     { label: 'No rank', value: '0' },
     ...COMPETITIVE_RANKS.map((_, idx) => ({ label: rankName(idx + 1), value: String(idx + 1) })).reverse(),
@@ -362,7 +360,7 @@ const problems = computed(() => {
     for (const key of changedKeys.value) {
         const [hero, seasonNumber] = key.split('|');
         const heroName = t(HERO_LIST.find(h => h.id == hero)?.name ?? hero!);
-        const seasonName = t(SEASONS.find(s => s.number == seasonNumber)?.name ?? seasonNumber!);
+        const seasonName = statSeasonLabel(seasonNumber!);
         const parsed = parseDraft(drafts[key]!);
 
         for (const m of GAME_MODES) {

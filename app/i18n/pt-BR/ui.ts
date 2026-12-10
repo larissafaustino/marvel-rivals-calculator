@@ -689,4 +689,19 @@ export default {
     "Chrono Annihilation - 18v18": "Aniquilação Crono - 18 VS. 18",
     "Other game modes": "Outros modos de jogo",
     "Add mode": "Adicionar modo",
+
+    // group (shared database) - seasons, as named in the game
+    "S{number} ({name})": "T{number} ({name})",
+    "Doom's Rise": "Ascensão dos Doutores Destino",
+    "Eternal Night Falls": "Cai a Noite Eterna",
+    "Hellfire Gala": "Gala Infernal",
+    "The Abyss Awakens": "O Abismo Desperta",
+    "Heart of the Dragon": "Coração do Dragão",
+    "Love Is a Battlefield": "O Amor é um Campo de Batalha",
+    "Night at the Museum": "Noite no Museu",
+    "The Hunt Begins": "A Caçada Começou",
+    "Sins of Alchemax": "Pecados da Alchemax",
+    "Mystery of Thebes": "Mistério de Tebas",
+    "Butcher's Blasphemy": "Blasfêmia do Carniceiro",
+    "Judgment Day": "Juízo Final",
 } as Record<string, string>;

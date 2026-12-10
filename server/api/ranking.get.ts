@@ -1,4 +1,4 @@
-import { GAME_MODES } from '#shared/groupStats';
+import { GAME_MODES, isStatSeason } from '#shared/groupStats';
 
 /**
  * Stats summed per hero and player, for the hero rankings and the group totals.
@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
     const params: string[] = [];
 
     if (season != 'all') {
-        if (!/^\d{1,3}$/.test(season))
+        if (!isStatSeason(season))
             throw createError({ statusCode: 400, statusMessage: 'Invalid data' });
         where.push('s.season = ?');
         params.push(season);

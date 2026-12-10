@@ -1,11 +1,11 @@
 import { z } from 'zod';
-import { GAME_MODES, STAT_FIELDS, isEmptyStats, validateStats, type StatKey, type StatValues } from '#shared/groupStats';
+import { GAME_MODES, STAT_FIELDS, isEmptyStats, isStatSeason, validateStats, type StatKey, type StatValues } from '#shared/groupStats';
 
 const statNumber = z.number().int().min(0).max(2_000_000_000);
 
 const BodySchema = z.object({
     rows: z.array(z.object({
-        season: z.string().regex(/^\d{1,3}$/),
+        season: z.string().refine(isStatSeason),
         mode: z.enum(GAME_MODES),
         ...Object.fromEntries(STAT_FIELDS.map(f => [f.key, statNumber])) as Record<StatKey, typeof statNumber>,
     })).max(200),
