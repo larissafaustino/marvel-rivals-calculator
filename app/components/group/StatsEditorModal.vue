@@ -48,6 +48,28 @@
             />
         </div>
 
+        <div v-if="heroId" class="rank-row">
+            <span>{{ $t('Fill from a screenshot of the career stats') }}</span>
+            <FormDropdown
+                :options="screenshotModeOptions"
+                v-model="screenshotMode"
+                class="screenshot-mode-select"
+                small
+                fit-content
+                opened-direction="down"
+            />
+            <FormButton
+                size="small"
+                color-scheme="white"
+                :disabled="reading"
+                v-tooltip="({ text: $t('Choose or paste (Ctrl+V) a screenshot of the hero\'s career stats in this mode. The numbers are read in your browser; check them before saving.') } satisfies TooltipBinding)"
+                @click="fileInput?.click()"
+            >
+                {{ reading ? $t('Reading...') : $t('Choose image') }}
+            </FormButton>
+            <input ref="fileInput" type="file" accept="image/*" hidden @change="onScreenshotFile" />
+        </div>
+
         <div class="grid-wrapper">
             <table class="grid">
                 <thead>
@@ -119,6 +141,9 @@
 
     .mode-select
         min-width: 290px
+
+    .screenshot-mode-select
+        min-width: 200px
 
 .selectors
     width: 100%
@@ -212,6 +237,8 @@ import {
     type GameMode, type HeroStatRow, type StatKey, type StatValues,
 } from '#shared/groupStats';
 import ConfirmModal from '~/components/modals/ConfirmModal.vue';
+import type { TooltipBinding } from '~/directives/tooltip';
+import { readCareerScreenshot } from '~/utils/careerScreenshot';
 
 const props = defineProps<{
     username: string
@@ -330,6 +357,69 @@ watch(modeToAdd, (mode) => {
     addedModes.value.push(mode as GameMode);
     nextTick(() => modeToAdd.value = '');
 });
+
+/* filling from a screenshot of the game's career stats */
+
+const screenshotMode = ref<string>('competitive');
+const screenshotModeOptions = GAME_MODES.map(m => ({ label: GAME_MODE_LABELS[m], value: m }));
+const fileInput = ref<HTMLInputElement | null>(null);
+const reading = ref(false);
+
+async function fillFromScreenshot(file: Blob) {
+    if (!heroId.value || reading.value)
+        return;
+
+    reading.value = true;
+    try {
+        const { values } = await readCareerScreenshot(file);
+        const mode = screenshotMode.value as GameMode;
+        const keys = Object.keys(values) as StatKey[];
+        if (!keys.length) {
+            notify(t('No stats found in the image.'), 4000, { image: 'close', color: '#b3261e' });
+            return;
+        }
+
+        const draft = currentDraft.value[mode];
+        for (const key of keys)
+            draft[key] = values[key]!;
+        if (!visibleModes.value.includes(mode))
+            addedModes.value.push(mode);
+
+        const missing = STAT_FIELDS.filter(f => !values[f.key]).map(f => t(f.label));
+        notify(
+            missing.length
+                ? t('{count} values read. Not found: {fields}', { count: keys.length, fields: missing.join(', ') })
+                : t('{count} values read. Check them before saving.', { count: keys.length }),
+            6000,
+            { image: 'check', color: '#458a14' },
+        );
+    }
+    catch (e) {
+        console.error(e);
+        notify(t('Could not read the image.'), 4000, { image: 'close', color: '#b3261e' });
+    }
+    finally {
+        reading.value = false;
+    }
+}
+
+function onScreenshotFile(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file)
+        fillFromScreenshot(file);
+}
+
+function onPaste(event: ClipboardEvent) {
+    const file = [...(event.clipboardData?.items ?? [])].find(i => i.type.startsWith('image/'))?.getAsFile();
+    if (file && heroId.value) {
+        event.preventDefault();
+        fillFromScreenshot(file);
+    }
+}
+onMounted(() => window.addEventListener('paste', onPaste));
+onBeforeUnmount(() => window.removeEventListener('paste', onPaste));
 
 const changedKeys = computed(() => Object.keys(drafts).filter(k => JSON.stringify(drafts[k]) != originals[k]));
 

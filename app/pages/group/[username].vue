@@ -31,6 +31,15 @@
                 </FormButton>
             </div>
 
+            <GroupGameSync
+                v-if="player"
+                :username="data.player.username"
+                :game-uid="data.player.gameUid"
+                :synced-at="data.player.gameSyncedAt"
+                :season="season"
+                @updated="Promise.all([load(), reloadRanking()])"
+            />
+
             <dl class="totals group-panel">
                 <div>
                     <dt>{{ $t('Time Played') }}</dt>
@@ -380,7 +389,7 @@ const { season, mode, metric, minMatches, metricColumn, minMatchesNumber } = use
 const { rows: rankingRows, reload: reloadRanking } = useRankingRows();
 
 interface PlayerStats {
-    player: { username: string, displayName: string }
+    player: { username: string, displayName: string, gameUid: string | null, gameSyncedAt: number | null }
     stats: HeroStatRow[]
     ranks: { season: string, rank: number }[]
 }

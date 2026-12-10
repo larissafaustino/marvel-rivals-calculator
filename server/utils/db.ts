@@ -22,6 +22,8 @@ export interface D1Database {
 interface CloudflareEnv {
     DB?: D1Database
     INVITE_CODE?: string
+    /** Key of MarvelRivalsAPI.com (secret: .dev.vars locally, Cloudflare Pages secret in production). */
+    MARVEL_RIVALS_API_KEY?: string
 }
 
 /** Bindings and secrets of the Cloudflare environment (wrangler.toml / .dev.vars locally). */
