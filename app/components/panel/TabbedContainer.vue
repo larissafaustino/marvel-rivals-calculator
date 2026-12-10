@@ -1,6 +1,6 @@
 <template>
     <div class="tabbed-container" :data-current-tab="tab">
-        <ul class="tabs">
+        <ul :class="{ tabs: 1, many: Object.keys(orderedSlots).length > 3 }">
             <li
                 v-for="[name] in Object.entries(orderedSlots)"
                 :key="name"
@@ -115,6 +115,14 @@
 
         &.selected
             color: $color
+
+    // 4+ tabs: less padding so they still fit side by side
+    &.many li
+        +media-desktop
+            padding: 0 30px
+
+        +media-ml-desktop
+            padding: 0 50px
 
 .tab-container
     width: 100%

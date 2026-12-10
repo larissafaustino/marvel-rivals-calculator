@@ -1,0 +1,13 @@
+# Cloudflare Pages + D1 configuration.
+# Locally, `npm run dev` (nitro-cloudflare-dev) and `npm run db:migrate:local`
+# use a local SQLite copy of the database in .wrangler/state.
+name = "marvel-rivals-calculator"
+compatibility_date = "2026-03-03"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "marvel-rivals-group"
+# Created with `npx wrangler d1 create marvel-rivals-group`.
+database_id = "25b28b7d-9e59-4af2-91f9-3ca355e0fe4a"
+migrations_dir = "server/db/migrations"

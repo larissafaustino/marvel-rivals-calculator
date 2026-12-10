@@ -222,6 +222,22 @@ function activateAndReload(accountId: string) {
     window.location.reload();
 }
 
+/** Ids of every account of this browser. */
+export function getAccountIds(): string[] {
+    return hasStorage() ? getRegistry().accounts.map(a => a.id) : [];
+}
+
+/** Makes an account active (creating it when it doesn't exist yet) and reloads the page. */
+export function activateAccount(accountId: string) {
+    const registry = getRegistry();
+    if (!registry.accounts.some(a => a.id === accountId)) {
+        registry.accounts.push({ id: accountId, createdAt: Date.now() });
+        writeRegistry(registry);
+    }
+
+    activateAndReload(accountId);
+}
+
 export function useAccounts() {
     if (hasStorage())
         getActiveAccountId();

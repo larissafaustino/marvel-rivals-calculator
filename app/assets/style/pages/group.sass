@@ -1,0 +1,53 @@
+// shared by the group pages (/group, /group/<username>, /ranking)
+
+.group-page
+    justify-content: flex-start
+    padding-top: 30px
+
+    h1
+        margin-bottom: 0
+
+    .subtitle
+        margin: 4px 0 20px
+        padding: 0 20px
+        text-align: center
+        color: $dark
+
+    .message
+        margin: 30px 20px
+        padding: 14px 20px
+        max-width: 700px
+
+        background: #e9ecf6f2
+        text-align: center
+        color: $dark
+
+        &.error
+            color: #b3261e
+            font-family: $font-bold
+
+.group-panel
+    background: #e9ecf6f2
+    border: 3px solid $light-blue-highlight
+
+.tag
+    padding: 2px 6px
+    background-color: $color
+    color: $dark
+
+    font-family: $font-bold
+    font-size: 12px
+    text-transform: uppercase
+
+.filters
+    width: 100%
+    max-width: 1100px
+    padding: 0 20px 16px
+
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 10px
+
+    .spacer
+        flex-grow: 1

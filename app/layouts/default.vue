@@ -67,6 +67,9 @@
             <template #costumes>
                 {{ $t('Costumes') }}
             </template>
+            <template #group>
+                {{ $t('Group') }}
+            </template>
             <template #_costumes_all>
                 {{ $t('All') }}
             </template>
@@ -100,6 +103,7 @@
                 </div>
                 <div class="icons">
                     <UiLanguageSwitcher />
+                    <GroupAccountButton />
 
                     <NuxtLink
                         class="icon"
@@ -226,6 +230,7 @@
                 </div>
                 <div class="icons">
                     <UiLanguageSwitcher />
+                    <GroupAccountButton />
 
                     <NuxtLink
                         class="icon"
@@ -299,7 +304,8 @@ const NAV_TAB_LINKS: Record<string, string> = {
     '/heroes': 'heroes',
     '/achievements': 'achievements',
     '/costumes': '_costumes_all',
-    '/costumes/collections': '_costumes_collections'
+    '/costumes/collections': '_costumes_collections',
+    '/group': 'group',
 }
 
 const routeToTabId = computed(() => {

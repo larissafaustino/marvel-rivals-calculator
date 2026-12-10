@@ -394,7 +394,7 @@
                 <PanelTabbedContainer
                     :class="{'tabbed-container': 1, 'preview-reward': previewReward !== null}"
                     container-class="tab-container"
-                    :slot-order="['rewards', 'missions', 'stats']"
+                    :slot-order="['rewards', 'missions', 'stats', 'group']"
                 >
                     <template v-if="previewReward === null" #rewards>
                         <PanelHeroProficiencyRewardList
@@ -444,6 +444,11 @@
 
                             @edit-avg-stats="editAvgStats()"
                         />
+                    </template>
+                    <template v-if="!isUnknownHero" #group>
+                        <ClientOnly>
+                            <GroupHeroPanel :hero="hero" />
+                        </ClientOnly>
                     </template>
                 </PanelTabbedContainer>
             </div>
