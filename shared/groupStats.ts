@@ -185,7 +185,7 @@ export const COMPETITIVE_RANKS: { tier: string, division?: string }[] = [
 
 /* weighted score */
 
-/** Weights of the hero score: skill first, matches only as confidence in the numbers. */
+/** Weights of the hero score: performance first, matches only as confidence in the numbers. */
 export const SCORE_WEIGHTS = {
     rank: 0.30,
     winRate: 0.30,
@@ -196,34 +196,33 @@ export const SCORE_WEIGHTS = {
 
 /** Matches from which the numbers of a player are fully trusted (more matches add nothing). */
 export const SCORE_FULL_CONFIDENCE_MATCHES = 30;
-/** Imaginary matches (half won) added to the win rate, so a few matches don't give 0% or 100%. */
-const WIN_RATE_PRIOR_MATCHES = 10;
-/** Adjusted win rate worth 0 and the full weight. */
-const WIN_RATE_FLOOR = 0.3;
-const WIN_RATE_CEILING = 0.7;
-
-/** Win rate pulled toward 50% when there are few matches. */
-export function adjustedWinRate(s: StatValues) {
-    return (s.wins + WIN_RATE_PRIOR_MATCHES / 2) / (s.matches + WIN_RATE_PRIOR_MATCHES);
-}
+/** KDA worth 0 and the full weight. */
+const KDA_FLOOR = 1;
+const KDA_CEILING = 7;
+/** MVP+SVP per match worth the full weight. */
+const VPS_CEILING = 0.4;
 
 /**
- * Score from 0 to 100 of each player with the same hero. Rank, adjusted win rate and confidence
- * (matches up to SCORE_FULL_CONFIDENCE_MATCHES) are absolute; KDA and MVP+SVP per match are
- * relative to the best player of the group with that hero.
+ * Score from 0 to 100 of a player with a hero, on fixed scales (it doesn't depend on the other
+ * players): rank (One Above All = full weight), win rate (100% = full weight), KDA (1 to 7),
+ * MVP+SVP per match (up to 0.4) and confidence (matches up to SCORE_FULL_CONFIDENCE_MATCHES).
+ * With fewer matches than that, win rate, KDA and MVP+SVP are pulled toward the middle of their scale.
  */
-export function heroScores<T extends StatValues & { rank?: number }>(rows: T[]): number[] {
-    const max = (fn: (row: T) => number) => Math.max(0, ...rows.map(fn));
-    const maxKda = max(r => r.matches ? kda(r) : 0);
-    const maxVps = max(vpsPerMatch);
-    const relative = (value: number, best: number) => best ? value / best : 0;
+export function heroScore(r: StatValues & { rank?: number }) {
     const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1);
+    const confidence = Math.min(r.matches / SCORE_FULL_CONFIDENCE_MATCHES, 1);
+    const trusted = (value: number) => r.matches ? confidence * clamp01(value) + (1 - confidence) * 0.5 : 0;
 
-    return rows.map(r => 100 * (
+    return 100 * (
         SCORE_WEIGHTS.rank * ((r.rank ?? 0) / COMPETITIVE_RANKS.length)
-      + SCORE_WEIGHTS.winRate * (r.matches ? clamp01((adjustedWinRate(r) - WIN_RATE_FLOOR) / (WIN_RATE_CEILING - WIN_RATE_FLOOR)) : 0)
-      + SCORE_WEIGHTS.matches * Math.min(r.matches / SCORE_FULL_CONFIDENCE_MATCHES, 1)
-      + SCORE_WEIGHTS.kda * relative(r.matches ? kda(r) : 0, maxKda)
-      + SCORE_WEIGHTS.vps * relative(vpsPerMatch(r), maxVps)
-    ));
+      + SCORE_WEIGHTS.winRate * trusted(winRate(r))
+      + SCORE_WEIGHTS.matches * confidence
+      + SCORE_WEIGHTS.kda * trusted((kda(r) - KDA_FLOOR) / (KDA_CEILING - KDA_FLOOR))
+      + SCORE_WEIGHTS.vps * trusted(vpsPerMatch(r) / VPS_CEILING)
+    );
+}
+
+/** heroScore() of each row. */
+export function heroScores<T extends StatValues & { rank?: number }>(rows: T[]): number[] {
+    return rows.map(heroScore);
 }
