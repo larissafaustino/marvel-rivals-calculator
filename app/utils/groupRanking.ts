@@ -79,7 +79,7 @@ const pct = (weight: number) => `${Math.round(weight * 100)}%`;
 export const SCORE_COLUMN: StatColumn = {
     id: 'score',
     label: 'Score',
-    hint: `Rank ${pct(SCORE_WEIGHTS.rank)} · Matches ${pct(SCORE_WEIGHTS.matches)} · Win % ${pct(SCORE_WEIGHTS.winRate)} · KDA ${pct(SCORE_WEIGHTS.kda)} · MVP ${pct(SCORE_WEIGHTS.mvps)} · SVP ${pct(SCORE_WEIGHTS.svps)}`,
+    hint: `Rank ${pct(SCORE_WEIGHTS.rank)} · Win % ${pct(SCORE_WEIGHTS.winRate)} · Matches ${pct(SCORE_WEIGHTS.matches)} · KDA ${pct(SCORE_WEIGHTS.kda)} · MVP+SVP ${pct(SCORE_WEIGHTS.vps)}`,
     ratio: true,
     rankable: true,
     value: s => (s as RankingRow).score ?? -1,

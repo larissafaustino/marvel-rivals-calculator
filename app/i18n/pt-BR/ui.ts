@@ -654,7 +654,7 @@ export default {
 
     // group (shared database) - score and competitive rank
     "Score": "Nota",
-    "Rank 38% · Matches 32% · Win % 15% · KDA 10% · MVP 3% · SVP 2%": "Rank 38% · Partidas 32% · % Vitória 15% · KDA 10% · MVP 3% · SVP 2%",
+    "Rank 30% · Win % 30% · Matches 15% · KDA 15% · MVP+SVP 10%": "Rank 30% · % Vitória 30% · Partidas 15% · KDA 15% · MVP+SVP 10%",
     "Rank": "Rank",
     "No rank": "Sem rank",
     "Highest competitive rank in {season}": "Maior rank competitivo na {season}",

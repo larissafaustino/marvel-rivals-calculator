@@ -185,34 +185,45 @@ export const COMPETITIVE_RANKS: { tier: string, division?: string }[] = [
 
 /* weighted score */
 
-/** Weights of the hero score (same idea as the per-hero leaderboards of Rivals Meta). */
+/** Weights of the hero score: skill first, matches only as confidence in the numbers. */
 export const SCORE_WEIGHTS = {
-    rank: 0.38,
-    matches: 0.32,
-    winRate: 0.15,
-    kda: 0.10,
-    mvps: 0.03,
-    svps: 0.02,
+    rank: 0.30,
+    winRate: 0.30,
+    matches: 0.15,
+    kda: 0.15,
+    vps: 0.10,
 };
 
+/** Matches from which the numbers of a player are fully trusted (more matches add nothing). */
+export const SCORE_FULL_CONFIDENCE_MATCHES = 30;
+/** Imaginary matches (half won) added to the win rate, so a few matches don't give 0% or 100%. */
+const WIN_RATE_PRIOR_MATCHES = 10;
+/** Adjusted win rate worth 0 and the full weight. */
+const WIN_RATE_FLOOR = 0.3;
+const WIN_RATE_CEILING = 0.7;
+
+/** Win rate pulled toward 50% when there are few matches. */
+export function adjustedWinRate(s: StatValues) {
+    return (s.wins + WIN_RATE_PRIOR_MATCHES / 2) / (s.matches + WIN_RATE_PRIOR_MATCHES);
+}
+
 /**
- * Score from 0 to 100 of each player with the same hero. Rank and win rate are absolute;
- * matches, KDA, MVPs and SVPs are relative to the best player of the group with that hero.
+ * Score from 0 to 100 of each player with the same hero. Rank, adjusted win rate and confidence
+ * (matches up to SCORE_FULL_CONFIDENCE_MATCHES) are absolute; KDA and MVP+SVP per match are
+ * relative to the best player of the group with that hero.
  */
 export function heroScores<T extends StatValues & { rank?: number }>(rows: T[]): number[] {
     const max = (fn: (row: T) => number) => Math.max(0, ...rows.map(fn));
-    const maxMatches = max(r => r.matches);
     const maxKda = max(r => r.matches ? kda(r) : 0);
-    const maxMvps = max(r => r.mvps);
-    const maxSvps = max(r => r.svps);
+    const maxVps = max(vpsPerMatch);
     const relative = (value: number, best: number) => best ? value / best : 0;
+    const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1);
 
     return rows.map(r => 100 * (
         SCORE_WEIGHTS.rank * ((r.rank ?? 0) / COMPETITIVE_RANKS.length)
-      + SCORE_WEIGHTS.matches * relative(r.matches, maxMatches)
-      + SCORE_WEIGHTS.winRate * winRate(r)
+      + SCORE_WEIGHTS.winRate * (r.matches ? clamp01((adjustedWinRate(r) - WIN_RATE_FLOOR) / (WIN_RATE_CEILING - WIN_RATE_FLOOR)) : 0)
+      + SCORE_WEIGHTS.matches * Math.min(r.matches / SCORE_FULL_CONFIDENCE_MATCHES, 1)
       + SCORE_WEIGHTS.kda * relative(r.matches ? kda(r) : 0, maxKda)
-      + SCORE_WEIGHTS.mvps * relative(r.mvps, maxMvps)
-      + SCORE_WEIGHTS.svps * relative(r.svps, maxSvps)
+      + SCORE_WEIGHTS.vps * relative(vpsPerMatch(r), maxVps)
     ));
 }
